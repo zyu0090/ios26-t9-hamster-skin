@@ -1952,9 +1952,10 @@ def main():
         package_cskin(SKIN_V2_DIR, RELEASES_DIR / f"{SKIN_V2_NAME}{suffix}.cskin")
         package_cskin(SKIN_V1_DIR, RELEASES_DIR / f"{SKIN_V1_NAME}{suffix}.cskin")
 
-        patch_src = ROOT / "rime" / "wanxiang_t9i.custom.yaml"
-        if patch_src.exists():
-            shutil.copy2(patch_src, RELEASES_DIR / "wanxiang_t9i.custom.yaml")
+        for yname in ("wanxiang_t9i.custom.yaml", "wanxiang_t9.custom.yaml", "t9.custom.yaml"):
+            patch_src = ROOT / "rime" / yname
+            if patch_src.exists():
+                shutil.copy2(patch_src, RELEASES_DIR / yname)
         lua_src = ROOT / "rime" / "lua" / "ios_t9_punct.lua"
         if lua_src.exists():
             shutil.copy2(lua_src, RELEASES_DIR / "ios_t9_punct.lua")
