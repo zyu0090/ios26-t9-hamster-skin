@@ -1,11 +1,9 @@
-# iOS 26 Native T9 Skin (Hamster / Yuanshu Schema v2)
+# iOS 26 Native T9 Skin for Yuanshu / Hamster
 preeditHeight: 20
 toolbarHeight: 38
 keyboardHeight: 162
 
 _palette:
-  # Tip: On iOS 26+, change keyboardBg to '#D0D3DB01' (light) or '#25252701' (dark)
-  # if you prefer the translucent system keyboard platter to show through.
   keyboardBg: &keyboardBg '#D0D3DB01'
   dividerColor: &dividerColor '#0000001A'
   charKeyBg: &charKeyBg '#FFFFFF'
@@ -19,7 +17,6 @@ _palette:
   accentKeyLowerEdge: &accentKeyLowerEdge '#0051B3'
   textPrimary: &textPrimary '#000000'
   textAccent: &textAccent '#FFFFFF'
-  textDisabled: &textDisabled '#6C737E'
   textMuted: &textMuted '#5A606B'
   preferredPillBg: &preferredPillBg '#F7F8FA'
   pinyinHighlightBg: &pinyinHighlightBg '#00000018'
@@ -110,7 +107,6 @@ toolbarMenuIcon:
 
 toolbarSpacer:
   backgroundStyle: transparentBg
-  disabled: true
 
 toolbarDismissBtn:
   size: { width: 42 }
@@ -160,7 +156,6 @@ expandFilterBtn:
 candidateVertDivider:
   size: { width: 1 }
   backgroundStyle: candidateVertDividerBg
-  disabled: true
 
 candidateVertDividerBg:
   buttonStyleType: geometry
@@ -174,7 +169,7 @@ expandChevronIcon:
   fontSize: 16
   fontWeight: regular
   normalColor: *textPrimary
-  highlightColor: *textDisabled
+  highlightColor: *textMuted
 
 candidateFilterPanelStyle:
   fontSize: 17
@@ -260,12 +255,10 @@ qButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: qLowerFg
+  uppercasedStateForegroundStyle: qUpperFg
   action: { symbol: 'q' }
+  uppercasedStateAction: { symbol: 'Q' }
   hintStyle: qHint
-  uppercased:
-    foregroundStyle: qUpperFg
-    action: { symbol: 'Q' }
-    hintStyle: qUpperHint
 
 qLowerFg:
   buttonStyleType: text
@@ -290,18 +283,6 @@ qHint:
 
 qHintFg:
   buttonStyleType: text
-  text: 'q'
-  fontSize: 30
-  fontWeight: regular
-  normalColor: *textPrimary
-
-qUpperHint:
-  size: { width: 48, height: 54 }
-  backgroundStyle: hintPanelBg
-  foregroundStyle: qUpperHintFg
-
-qUpperHintFg:
-  buttonStyleType: text
   text: 'Q'
   fontSize: 30
   fontWeight: regular
@@ -310,12 +291,10 @@ wButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: wLowerFg
+  uppercasedStateForegroundStyle: wUpperFg
   action: { symbol: 'w' }
+  uppercasedStateAction: { symbol: 'W' }
   hintStyle: wHint
-  uppercased:
-    foregroundStyle: wUpperFg
-    action: { symbol: 'W' }
-    hintStyle: wUpperHint
 
 wLowerFg:
   buttonStyleType: text
@@ -340,18 +319,6 @@ wHint:
 
 wHintFg:
   buttonStyleType: text
-  text: 'w'
-  fontSize: 30
-  fontWeight: regular
-  normalColor: *textPrimary
-
-wUpperHint:
-  size: { width: 48, height: 54 }
-  backgroundStyle: hintPanelBg
-  foregroundStyle: wUpperHintFg
-
-wUpperHintFg:
-  buttonStyleType: text
   text: 'W'
   fontSize: 30
   fontWeight: regular
@@ -360,12 +327,10 @@ eButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: eLowerFg
+  uppercasedStateForegroundStyle: eUpperFg
   action: { symbol: 'e' }
+  uppercasedStateAction: { symbol: 'E' }
   hintStyle: eHint
-  uppercased:
-    foregroundStyle: eUpperFg
-    action: { symbol: 'E' }
-    hintStyle: eUpperHint
 
 eLowerFg:
   buttonStyleType: text
@@ -390,18 +355,6 @@ eHint:
 
 eHintFg:
   buttonStyleType: text
-  text: 'e'
-  fontSize: 30
-  fontWeight: regular
-  normalColor: *textPrimary
-
-eUpperHint:
-  size: { width: 48, height: 54 }
-  backgroundStyle: hintPanelBg
-  foregroundStyle: eUpperHintFg
-
-eUpperHintFg:
-  buttonStyleType: text
   text: 'E'
   fontSize: 30
   fontWeight: regular
@@ -410,12 +363,10 @@ rButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: rLowerFg
+  uppercasedStateForegroundStyle: rUpperFg
   action: { symbol: 'r' }
+  uppercasedStateAction: { symbol: 'R' }
   hintStyle: rHint
-  uppercased:
-    foregroundStyle: rUpperFg
-    action: { symbol: 'R' }
-    hintStyle: rUpperHint
 
 rLowerFg:
   buttonStyleType: text
@@ -440,18 +391,6 @@ rHint:
 
 rHintFg:
   buttonStyleType: text
-  text: 'r'
-  fontSize: 30
-  fontWeight: regular
-  normalColor: *textPrimary
-
-rUpperHint:
-  size: { width: 48, height: 54 }
-  backgroundStyle: hintPanelBg
-  foregroundStyle: rUpperHintFg
-
-rUpperHintFg:
-  buttonStyleType: text
   text: 'R'
   fontSize: 30
   fontWeight: regular
@@ -460,12 +399,10 @@ tButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: tLowerFg
+  uppercasedStateForegroundStyle: tUpperFg
   action: { symbol: 't' }
+  uppercasedStateAction: { symbol: 'T' }
   hintStyle: tHint
-  uppercased:
-    foregroundStyle: tUpperFg
-    action: { symbol: 'T' }
-    hintStyle: tUpperHint
 
 tLowerFg:
   buttonStyleType: text
@@ -490,18 +427,6 @@ tHint:
 
 tHintFg:
   buttonStyleType: text
-  text: 't'
-  fontSize: 30
-  fontWeight: regular
-  normalColor: *textPrimary
-
-tUpperHint:
-  size: { width: 48, height: 54 }
-  backgroundStyle: hintPanelBg
-  foregroundStyle: tUpperHintFg
-
-tUpperHintFg:
-  buttonStyleType: text
   text: 'T'
   fontSize: 30
   fontWeight: regular
@@ -510,12 +435,10 @@ yButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: yLowerFg
+  uppercasedStateForegroundStyle: yUpperFg
   action: { symbol: 'y' }
+  uppercasedStateAction: { symbol: 'Y' }
   hintStyle: yHint
-  uppercased:
-    foregroundStyle: yUpperFg
-    action: { symbol: 'Y' }
-    hintStyle: yUpperHint
 
 yLowerFg:
   buttonStyleType: text
@@ -540,18 +463,6 @@ yHint:
 
 yHintFg:
   buttonStyleType: text
-  text: 'y'
-  fontSize: 30
-  fontWeight: regular
-  normalColor: *textPrimary
-
-yUpperHint:
-  size: { width: 48, height: 54 }
-  backgroundStyle: hintPanelBg
-  foregroundStyle: yUpperHintFg
-
-yUpperHintFg:
-  buttonStyleType: text
   text: 'Y'
   fontSize: 30
   fontWeight: regular
@@ -560,12 +471,10 @@ uButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: uLowerFg
+  uppercasedStateForegroundStyle: uUpperFg
   action: { symbol: 'u' }
+  uppercasedStateAction: { symbol: 'U' }
   hintStyle: uHint
-  uppercased:
-    foregroundStyle: uUpperFg
-    action: { symbol: 'U' }
-    hintStyle: uUpperHint
 
 uLowerFg:
   buttonStyleType: text
@@ -590,18 +499,6 @@ uHint:
 
 uHintFg:
   buttonStyleType: text
-  text: 'u'
-  fontSize: 30
-  fontWeight: regular
-  normalColor: *textPrimary
-
-uUpperHint:
-  size: { width: 48, height: 54 }
-  backgroundStyle: hintPanelBg
-  foregroundStyle: uUpperHintFg
-
-uUpperHintFg:
-  buttonStyleType: text
   text: 'U'
   fontSize: 30
   fontWeight: regular
@@ -610,12 +507,10 @@ iButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: iLowerFg
+  uppercasedStateForegroundStyle: iUpperFg
   action: { symbol: 'i' }
+  uppercasedStateAction: { symbol: 'I' }
   hintStyle: iHint
-  uppercased:
-    foregroundStyle: iUpperFg
-    action: { symbol: 'I' }
-    hintStyle: iUpperHint
 
 iLowerFg:
   buttonStyleType: text
@@ -640,18 +535,6 @@ iHint:
 
 iHintFg:
   buttonStyleType: text
-  text: 'i'
-  fontSize: 30
-  fontWeight: regular
-  normalColor: *textPrimary
-
-iUpperHint:
-  size: { width: 48, height: 54 }
-  backgroundStyle: hintPanelBg
-  foregroundStyle: iUpperHintFg
-
-iUpperHintFg:
-  buttonStyleType: text
   text: 'I'
   fontSize: 30
   fontWeight: regular
@@ -660,12 +543,10 @@ oButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: oLowerFg
+  uppercasedStateForegroundStyle: oUpperFg
   action: { symbol: 'o' }
+  uppercasedStateAction: { symbol: 'O' }
   hintStyle: oHint
-  uppercased:
-    foregroundStyle: oUpperFg
-    action: { symbol: 'O' }
-    hintStyle: oUpperHint
 
 oLowerFg:
   buttonStyleType: text
@@ -690,18 +571,6 @@ oHint:
 
 oHintFg:
   buttonStyleType: text
-  text: 'o'
-  fontSize: 30
-  fontWeight: regular
-  normalColor: *textPrimary
-
-oUpperHint:
-  size: { width: 48, height: 54 }
-  backgroundStyle: hintPanelBg
-  foregroundStyle: oUpperHintFg
-
-oUpperHintFg:
-  buttonStyleType: text
   text: 'O'
   fontSize: 30
   fontWeight: regular
@@ -710,12 +579,10 @@ pButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: pLowerFg
+  uppercasedStateForegroundStyle: pUpperFg
   action: { symbol: 'p' }
+  uppercasedStateAction: { symbol: 'P' }
   hintStyle: pHint
-  uppercased:
-    foregroundStyle: pUpperFg
-    action: { symbol: 'P' }
-    hintStyle: pUpperHint
 
 pLowerFg:
   buttonStyleType: text
@@ -740,18 +607,6 @@ pHint:
 
 pHintFg:
   buttonStyleType: text
-  text: 'p'
-  fontSize: 30
-  fontWeight: regular
-  normalColor: *textPrimary
-
-pUpperHint:
-  size: { width: 48, height: 54 }
-  backgroundStyle: hintPanelBg
-  foregroundStyle: pUpperHintFg
-
-pUpperHintFg:
-  buttonStyleType: text
   text: 'P'
   fontSize: 30
   fontWeight: regular
@@ -761,12 +616,10 @@ aButton:
   bounds: { alignment: right, width: '10/15' }
   backgroundStyle: charKeyBg
   foregroundStyle: aLowerFg
+  uppercasedStateForegroundStyle: aUpperFg
   action: { symbol: 'a' }
+  uppercasedStateAction: { symbol: 'A' }
   hintStyle: aHint
-  uppercased:
-    foregroundStyle: aUpperFg
-    action: { symbol: 'A' }
-    hintStyle: aUpperHint
 
 aLowerFg:
   buttonStyleType: text
@@ -791,18 +644,6 @@ aHint:
 
 aHintFg:
   buttonStyleType: text
-  text: 'a'
-  fontSize: 30
-  fontWeight: regular
-  normalColor: *textPrimary
-
-aUpperHint:
-  size: { width: 48, height: 54 }
-  backgroundStyle: hintPanelBg
-  foregroundStyle: aUpperHintFg
-
-aUpperHintFg:
-  buttonStyleType: text
   text: 'A'
   fontSize: 30
   fontWeight: regular
@@ -811,12 +652,10 @@ sButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: sLowerFg
+  uppercasedStateForegroundStyle: sUpperFg
   action: { symbol: 's' }
+  uppercasedStateAction: { symbol: 'S' }
   hintStyle: sHint
-  uppercased:
-    foregroundStyle: sUpperFg
-    action: { symbol: 'S' }
-    hintStyle: sUpperHint
 
 sLowerFg:
   buttonStyleType: text
@@ -841,18 +680,6 @@ sHint:
 
 sHintFg:
   buttonStyleType: text
-  text: 's'
-  fontSize: 30
-  fontWeight: regular
-  normalColor: *textPrimary
-
-sUpperHint:
-  size: { width: 48, height: 54 }
-  backgroundStyle: hintPanelBg
-  foregroundStyle: sUpperHintFg
-
-sUpperHintFg:
-  buttonStyleType: text
   text: 'S'
   fontSize: 30
   fontWeight: regular
@@ -861,12 +688,10 @@ dButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: dLowerFg
+  uppercasedStateForegroundStyle: dUpperFg
   action: { symbol: 'd' }
+  uppercasedStateAction: { symbol: 'D' }
   hintStyle: dHint
-  uppercased:
-    foregroundStyle: dUpperFg
-    action: { symbol: 'D' }
-    hintStyle: dUpperHint
 
 dLowerFg:
   buttonStyleType: text
@@ -891,18 +716,6 @@ dHint:
 
 dHintFg:
   buttonStyleType: text
-  text: 'd'
-  fontSize: 30
-  fontWeight: regular
-  normalColor: *textPrimary
-
-dUpperHint:
-  size: { width: 48, height: 54 }
-  backgroundStyle: hintPanelBg
-  foregroundStyle: dUpperHintFg
-
-dUpperHintFg:
-  buttonStyleType: text
   text: 'D'
   fontSize: 30
   fontWeight: regular
@@ -911,12 +724,10 @@ fButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: fLowerFg
+  uppercasedStateForegroundStyle: fUpperFg
   action: { symbol: 'f' }
+  uppercasedStateAction: { symbol: 'F' }
   hintStyle: fHint
-  uppercased:
-    foregroundStyle: fUpperFg
-    action: { symbol: 'F' }
-    hintStyle: fUpperHint
 
 fLowerFg:
   buttonStyleType: text
@@ -941,18 +752,6 @@ fHint:
 
 fHintFg:
   buttonStyleType: text
-  text: 'f'
-  fontSize: 30
-  fontWeight: regular
-  normalColor: *textPrimary
-
-fUpperHint:
-  size: { width: 48, height: 54 }
-  backgroundStyle: hintPanelBg
-  foregroundStyle: fUpperHintFg
-
-fUpperHintFg:
-  buttonStyleType: text
   text: 'F'
   fontSize: 30
   fontWeight: regular
@@ -961,12 +760,10 @@ gButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: gLowerFg
+  uppercasedStateForegroundStyle: gUpperFg
   action: { symbol: 'g' }
+  uppercasedStateAction: { symbol: 'G' }
   hintStyle: gHint
-  uppercased:
-    foregroundStyle: gUpperFg
-    action: { symbol: 'G' }
-    hintStyle: gUpperHint
 
 gLowerFg:
   buttonStyleType: text
@@ -991,18 +788,6 @@ gHint:
 
 gHintFg:
   buttonStyleType: text
-  text: 'g'
-  fontSize: 30
-  fontWeight: regular
-  normalColor: *textPrimary
-
-gUpperHint:
-  size: { width: 48, height: 54 }
-  backgroundStyle: hintPanelBg
-  foregroundStyle: gUpperHintFg
-
-gUpperHintFg:
-  buttonStyleType: text
   text: 'G'
   fontSize: 30
   fontWeight: regular
@@ -1011,12 +796,10 @@ hButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: hLowerFg
+  uppercasedStateForegroundStyle: hUpperFg
   action: { symbol: 'h' }
+  uppercasedStateAction: { symbol: 'H' }
   hintStyle: hHint
-  uppercased:
-    foregroundStyle: hUpperFg
-    action: { symbol: 'H' }
-    hintStyle: hUpperHint
 
 hLowerFg:
   buttonStyleType: text
@@ -1041,18 +824,6 @@ hHint:
 
 hHintFg:
   buttonStyleType: text
-  text: 'h'
-  fontSize: 30
-  fontWeight: regular
-  normalColor: *textPrimary
-
-hUpperHint:
-  size: { width: 48, height: 54 }
-  backgroundStyle: hintPanelBg
-  foregroundStyle: hUpperHintFg
-
-hUpperHintFg:
-  buttonStyleType: text
   text: 'H'
   fontSize: 30
   fontWeight: regular
@@ -1061,12 +832,10 @@ jButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: jLowerFg
+  uppercasedStateForegroundStyle: jUpperFg
   action: { symbol: 'j' }
+  uppercasedStateAction: { symbol: 'J' }
   hintStyle: jHint
-  uppercased:
-    foregroundStyle: jUpperFg
-    action: { symbol: 'J' }
-    hintStyle: jUpperHint
 
 jLowerFg:
   buttonStyleType: text
@@ -1091,18 +860,6 @@ jHint:
 
 jHintFg:
   buttonStyleType: text
-  text: 'j'
-  fontSize: 30
-  fontWeight: regular
-  normalColor: *textPrimary
-
-jUpperHint:
-  size: { width: 48, height: 54 }
-  backgroundStyle: hintPanelBg
-  foregroundStyle: jUpperHintFg
-
-jUpperHintFg:
-  buttonStyleType: text
   text: 'J'
   fontSize: 30
   fontWeight: regular
@@ -1111,12 +868,10 @@ kButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: kLowerFg
+  uppercasedStateForegroundStyle: kUpperFg
   action: { symbol: 'k' }
+  uppercasedStateAction: { symbol: 'K' }
   hintStyle: kHint
-  uppercased:
-    foregroundStyle: kUpperFg
-    action: { symbol: 'K' }
-    hintStyle: kUpperHint
 
 kLowerFg:
   buttonStyleType: text
@@ -1141,18 +896,6 @@ kHint:
 
 kHintFg:
   buttonStyleType: text
-  text: 'k'
-  fontSize: 30
-  fontWeight: regular
-  normalColor: *textPrimary
-
-kUpperHint:
-  size: { width: 48, height: 54 }
-  backgroundStyle: hintPanelBg
-  foregroundStyle: kUpperHintFg
-
-kUpperHintFg:
-  buttonStyleType: text
   text: 'K'
   fontSize: 30
   fontWeight: regular
@@ -1162,12 +905,10 @@ lButton:
   bounds: { alignment: left, width: '10/15' }
   backgroundStyle: charKeyBg
   foregroundStyle: lLowerFg
+  uppercasedStateForegroundStyle: lUpperFg
   action: { symbol: 'l' }
+  uppercasedStateAction: { symbol: 'L' }
   hintStyle: lHint
-  uppercased:
-    foregroundStyle: lUpperFg
-    action: { symbol: 'L' }
-    hintStyle: lUpperHint
 
 lLowerFg:
   buttonStyleType: text
@@ -1192,18 +933,6 @@ lHint:
 
 lHintFg:
   buttonStyleType: text
-  text: 'l'
-  fontSize: 30
-  fontWeight: regular
-  normalColor: *textPrimary
-
-lUpperHint:
-  size: { width: 48, height: 54 }
-  backgroundStyle: hintPanelBg
-  foregroundStyle: lUpperHintFg
-
-lUpperHintFg:
-  buttonStyleType: text
   text: 'L'
   fontSize: 30
   fontWeight: regular
@@ -1212,12 +941,10 @@ zButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: zLowerFg
+  uppercasedStateForegroundStyle: zUpperFg
   action: { symbol: 'z' }
+  uppercasedStateAction: { symbol: 'Z' }
   hintStyle: zHint
-  uppercased:
-    foregroundStyle: zUpperFg
-    action: { symbol: 'Z' }
-    hintStyle: zUpperHint
 
 zLowerFg:
   buttonStyleType: text
@@ -1242,18 +969,6 @@ zHint:
 
 zHintFg:
   buttonStyleType: text
-  text: 'z'
-  fontSize: 30
-  fontWeight: regular
-  normalColor: *textPrimary
-
-zUpperHint:
-  size: { width: 48, height: 54 }
-  backgroundStyle: hintPanelBg
-  foregroundStyle: zUpperHintFg
-
-zUpperHintFg:
-  buttonStyleType: text
   text: 'Z'
   fontSize: 30
   fontWeight: regular
@@ -1262,12 +977,10 @@ xButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: xLowerFg
+  uppercasedStateForegroundStyle: xUpperFg
   action: { symbol: 'x' }
+  uppercasedStateAction: { symbol: 'X' }
   hintStyle: xHint
-  uppercased:
-    foregroundStyle: xUpperFg
-    action: { symbol: 'X' }
-    hintStyle: xUpperHint
 
 xLowerFg:
   buttonStyleType: text
@@ -1292,18 +1005,6 @@ xHint:
 
 xHintFg:
   buttonStyleType: text
-  text: 'x'
-  fontSize: 30
-  fontWeight: regular
-  normalColor: *textPrimary
-
-xUpperHint:
-  size: { width: 48, height: 54 }
-  backgroundStyle: hintPanelBg
-  foregroundStyle: xUpperHintFg
-
-xUpperHintFg:
-  buttonStyleType: text
   text: 'X'
   fontSize: 30
   fontWeight: regular
@@ -1312,12 +1013,10 @@ cButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: cLowerFg
+  uppercasedStateForegroundStyle: cUpperFg
   action: { symbol: 'c' }
+  uppercasedStateAction: { symbol: 'C' }
   hintStyle: cHint
-  uppercased:
-    foregroundStyle: cUpperFg
-    action: { symbol: 'C' }
-    hintStyle: cUpperHint
 
 cLowerFg:
   buttonStyleType: text
@@ -1342,18 +1041,6 @@ cHint:
 
 cHintFg:
   buttonStyleType: text
-  text: 'c'
-  fontSize: 30
-  fontWeight: regular
-  normalColor: *textPrimary
-
-cUpperHint:
-  size: { width: 48, height: 54 }
-  backgroundStyle: hintPanelBg
-  foregroundStyle: cUpperHintFg
-
-cUpperHintFg:
-  buttonStyleType: text
   text: 'C'
   fontSize: 30
   fontWeight: regular
@@ -1362,12 +1049,10 @@ vButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: vLowerFg
+  uppercasedStateForegroundStyle: vUpperFg
   action: { symbol: 'v' }
+  uppercasedStateAction: { symbol: 'V' }
   hintStyle: vHint
-  uppercased:
-    foregroundStyle: vUpperFg
-    action: { symbol: 'V' }
-    hintStyle: vUpperHint
 
 vLowerFg:
   buttonStyleType: text
@@ -1392,18 +1077,6 @@ vHint:
 
 vHintFg:
   buttonStyleType: text
-  text: 'v'
-  fontSize: 30
-  fontWeight: regular
-  normalColor: *textPrimary
-
-vUpperHint:
-  size: { width: 48, height: 54 }
-  backgroundStyle: hintPanelBg
-  foregroundStyle: vUpperHintFg
-
-vUpperHintFg:
-  buttonStyleType: text
   text: 'V'
   fontSize: 30
   fontWeight: regular
@@ -1412,12 +1085,10 @@ bButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: bLowerFg
+  uppercasedStateForegroundStyle: bUpperFg
   action: { symbol: 'b' }
+  uppercasedStateAction: { symbol: 'B' }
   hintStyle: bHint
-  uppercased:
-    foregroundStyle: bUpperFg
-    action: { symbol: 'B' }
-    hintStyle: bUpperHint
 
 bLowerFg:
   buttonStyleType: text
@@ -1442,18 +1113,6 @@ bHint:
 
 bHintFg:
   buttonStyleType: text
-  text: 'b'
-  fontSize: 30
-  fontWeight: regular
-  normalColor: *textPrimary
-
-bUpperHint:
-  size: { width: 48, height: 54 }
-  backgroundStyle: hintPanelBg
-  foregroundStyle: bUpperHintFg
-
-bUpperHintFg:
-  buttonStyleType: text
   text: 'B'
   fontSize: 30
   fontWeight: regular
@@ -1462,12 +1121,10 @@ nButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: nLowerFg
+  uppercasedStateForegroundStyle: nUpperFg
   action: { symbol: 'n' }
+  uppercasedStateAction: { symbol: 'N' }
   hintStyle: nHint
-  uppercased:
-    foregroundStyle: nUpperFg
-    action: { symbol: 'N' }
-    hintStyle: nUpperHint
 
 nLowerFg:
   buttonStyleType: text
@@ -1492,18 +1149,6 @@ nHint:
 
 nHintFg:
   buttonStyleType: text
-  text: 'n'
-  fontSize: 30
-  fontWeight: regular
-  normalColor: *textPrimary
-
-nUpperHint:
-  size: { width: 48, height: 54 }
-  backgroundStyle: hintPanelBg
-  foregroundStyle: nUpperHintFg
-
-nUpperHintFg:
-  buttonStyleType: text
   text: 'N'
   fontSize: 30
   fontWeight: regular
@@ -1512,12 +1157,10 @@ mButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: mLowerFg
+  uppercasedStateForegroundStyle: mUpperFg
   action: { symbol: 'm' }
+  uppercasedStateAction: { symbol: 'M' }
   hintStyle: mHint
-  uppercased:
-    foregroundStyle: mUpperFg
-    action: { symbol: 'M' }
-    hintStyle: mUpperHint
 
 mLowerFg:
   buttonStyleType: text
@@ -1542,59 +1185,18 @@ mHint:
 
 mHintFg:
   buttonStyleType: text
-  text: 'm'
-  fontSize: 30
-  fontWeight: regular
-  normalColor: *textPrimary
-
-mUpperHint:
-  size: { width: 48, height: 54 }
-  backgroundStyle: hintPanelBg
-  foregroundStyle: mUpperHintFg
-
-mUpperHintFg:
-  buttonStyleType: text
   text: 'M'
   fontSize: 30
   fontWeight: regular
   normalColor: *textPrimary
 
-
 shiftButton:
   size: { width: '15/100' }
   backgroundStyle: funcKeyBg
   foregroundStyle: shiftIcon
+  uppercasedStateForegroundStyle: shiftFillIcon
+  capsLockedStateForegroundStyle: capsLockIcon
   action: shift
-  uppercased:
-    backgroundStyle: charKeyBg
-    foregroundStyle: shiftFillIcon
-  capsLocked:
-    backgroundStyle: charKeyBg
-    foregroundStyle: capsLockIcon
-
-alphaEnterButton:
-  size: { width: '25/100' }
-  backgroundStyle: funcKeyBg
-  foregroundStyle: enterNormalLabel
-  action: enter
-  states:
-    - when:
-        returnKeyType: [1, 2, 3, 4, 5, 6, 7, 8, 9, 11]
-      backgroundStyle: accentKeyBg
-      foregroundStyle: enterAccentLabel
-    - when:
-        returnKeyEnabled: false
-      disabled: true
-      backgroundStyle: funcKeyBg
-      foregroundStyle: enterDisabledLabel
-
-enterDisabledLabel:
-  buttonStyleType: text
-  text: '$returnKeyType'
-  fontSize: 15
-  fontWeight: regular
-  normalColor: *textDisabled
-  highlightColor: *textDisabled
 
 shiftIcon:
   buttonStyleType: systemImage
@@ -1677,6 +1279,21 @@ alphaSpaceLabel:
   fontWeight: regular
   normalColor: *textPrimary
   highlightColor: *textPrimary
+
+alphaEnterButton:
+  size: { width: '25/100' }
+  backgroundStyle: funcKeyBg
+  foregroundStyle: enterNormalLabel
+  action: enter
+  notification:
+    - alphaEnterReturnKeyTypeNotification
+
+alphaEnterReturnKeyTypeNotification:
+  notificationType: returnKeyType
+  returnKeyType: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  backgroundStyle: accentKeyBg
+  foregroundStyle: enterAccentLabel
+  action: enter
 
 enterNormalLabel:
   buttonStyleType: text

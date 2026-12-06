@@ -1,11 +1,9 @@
-# iOS 26 Native T9 Skin (Hamster / Yuanshu Schema v2)
+# iOS 26 Native T9 Skin for Yuanshu / Hamster
 preeditHeight: 24
 toolbarHeight: 44
 keyboardHeight: 220
 
 _palette:
-  # Tip: On iOS 26+, change keyboardBg to '#D0D3DB01' (light) or '#25252701' (dark)
-  # if you prefer the translucent system keyboard platter to show through.
   keyboardBg: &keyboardBg '#1B1B1D01'
   dividerColor: &dividerColor '#FFFFFF1C'
   charKeyBg: &charKeyBg '#FFFFFF2A'
@@ -19,7 +17,6 @@ _palette:
   accentKeyLowerEdge: &accentKeyLowerEdge '#004C99'
   textPrimary: &textPrimary '#FFFFFF'
   textAccent: &textAccent '#FFFFFF'
-  textDisabled: &textDisabled '#8E8E93'
   textMuted: &textMuted '#AEAEB2'
   preferredPillBg: &preferredPillBg '#FFFFFF22'
   pinyinHighlightBg: &pinyinHighlightBg '#FFFFFF24'
@@ -93,7 +90,6 @@ toolbarMenuIcon:
 
 toolbarSpacer:
   backgroundStyle: transparentBg
-  disabled: true
 
 toolbarDismissBtn:
   size: { width: 42 }
@@ -143,7 +139,6 @@ expandFilterBtn:
 candidateVertDivider:
   size: { width: 1 }
   backgroundStyle: candidateVertDividerBg
-  disabled: true
 
 candidateVertDividerBg:
   buttonStyleType: geometry
@@ -157,7 +152,7 @@ expandChevronIcon:
   fontSize: 16
   fontWeight: regular
   normalColor: *textPrimary
-  highlightColor: *textDisabled
+  highlightColor: *textMuted
 
 candidateFilterPanelStyle:
   fontSize: 17

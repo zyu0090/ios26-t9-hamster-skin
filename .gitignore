@@ -2,7 +2,6 @@
 *.cskin
 *.zip
 releases/
-iOS26-T9-v1/
 
 # OS & Python caches
 .DS_Store

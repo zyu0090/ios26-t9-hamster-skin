@@ -111,7 +111,7 @@ function Render-T9Keyboard([string]$jsonPath, [string]$iconPngPath, [float]$logi
     $funcBg = Parse-HexColor $spec.funcKeyBg.normalColor
     $funcEdge = Parse-HexColor $spec.funcKeyBg.normalLowerEdgeColor
     $textPrimary = Parse-HexColor $spec.key123Label.normalColor
-    $textDisabled = Parse-HexColor $spec.enterDisabledLabel.normalColor
+    $textDisabled = Parse-HexColor $spec.toolbarMenuIcon.normalColor
     $pillBg = Parse-HexColor $spec.horizontalCandidateStyle.preferredBackgroundColor
 
     $topStripH = 32.0

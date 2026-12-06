@@ -1,11 +1,9 @@
-# iOS 26 Native T9 Skin (Hamster / Yuanshu Schema v2)
+# iOS 26 Native T9 Skin for Yuanshu / Hamster
 preeditHeight: 24
 toolbarHeight: 84
 keyboardHeight: 220
 
 _palette:
-  # Tip: On iOS 26+, change keyboardBg to '#D0D3DB01' (light) or '#25252701' (dark)
-  # if you prefer the translucent system keyboard platter to show through.
   keyboardBg: &keyboardBg '#1B1B1D01'
   dividerColor: &dividerColor '#FFFFFF1C'
   charKeyBg: &charKeyBg '#FFFFFF2A'
@@ -19,7 +17,6 @@ _palette:
   accentKeyLowerEdge: &accentKeyLowerEdge '#004C99'
   textPrimary: &textPrimary '#FFFFFF'
   textAccent: &textAccent '#FFFFFF'
-  textDisabled: &textDisabled '#8E8E93'
   textMuted: &textMuted '#AEAEB2'
   preferredPillBg: &preferredPillBg '#FFFFFF22'
   pinyinHighlightBg: &pinyinHighlightBg '#FFFFFF24'
@@ -119,7 +116,6 @@ candidateRowStyle:
 toolbarTopStrip:
   backgroundStyle: topDividerStripBg
   action: none
-  disabled: true
 
 toolbarMenuBtn:
   size: { width: 42 }
@@ -137,7 +133,6 @@ toolbarMenuIcon:
 
 toolbarSpacer:
   backgroundStyle: transparentBg
-  disabled: true
 
 toolbarDismissBtn:
   size: { width: 42 }
@@ -217,7 +212,6 @@ expandFilterBtn:
 candidateVertDivider:
   size: { width: 1 }
   backgroundStyle: candidateVertDividerBg
-  disabled: true
 
 candidateVertDividerBg:
   buttonStyleType: geometry
@@ -231,7 +225,7 @@ expandChevronIcon:
   fontSize: 16
   fontWeight: regular
   normalColor: *textPrimary
-  highlightColor: *textDisabled
+  highlightColor: *textMuted
 
 candidateFilterPanelStyle:
   fontSize: 17
@@ -1139,16 +1133,13 @@ t9Key9Hint_0_4Fg:
   normalColor: *textPrimary
   highlightColor: *textAccent
 
-
 keySelectPinyin:
   size: { width: '1/3' }
   backgroundStyle: charKeyBg
   foregroundStyle: keySelectPinyinLabel
   action: none
+  preeditStateAction: { shortcut: '#重输' }
   swipeUpAction: { shortcut: '#方案切换' }
-  preediting:
-    action: { shortcut: '#重输' }
-    swipeUpAction: { shortcut: '#candidateFilterPanelToggle' }
 
 keySelectPinyinLabel:
   buttonStyleType: text
@@ -1163,8 +1154,14 @@ spaceButton:
   backgroundStyle: charKeyBg
   foregroundStyle: spaceIdleLabel
   action: space
-  preediting:
-    foregroundStyle: spaceSelectLabel
+  notification:
+    - spacePreeditChangedNotification
+
+spacePreeditChangedNotification:
+  notificationType: preeditChanged
+  backgroundStyle: charKeyBg
+  foregroundStyle: spaceSelectLabel
+  action: space
 
 spaceIdleLabel:
   buttonStyleType: text
@@ -1187,11 +1184,16 @@ kaomojiSplitButton:
   backgroundStyle: charKeyBg
   foregroundStyle: kaomojiIconFg
   action: { keyboardType: kaomoji }
+  preeditStateAction: { character: "'" }
   swipeUpAction: { keyboardType: emojis }
-  preediting:
-    foregroundStyle: splitLabel
-    action: { character: "'" }
-    swipeUpAction: ~
+  notification:
+    - kaomojiPreeditChangedNotification
+
+kaomojiPreeditChangedNotification:
+  notificationType: preeditChanged
+  backgroundStyle: charKeyBg
+  foregroundStyle: splitLabel
+  action: { character: "'" }
 
 kaomojiIconFg:
   buttonStyleType: fileImage
@@ -1214,8 +1216,6 @@ backspaceButton:
   foregroundStyle: backspaceIcon
   action: backspace
   repeatAction: backspace
-  preediting:
-    swipeUpAction: { shortcut: '#重输' }
 
 backspaceIcon:
   buttonStyleType: systemImage
@@ -1231,20 +1231,30 @@ enterButton:
   backgroundStyle: funcKeyBg
   foregroundStyle: enterNormalLabel
   action: enter
-  states:
-    - when:
-        returnKeyType: [1, 2, 3, 4, 5, 6, 7, 8, 9, 11]
-      backgroundStyle: accentKeyBg
-      foregroundStyle: enterAccentLabel
-    - when:
-        returnKeyEnabled: false
-      disabled: true
-      backgroundStyle: funcKeyBg
-      foregroundStyle: enterDisabledLabel
-  preediting:
-    disabled: false
-    backgroundStyle: funcKeyBg
-    foregroundStyle: enterConfirmLabel
+  notification:
+    - enterPreeditChangedNotification
+    - enterReturnKeyTypeNotification
+
+enterReturnKeyTypeNotification:
+  notificationType: returnKeyType
+  returnKeyType: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  backgroundStyle: accentKeyBg
+  foregroundStyle: enterAccentLabel
+  action: enter
+
+enterPreeditChangedNotification:
+  notificationType: preeditChanged
+  backgroundStyle: funcKeyBg
+  foregroundStyle: enterConfirmLabel
+  action: enter
+
+enterConfirmLabel:
+  buttonStyleType: text
+  text: '确认'
+  fontSize: 17
+  fontWeight: regular
+  normalColor: *textPrimary
+  highlightColor: *textPrimary
 
 enterNormalLabel:
   buttonStyleType: text
@@ -1261,18 +1271,3 @@ enterAccentLabel:
   fontWeight: regular
   normalColor: *textAccent
   highlightColor: *textAccent
-
-enterDisabledLabel:
-  buttonStyleType: text
-  text: '$returnKeyType'
-  fontSize: 17
-  fontWeight: regular
-  normalColor: *textDisabled
-  highlightColor: *textDisabled
-enterConfirmLabel:
-  buttonStyleType: text
-  text: '确认'
-  fontSize: 17
-  fontWeight: regular
-  normalColor: *textPrimary
-  highlightColor: *textPrimary

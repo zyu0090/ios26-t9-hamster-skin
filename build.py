@@ -4,14 +4,12 @@ from __future__ import annotations
 Build, validate, and package the 1:1 pixel-accurate iOS 26 Native T9 skin
 for Yuanshu / Hamster Input Method (.cskin).
 
-Produces two properly structured .cskin archives (each wrapped in a single
-top-level skin directory as required by Yuanshu's importer / package_skin.sh):
-  1. iOS26-T9.cskin     -> Schema v2 (TestFlight 4.0.0(713+) / v2 runtime)
-  2. iOS26-T9-v1.cskin  -> Schema v1 compatible (App Store 2.2.3 & auto-migrates on v2)
+Uses universal compatible YAML (same architecture as kongshan-suying):
+works natively on App Store Yuanshu (2.2.3+) and auto-migrates cleanly on
+TestFlight 4.0.0(713+). Packages a single .cskin archive wrapped in a
+top-level 'iOS26-T9/' directory as required by Yuanshu's importer.
 """
 
-import os
-import re
 import shutil
 import sys
 import zipfile
@@ -19,17 +17,15 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent
-SKIN_V2_NAME = "iOS26-T9"
-SKIN_V1_NAME = "iOS26-T9-v1"
-SKIN_V2_DIR = ROOT / SKIN_V2_NAME
-SKIN_V1_DIR = ROOT / SKIN_V1_NAME
+SKIN_NAME = "iOS26-T9"
+SKIN_DIR = ROOT / SKIN_NAME
 RELEASES_DIR = ROOT / "releases"
 ASSETS_DEMO = ROOT / "assets" / "demo.png"
 
 PALETTES = {
     "light": {
         # Alpha 01 lets iOS 26 Liquid Glass rounded keyboard platter show through
-        # (no square corner clipping!) while showing native #D0D3DB in classic apps like WeChat.
+        # while showing native #D0D3DB in classic apps like WeChat.
         "keyboardBg": "#D0D3DB01",
         "dividerColor": "#0000001A",
         "charKeyBg": "#FFFFFF",
@@ -43,7 +39,6 @@ PALETTES = {
         "accentKeyLowerEdge": "#0051B3",
         "textPrimary": "#000000",
         "textAccent": "#FFFFFF",
-        "textDisabled": "#6C737E",
         "textMuted": "#5A606B",
         "preferredPillBg": "#F7F8FA",
         "pinyinHighlightBg": "#00000018",
@@ -69,7 +64,6 @@ PALETTES = {
         "accentKeyLowerEdge": "#004C99",
         "textPrimary": "#FFFFFF",
         "textAccent": "#FFFFFF",
-        "textDisabled": "#8E8E93",
         "textMuted": "#AEAEB2",
         "preferredPillBg": "#FFFFFF22",
         "pinyinHighlightBg": "#FFFFFF24",
@@ -95,7 +89,6 @@ def shared_header_and_areas(
     preedit_h: int,
     toolbar_h: int,
     kb_h: int,
-    schema_v: int,
     is_t9: bool = False,
     is_landscape: bool = False,
     need_accent: bool = False,
@@ -110,12 +103,11 @@ def shared_header_and_areas(
     cand_inset_b = 5 if is_landscape else 8
     key_inset_v = 2.5 if is_landscape else 3.5
     key_inset_h = 2.5 if is_landscape else 3.0
-    dis_line = "\n  disabled: true" if schema_v == 2 else ""
 
     optional_styles = []
     if is_t9:
         optional_styles.append(
-            f"""topDividerStripBg:
+            """topDividerStripBg:
   buttonStyleType: geometry
   normalColor: *keyboardBg
   normalLowerEdgeColor: *dividerColor
@@ -183,7 +175,7 @@ candidateRowStyle:
 
 toolbarTopStrip:
   backgroundStyle: topDividerStripBg
-  action: none{dis_line}
+  action: none
 
 toolbarMenuBtn:
   size: {{ width: 42 }}
@@ -200,7 +192,7 @@ toolbarMenuIcon:
   highlightColor: *textPrimary
 
 toolbarSpacer:
-  backgroundStyle: transparentBg{dis_line}
+  backgroundStyle: transparentBg
 
 toolbarDismissBtn:
   size: {{ width: 42 }}
@@ -249,7 +241,7 @@ t9PinyinCellFg:
   highlightColor: *textPrimary
 """
     else:
-        toolbar_block = f"""
+        toolbar_block = """
 toolbarStyle:
   backgroundStyle: areaBg
 
@@ -261,24 +253,24 @@ toolbarLayout:
         - Cell: toolbarDismissBtn
 
 toolbarMenuBtn:
-  size: {{ width: 42 }}
+  size: { width: 42 }
   backgroundStyle: transparentBg
   foregroundStyle: toolbarMenuIcon
-  action: {{ shortcut: '#keyboardMenu' }}
+  action: { shortcut: '#keyboardMenu' }
 
 toolbarMenuIcon:
   buttonStyleType: systemImage
-  systemImageName: {{ ios: line.3.horizontal, android: menu }}
+  systemImageName: { ios: line.3.horizontal, android: menu }
   fontSize: 16
   fontWeight: regular
   normalColor: *textMuted
   highlightColor: *textPrimary
 
 toolbarSpacer:
-  backgroundStyle: transparentBg{dis_line}
+  backgroundStyle: transparentBg
 
 toolbarDismissBtn:
-  size: {{ width: 42 }}
+  size: { width: 42 }
   backgroundStyle: transparentBg
   foregroundStyle: expandChevronIcon
   action: dismissKeyboard
@@ -294,14 +286,12 @@ horizontalCandidatesLayout:
         - Cell: expandFilterBtn
 """
 
-    return f"""# iOS 26 Native T9 Skin (Hamster / Yuanshu Schema v{schema_v})
+    return f"""# iOS 26 Native T9 Skin for Yuanshu / Hamster
 preeditHeight: {preedit_h}
 toolbarHeight: {toolbar_h}
 keyboardHeight: {kb_h}
 
 _palette:
-  # Tip: On iOS 26+, change keyboardBg to '#D0D3DB01' (light) or '#25252701' (dark)
-  # if you prefer the translucent system keyboard platter to show through.
   keyboardBg: &keyboardBg '{p["keyboardBg"]}'
   dividerColor: &dividerColor '{p["dividerColor"]}'
   charKeyBg: &charKeyBg '{p["charKeyBg"]}'
@@ -315,7 +305,6 @@ _palette:
   accentKeyLowerEdge: &accentKeyLowerEdge '{p["accentKeyLowerEdge"]}'
   textPrimary: &textPrimary '{p["textPrimary"]}'
   textAccent: &textAccent '{p["textAccent"]}'
-  textDisabled: &textDisabled '{p["textDisabled"]}'
   textMuted: &textMuted '{p["textMuted"]}'
   preferredPillBg: &preferredPillBg '{p["preferredPillBg"]}'
   pinyinHighlightBg: &pinyinHighlightBg '{p["pinyinHighlightBg"]}'
@@ -394,7 +383,7 @@ expandFilterBtn:
 
 candidateVertDivider:
   size: {{ width: 1 }}
-  backgroundStyle: candidateVertDividerBg{dis_line}
+  backgroundStyle: candidateVertDividerBg
 
 candidateVertDividerBg:
   buttonStyleType: geometry
@@ -408,7 +397,7 @@ expandChevronIcon:
   fontSize: 16
   fontWeight: regular
   normalColor: *textPrimary
-  highlightColor: *textDisabled
+  highlightColor: *textMuted
 
 candidateFilterPanelStyle:
   fontSize: 17
@@ -450,94 +439,12 @@ keyboardStyle:
 """
 
 
-def enter_and_backspace_styles(font_size: float, icon_size: float, schema_v: int, is_t9_or_cn: bool = True) -> str:
-    if schema_v == 2:
-        bs_preedit = "\n  preediting:\n    swipeUpAction: { shortcut: '#重输' }" if is_t9_or_cn else ""
-        enter_preedit = (
-            """
-  preediting:
-    disabled: false
-    backgroundStyle: funcKeyBg
-    foregroundStyle: enterConfirmLabel"""
-            if is_t9_or_cn
-            else ""
-        )
-        confirm_label = (
-            f"""
-enterConfirmLabel:
-  buttonStyleType: text
-  text: '确认'
-  fontSize: {font_size}
-  fontWeight: regular
-  normalColor: *textPrimary
-  highlightColor: *textPrimary"""
-            if is_t9_or_cn
-            else ""
-        )
-        return f"""
-backspaceButton:
-  size: {{ height: '1/4' }}
-  backgroundStyle: funcKeyBg
-  foregroundStyle: backspaceIcon
-  action: backspace
-  repeatAction: backspace{bs_preedit}
-
-backspaceIcon:
-  buttonStyleType: systemImage
-  systemImageName: {{ ios: delete.left, android: backspace }}
-  highlightSystemImageName: {{ ios: delete.left.fill, android: backspace }}
-  fontSize: {icon_size}
-  fontWeight: regular
-  normalColor: *textPrimary
-  highlightColor: *textPrimary
-
-enterButton:
-  size: {{ height: '2/4' }}
-  backgroundStyle: funcKeyBg
-  foregroundStyle: enterNormalLabel
-  action: enter
-  states:
-    - when:
-        returnKeyType: [1, 2, 3, 4, 5, 6, 7, 8, 9, 11]
-      backgroundStyle: accentKeyBg
-      foregroundStyle: enterAccentLabel
-    - when:
-        returnKeyEnabled: false
-      disabled: true
-      backgroundStyle: funcKeyBg
-      foregroundStyle: enterDisabledLabel{enter_preedit}
-
-enterNormalLabel:
-  buttonStyleType: text
-  text: '$returnKeyType'
-  fontSize: {font_size}
-  fontWeight: regular
-  normalColor: *textPrimary
-  highlightColor: *textPrimary
-
-enterAccentLabel:
-  buttonStyleType: text
-  text: '$returnKeyType'
-  fontSize: {font_size}
-  fontWeight: regular
-  normalColor: *textAccent
-  highlightColor: *textAccent
-
-enterDisabledLabel:
-  buttonStyleType: text
-  text: '$returnKeyType'
-  fontSize: {font_size}
-  fontWeight: regular
-  normalColor: *textDisabled
-  highlightColor: *textDisabled{confirm_label}
-"""
-    else:
-        # Schema v1 notifications (compatible with App Store 2.2.3 AND auto-migrates on TF 4.0.0+)
-        notifs = ["enterReturnKeyTypeNotification"]
-        extra_notifs = ""
-        if is_t9_or_cn:
-            notifs.insert(0, "enterPreeditChangedNotification")
-            extra_notifs = f"""
+def enter_and_backspace_styles(font_size: float, icon_size: float, is_t9_or_cn: bool = True) -> str:
+    notifs = ["enterReturnKeyTypeNotification"]
+    extra_notifs = ""
+    if is_t9_or_cn:
+        notifs.insert(0, "enterPreeditChangedNotification")
+        extra_notifs = f"""
 enterPreeditChangedNotification:
   notificationType: preeditChanged
   backgroundStyle: funcKeyBg
@@ -552,8 +459,8 @@ enterConfirmLabel:
   normalColor: *textPrimary
   highlightColor: *textPrimary
 """
-        notif_yaml = "\n".join(f"    - {n}" for n in notifs)
-        return f"""
+    notif_yaml = "\n".join(f"    - {n}" for n in notifs)
+    return f"""
 backspaceButton:
   size: {{ height: '1/4' }}
   backgroundStyle: funcKeyBg
@@ -603,7 +510,7 @@ enterAccentLabel:
 """
 
 
-def build_pinyin_t9(mode: str, is_landscape: bool, schema_v: int) -> str:
+def build_pinyin_t9(mode: str, is_landscape: bool) -> str:
     p = PALETTES[mode]
     preedit_h = 20 if is_landscape else 24
     toolbar_h = 62 if is_landscape else 84
@@ -616,7 +523,7 @@ def build_pinyin_t9(mode: str, is_landscape: bool, schema_v: int) -> str:
     kaomoji_h = 36 if is_landscape else 28
 
     header = shared_header_and_areas(
-        p, preedit_h, toolbar_h, kb_h, schema_v,
+        p, preedit_h, toolbar_h, kb_h,
         is_t9=True, is_landscape=is_landscape,
         need_accent=True, need_hint_panel=True, need_hint_selected=True,
     )
@@ -693,126 +600,6 @@ def build_pinyin_t9(mode: str, is_landscape: bool, schema_v: int) -> str:
 
 {items_yaml}"""
         )
-
-    if schema_v == 2:
-        dynamic_bottom_and_split = f"""
-keySelectPinyin:
-  size: {{ width: '1/3' }}
-  backgroundStyle: charKeyBg
-  foregroundStyle: keySelectPinyinLabel
-  action: none
-  swipeUpAction: {{ shortcut: '#方案切换' }}
-  preediting:
-    action: {{ shortcut: '#重输' }}
-    swipeUpAction: {{ shortcut: '#candidateFilterPanelToggle' }}
-
-keySelectPinyinLabel:
-  buttonStyleType: text
-  text: '选拼音'
-  fontSize: {f_func}
-  fontWeight: regular
-  normalColor: *textPrimary
-  highlightColor: *textPrimary
-
-spaceButton:
-  size: {{ width: '2/3' }}
-  backgroundStyle: charKeyBg
-  foregroundStyle: spaceIdleLabel
-  action: space
-  preediting:
-    foregroundStyle: spaceSelectLabel
-
-spaceIdleLabel:
-  buttonStyleType: text
-  text: '空格'
-  fontSize: {f_func}
-  fontWeight: regular
-  normalColor: *textPrimary
-  highlightColor: *textPrimary
-
-spaceSelectLabel:
-  buttonStyleType: text
-  text: '选定'
-  fontSize: {f_func}
-  fontWeight: regular
-  normalColor: *textPrimary
-  highlightColor: *textPrimary
-
-kaomojiSplitButton:
-  size: {{ height: '1/4' }}
-  backgroundStyle: charKeyBg
-  foregroundStyle: kaomojiIconFg
-  action: {{ keyboardType: kaomoji }}
-  swipeUpAction: {{ keyboardType: emojis }}
-  preediting:
-    foregroundStyle: splitLabel
-    action: {{ character: "'" }}
-    swipeUpAction: ~
-"""
-    else:
-        dynamic_bottom_and_split = f"""
-keySelectPinyin:
-  size: {{ width: '1/3' }}
-  backgroundStyle: charKeyBg
-  foregroundStyle: keySelectPinyinLabel
-  action: none
-  preeditStateAction: {{ shortcut: '#重输' }}
-  swipeUpAction: {{ shortcut: '#方案切换' }}
-
-keySelectPinyinLabel:
-  buttonStyleType: text
-  text: '选拼音'
-  fontSize: {f_func}
-  fontWeight: regular
-  normalColor: *textPrimary
-  highlightColor: *textPrimary
-
-spaceButton:
-  size: {{ width: '2/3' }}
-  backgroundStyle: charKeyBg
-  foregroundStyle: spaceIdleLabel
-  action: space
-  notification:
-    - spacePreeditChangedNotification
-
-spacePreeditChangedNotification:
-  notificationType: preeditChanged
-  backgroundStyle: charKeyBg
-  foregroundStyle: spaceSelectLabel
-  action: space
-
-spaceIdleLabel:
-  buttonStyleType: text
-  text: '空格'
-  fontSize: {f_func}
-  fontWeight: regular
-  normalColor: *textPrimary
-  highlightColor: *textPrimary
-
-spaceSelectLabel:
-  buttonStyleType: text
-  text: '选定'
-  fontSize: {f_func}
-  fontWeight: regular
-  normalColor: *textPrimary
-  highlightColor: *textPrimary
-
-kaomojiSplitButton:
-  size: {{ height: '1/4' }}
-  backgroundStyle: charKeyBg
-  foregroundStyle: kaomojiIconFg
-  action: {{ keyboardType: kaomoji }}
-  preeditStateAction: {{ character: "'" }}
-  swipeUpAction: {{ keyboardType: emojis }}
-  notification:
-    - kaomojiPreeditChangedNotification
-
-kaomojiPreeditChangedNotification:
-  notificationType: preeditChanged
-  backgroundStyle: charKeyBg
-  foregroundStyle: splitLabel
-  action: {{ character: "'" }}
-"""
 
     body = f"""
 keyboardLayout:
@@ -911,7 +698,68 @@ keyABCLabel:
   highlightColor: *textPrimary
 
 {"".join(t9_blocks)}
-{dynamic_bottom_and_split}
+keySelectPinyin:
+  size: {{ width: '1/3' }}
+  backgroundStyle: charKeyBg
+  foregroundStyle: keySelectPinyinLabel
+  action: none
+  preeditStateAction: {{ shortcut: '#重输' }}
+  swipeUpAction: {{ shortcut: '#方案切换' }}
+
+keySelectPinyinLabel:
+  buttonStyleType: text
+  text: '选拼音'
+  fontSize: {f_func}
+  fontWeight: regular
+  normalColor: *textPrimary
+  highlightColor: *textPrimary
+
+spaceButton:
+  size: {{ width: '2/3' }}
+  backgroundStyle: charKeyBg
+  foregroundStyle: spaceIdleLabel
+  action: space
+  notification:
+    - spacePreeditChangedNotification
+
+spacePreeditChangedNotification:
+  notificationType: preeditChanged
+  backgroundStyle: charKeyBg
+  foregroundStyle: spaceSelectLabel
+  action: space
+
+spaceIdleLabel:
+  buttonStyleType: text
+  text: '空格'
+  fontSize: {f_func}
+  fontWeight: regular
+  normalColor: *textPrimary
+  highlightColor: *textPrimary
+
+spaceSelectLabel:
+  buttonStyleType: text
+  text: '选定'
+  fontSize: {f_func}
+  fontWeight: regular
+  normalColor: *textPrimary
+  highlightColor: *textPrimary
+
+kaomojiSplitButton:
+  size: {{ height: '1/4' }}
+  backgroundStyle: charKeyBg
+  foregroundStyle: kaomojiIconFg
+  action: {{ keyboardType: kaomoji }}
+  preeditStateAction: {{ character: "'" }}
+  swipeUpAction: {{ keyboardType: emojis }}
+  notification:
+    - kaomojiPreeditChangedNotification
+
+kaomojiPreeditChangedNotification:
+  notificationType: preeditChanged
+  backgroundStyle: charKeyBg
+  foregroundStyle: splitLabel
+  action: {{ character: "'" }}
+
 kaomojiIconFg:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
@@ -926,11 +774,11 @@ splitLabel:
   fontWeight: regular
   normalColor: *textPrimary
   highlightColor: *textPrimary
-{enter_and_backspace_styles(f_func, f_icon, schema_v, is_t9_or_cn=True)}"""
+{enter_and_backspace_styles(f_func, f_icon, is_t9_or_cn=True)}"""
     return header + body
 
 
-def build_alphabetic(mode: str, is_landscape: bool, schema_v: int) -> str:
+def build_alphabetic(mode: str, is_landscape: bool) -> str:
     p = PALETTES[mode]
     preedit_h = 20 if is_landscape else 24
     toolbar_h = 38 if is_landscape else 44
@@ -940,7 +788,7 @@ def build_alphabetic(mode: str, is_landscape: bool, schema_v: int) -> str:
     f_icon = 19 if is_landscape else 22
 
     header = shared_header_and_areas(
-        p, preedit_h, toolbar_h, kb_h, schema_v,
+        p, preedit_h, toolbar_h, kb_h,
         is_t9=False, is_landscape=is_landscape,
         need_accent=True, need_hint_panel=True, need_hint_selected=False,
     )
@@ -953,63 +801,8 @@ def build_alphabetic(mode: str, is_landscape: bool, schema_v: int) -> str:
 
     def add_letter(ch: str, width_expr: str, bounds_yaml: str = ""):
         u = ch.upper()
-        if schema_v == 2:
-            key_defs.append(
-                f"""{ch}Button:
-  size: {{ width: '{width_expr}' }}{bounds_yaml}
-  backgroundStyle: charKeyBg
-  foregroundStyle: {ch}LowerFg
-  action: {{ symbol: '{ch}' }}
-  hintStyle: {ch}Hint
-  uppercased:
-    foregroundStyle: {ch}UpperFg
-    action: {{ symbol: '{u}' }}
-    hintStyle: {ch}UpperHint
-
-{ch}LowerFg:
-  buttonStyleType: text
-  text: '{ch}'
-  fontSize: {f_letter}
-  fontWeight: regular
-  normalColor: *textPrimary
-  highlightColor: *textPrimary
-
-{ch}UpperFg:
-  buttonStyleType: text
-  text: '{u}'
-  fontSize: {f_letter}
-  fontWeight: regular
-  normalColor: *textPrimary
-  highlightColor: *textPrimary
-
-{ch}Hint:
-  size: {{ width: 48, height: 54 }}
-  backgroundStyle: hintPanelBg
-  foregroundStyle: {ch}HintFg
-
-{ch}HintFg:
-  buttonStyleType: text
-  text: '{ch}'
-  fontSize: 30
-  fontWeight: regular
-  normalColor: *textPrimary
-
-{ch}UpperHint:
-  size: {{ width: 48, height: 54 }}
-  backgroundStyle: hintPanelBg
-  foregroundStyle: {ch}UpperHintFg
-
-{ch}UpperHintFg:
-  buttonStyleType: text
-  text: '{u}'
-  fontSize: 30
-  fontWeight: regular
-  normalColor: *textPrimary
-"""
-            )
-        else:
-            key_defs.append(
-                f"""{ch}Button:
+        key_defs.append(
+            f"""{ch}Button:
   size: {{ width: '{width_expr}' }}{bounds_yaml}
   backgroundStyle: charKeyBg
   foregroundStyle: {ch}LowerFg
@@ -1046,7 +839,7 @@ def build_alphabetic(mode: str, is_landscape: bool, schema_v: int) -> str:
   fontWeight: regular
   normalColor: *textPrimary
 """
-            )
+        )
 
     for ch in row1:
         add_letter(ch, "1/10")
@@ -1062,69 +855,6 @@ def build_alphabetic(mode: str, is_landscape: bool, schema_v: int) -> str:
 
     def subviews_yaml(names):
         return "\n".join(f"        - Cell: {n}" for n in names)
-
-    if schema_v == 2:
-        shift_and_enter = f"""
-shiftButton:
-  size: {{ width: '15/100' }}
-  backgroundStyle: funcKeyBg
-  foregroundStyle: shiftIcon
-  action: shift
-  uppercased:
-    backgroundStyle: charKeyBg
-    foregroundStyle: shiftFillIcon
-  capsLocked:
-    backgroundStyle: charKeyBg
-    foregroundStyle: capsLockIcon
-
-alphaEnterButton:
-  size: {{ width: '25/100' }}
-  backgroundStyle: funcKeyBg
-  foregroundStyle: enterNormalLabel
-  action: enter
-  states:
-    - when:
-        returnKeyType: [1, 2, 3, 4, 5, 6, 7, 8, 9, 11]
-      backgroundStyle: accentKeyBg
-      foregroundStyle: enterAccentLabel
-    - when:
-        returnKeyEnabled: false
-      disabled: true
-      backgroundStyle: funcKeyBg
-      foregroundStyle: enterDisabledLabel
-
-enterDisabledLabel:
-  buttonStyleType: text
-  text: '$returnKeyType'
-  fontSize: {f_func}
-  fontWeight: regular
-  normalColor: *textDisabled
-  highlightColor: *textDisabled
-"""
-    else:
-        shift_and_enter = """
-shiftButton:
-  size: { width: '15/100' }
-  backgroundStyle: funcKeyBg
-  foregroundStyle: shiftIcon
-  uppercasedStateForegroundStyle: shiftFillIcon
-  capsLockedStateForegroundStyle: capsLockIcon
-  action: shift
-
-alphaEnterButton:
-  size: { width: '25/100' }
-  backgroundStyle: funcKeyBg
-  foregroundStyle: enterNormalLabel
-  action: enter
-  notification:
-    - alphaEnterReturnKeyTypeNotification
-
-alphaEnterReturnKeyTypeNotification:
-  notificationType: returnKeyType
-  returnKeyType: [1, 2, 3, 4, 5, 6, 7, 8, 9, 11]
-  backgroundStyle: accentKeyBg
-  foregroundStyle: enterAccentLabel
-"""
 
     body = f"""
 keyboardLayout:
@@ -1147,7 +877,14 @@ keyboardLayout:
         - Cell: alphaEnterButton
 
 {"".join(key_defs)}
-{shift_and_enter}
+shiftButton:
+  size: {{ width: '15/100' }}
+  backgroundStyle: funcKeyBg
+  foregroundStyle: shiftIcon
+  uppercasedStateForegroundStyle: shiftFillIcon
+  capsLockedStateForegroundStyle: capsLockIcon
+  action: shift
+
 shiftIcon:
   buttonStyleType: systemImage
   systemImageName: {{ ios: shift, android: arrow_upward }}
@@ -1230,6 +967,21 @@ alphaSpaceLabel:
   normalColor: *textPrimary
   highlightColor: *textPrimary
 
+alphaEnterButton:
+  size: {{ width: '25/100' }}
+  backgroundStyle: funcKeyBg
+  foregroundStyle: enterNormalLabel
+  action: enter
+  notification:
+    - alphaEnterReturnKeyTypeNotification
+
+alphaEnterReturnKeyTypeNotification:
+  notificationType: returnKeyType
+  returnKeyType: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  backgroundStyle: accentKeyBg
+  foregroundStyle: enterAccentLabel
+  action: enter
+
 enterNormalLabel:
   buttonStyleType: text
   text: '$returnKeyType'
@@ -1249,7 +1001,7 @@ enterAccentLabel:
     return header + body
 
 
-def build_numeric(mode: str, is_landscape: bool, schema_v: int) -> str:
+def build_numeric(mode: str, is_landscape: bool) -> str:
     p = PALETTES[mode]
     preedit_h = 20 if is_landscape else 24
     toolbar_h = 38 if is_landscape else 44
@@ -1259,7 +1011,7 @@ def build_numeric(mode: str, is_landscape: bool, schema_v: int) -> str:
     f_icon = 19 if is_landscape else 22
 
     header = shared_header_and_areas(
-        p, preedit_h, toolbar_h, kb_h, schema_v,
+        p, preedit_h, toolbar_h, kb_h,
         is_t9=False, is_landscape=is_landscape,
         need_accent=True, need_hint_panel=False, need_hint_selected=False,
     )
@@ -1420,11 +1172,11 @@ keyAtLabel:
   fontWeight: regular
   normalColor: *textPrimary
   highlightColor: *textPrimary
-{enter_and_backspace_styles(f_func, f_icon, schema_v, is_t9_or_cn=False)}"""
+{enter_and_backspace_styles(f_func, f_icon, is_t9_or_cn=False)}"""
     return header + body
 
 
-def build_symbolic(mode: str, is_landscape: bool, schema_v: int) -> str:
+def build_symbolic(mode: str, is_landscape: bool) -> str:
     p = PALETTES[mode]
     preedit_h = 20 if is_landscape else 24
     toolbar_h = 38 if is_landscape else 44
@@ -1433,53 +1185,10 @@ def build_symbolic(mode: str, is_landscape: bool, schema_v: int) -> str:
     f_icon = 19 if is_landscape else 22
 
     header = shared_header_and_areas(
-        p, preedit_h, toolbar_h, kb_h, schema_v,
+        p, preedit_h, toolbar_h, kb_h,
         is_t9=False, is_landscape=is_landscape,
         need_accent=False, need_hint_panel=False, need_hint_selected=False,
     )
-
-    if schema_v == 2:
-        lock_block = f"""
-symLockButton:
-  size: {{ width: '1/5' }}
-  backgroundStyle: funcKeyBg
-  foregroundStyle: unlockIcon
-  action: symbolicKeyboardLockStateToggle
-  states:
-    - when: {{ symbolicKeyboardLocked: true }}
-      backgroundStyle: charKeyBg
-      foregroundStyle: lockIcon
-
-lockIcon:
-  buttonStyleType: systemImage
-  systemImageName: {{ ios: lock.fill, android: lock }}
-  fontSize: {f_icon - 1}
-  fontWeight: regular
-  normalColor: *textPrimary
-  highlightColor: *textPrimary
-"""
-    else:
-        lock_block = f"""
-symLockButton:
-  size: {{ width: '1/5' }}
-  backgroundStyle: funcKeyBg
-  foregroundStyle:
-    - styleName: lockIcon
-      conditionKey: $symbolicKeyboardLockState
-      conditionValue: true
-    - styleName: unlockIcon
-      conditionKey: $symbolicKeyboardLockState
-      conditionValue: false
-  action: symbolicKeyboardLockStateToggle
-
-lockIcon:
-  buttonStyleType: systemImage
-  systemImageName: {{ ios: lock.fill, android: lock }}
-  fontSize: {f_icon - 1}
-  fontWeight: regular
-  normalColor: *textPrimary
-  highlightColor: *textPrimary
-"""
 
     body = f"""
 keyboardLayout:
@@ -1604,7 +1313,27 @@ symSpaceLabel:
   fontWeight: regular
   normalColor: *textPrimary
   highlightColor: *textPrimary
-{lock_block}
+
+symLockButton:
+  size: {{ width: '1/5' }}
+  backgroundStyle: funcKeyBg
+  foregroundStyle:
+    - styleName: lockIcon
+      conditionKey: $symbolicKeyboardLockState
+      conditionValue: true
+    - styleName: unlockIcon
+      conditionKey: $symbolicKeyboardLockState
+      conditionValue: false
+  action: symbolicKeyboardLockStateToggle
+
+lockIcon:
+  buttonStyleType: systemImage
+  systemImageName: {{ ios: lock.fill, android: lock }}
+  fontSize: {f_icon - 1}
+  fontWeight: regular
+  normalColor: *textPrimary
+  highlightColor: *textPrimary
+
 unlockIcon:
   buttonStyleType: systemImage
   systemImageName: {{ ios: lock.open, android: lock_open }}
@@ -1632,7 +1361,7 @@ symBackspaceIcon:
     return header + body
 
 
-def build_kaomoji(mode: str, is_landscape: bool, schema_v: int) -> str:
+def build_kaomoji(mode: str, is_landscape: bool) -> str:
     p = PALETTES[mode]
     preedit_h = 20 if is_landscape else 24
     toolbar_h = 38 if is_landscape else 44
@@ -1641,7 +1370,7 @@ def build_kaomoji(mode: str, is_landscape: bool, schema_v: int) -> str:
     f_icon = 19 if is_landscape else 22
 
     header = shared_header_and_areas(
-        p, preedit_h, toolbar_h, kb_h, schema_v,
+        p, preedit_h, toolbar_h, kb_h,
         is_t9=False, is_landscape=is_landscape,
         need_accent=False, need_hint_panel=False, need_hint_selected=False,
     )
@@ -1785,11 +1514,9 @@ kaoBackspaceIcon:
     return header + body
 
 
-def build_config_yaml(schema_v: int) -> str:
-    ver_line = "schemaVersion: 2\n" if schema_v == 2 else ""
-    name = "iOS 26 原生九宫格" if schema_v == 2 else "iOS 26 原生九宫格 (v1兼容)"
-    return f"""{ver_line}name: {name}
-author: Antigravity
+def build_config_yaml() -> str:
+    return """name: iOS 26 原生九宫格
+author: zyu0090
 
 pinyin:
   phone:
@@ -1838,23 +1565,22 @@ kaomoji:
 """
 
 
-def build_readme(schema_v: int) -> str:
-    edition = "Schema v2（适用于元书 TestFlight 4.0.0(713+) 及后续 v2 正式版）" if schema_v == 2 else "Schema v1 通用兼容版（适用于元书商店 2.2.3，并支持在 4.0.0+ 自动迁移升级）"
-    return f"""iOS 26 原生九宫格（T9）皮肤 — {edition}
+def build_readme() -> str:
+    return """iOS 26 原生九宫格（T9）皮肤 — 元书输入法全版本通用版
 
 一、特点
 1. 严格按照 iOS 26 原生中文九宫格（T9）1:1 像素级复刻：
-   - 5 列等宽布局，经典 5pt 圆角与 1pt 底部立体边
-   - 顶部双行候选栏：上行 29pt 横向拼音音节条（t9HorizontalSymbols）+ 0.5pt 分隔线，下行 47pt 横向候选栏与首选圆角白底胶囊
+   - 5 列等宽布局，经典 5pt 圆角与 1pt 柔和底部立体边
+   - 顶部双行候选栏：上行 32pt 横向拼音音节条（t9HorizontalSymbols）+ 1pt 分隔线，下行 52pt 横向候选栏与首选圆角白底胶囊
    - 待机态与打字态无缝切换：空格↔选定、^^颜文字↔分隔、发送↔确认
+   - 适配 iOS 26 液态玻璃圆角底座与深色半透明玻璃键帽
    - 完整配套浅色 / 深色双主题，以及英文 26 键、数字九宫格、分类符号、颜文字 5 套键盘
 
 二、推荐设置（还原截图效果）
-1. 输入方案：在「RIME - 方案列表管理」中启用并置顶「中文九键（雾凇·九宫格 / t9）」方案
-2. 内嵌输入：在「键盘设置」中开启「内嵌输入模式」，预编辑文本直接显示在输入框内，键盘顶部仅保留拼音条与候选栏
-3. 候选注释：在「键盘设置 - 候选文字」中关闭「候选 Comment」，呈现纯净原生候选栏
-4. 1 键标点候选（还原原生 iOS 顺序）：将随附的 t9.custom.yaml 放入元书 Rime/ 目录并点击「重新部署」，按下 1 键（,｡?!）即可直接弹出「， 。 ？ ！ …… ～ # ： 、 “”」候选（取代默认的 1 @ . / : _ - #）
-5. iOS 26 透明底座：默认已启用 alpha 01 透明底座（#D0D3DB01 / #1B1B1D01），自动贴合传统实色底板与 iOS 26 液态玻璃圆角底座
+1. 输入方案：在「RIME - 方案列表管理」中启用并置顶万象九键（wanxiang_t9i）或雾凇九宫格（t9）
+2. 内嵌输入：在「键盘设置」中开启「内嵌输入模式」，关闭「候选 Comment」，如手动调过高度请点「重置」
+3. 符号栏：在「输入行为 - 中文九键符号设置」中清空默认符号并保存，按 1 键时顶部不再显示多余符号
+4. 1 键原生标点体验：将配套的 ios_t9_punct.lua 放入 Rime/lua/、对应方案补丁放入 Rime/ 后重新部署
 
 三、按键快捷操作
 - 1~9 键：点击输入 T9 编码，上划直出数字 1~9，长按弹出对应标点/字母网格
@@ -1864,13 +1590,13 @@ def build_readme(schema_v: int) -> str:
 """
 
 
-def generate_skin(target_dir: Path, schema_v: int, copy_assets_from: Path | None = None):
+def generate_skin(target_dir: Path):
     target_dir.mkdir(parents=True, exist_ok=True)
     (target_dir / "light").mkdir(exist_ok=True)
     (target_dir / "dark").mkdir(exist_ok=True)
 
-    (target_dir / "config.yaml").write_text(build_config_yaml(schema_v), encoding="utf-8")
-    (target_dir / "README.md").write_text(build_readme(schema_v), encoding="utf-8")
+    (target_dir / "config.yaml").write_text(build_config_yaml(), encoding="utf-8")
+    (target_dir / "README.md").write_text(build_readme(), encoding="utf-8")
 
     builders = {
         "pinyinPortrait.yaml": (build_pinyin_t9, False),
@@ -1887,26 +1613,14 @@ def generate_skin(target_dir: Path, schema_v: int, copy_assets_from: Path | None
 
     for mode in ("light", "dark"):
         for fname, (fn, is_land) in builders.items():
-            content = fn(mode, is_land, schema_v)
+            content = fn(mode, is_land)
             (target_dir / mode / fname).write_text(content, encoding="utf-8")
-
-    if copy_assets_from is not None and copy_assets_from != target_dir:
-        for rel in ("demo.png", "light/resources", "dark/resources"):
-            src = copy_assets_from / rel
-            dst = target_dir / rel
-            if src.is_dir():
-                if dst.exists():
-                    shutil.rmtree(dst)
-                shutil.copytree(src, dst)
-            elif src.is_file():
-                shutil.copy2(src, dst)
 
 
 def package_cskin(skin_dir: Path, out_cskin: Path):
     """
-    Package skin_dir into out_cskin following official hamster-skin-skill/scripts/package_skin.sh:
-    Every archive entry MUST be nested inside a single top-level directory named after the skin
-    (e.g. 'iOS26-T9/config.yaml', 'iOS26-T9/light/pinyinPortrait.yaml', ...).
+    Package skin_dir into out_cskin wrapped in a single top-level directory
+    named after the skin (e.g. 'iOS26-T9/config.yaml', 'iOS26-T9/light/...').
     """
     skin_name = skin_dir.name
     for req in ("config.yaml", "demo.png", "README.md"):
@@ -1924,17 +1638,15 @@ def package_cskin(skin_dir: Path, out_cskin: Path):
 
 
 def main():
-    generate_skin(SKIN_V2_DIR, schema_v=2)
-    generate_skin(SKIN_V1_DIR, schema_v=1, copy_assets_from=SKIN_V2_DIR)
+    generate_skin(SKIN_DIR)
 
-    # Parse-verify every YAML in both editions
-    for d in (SKIN_V2_DIR, SKIN_V1_DIR):
-        cfg = yaml.safe_load((d / "config.yaml").read_text(encoding="utf-8"))
-        assert "pinyin" in cfg
-        for mode in ("light", "dark"):
-            for p in sorted((d / mode).glob("*.yaml")):
-                yaml.safe_load(p.read_text(encoding="utf-8"))
-    print("Generated and YAML-parsed both v2 and v1-compat skin directories cleanly.")
+    # Parse-verify every YAML
+    cfg = yaml.safe_load((SKIN_DIR / "config.yaml").read_text(encoding="utf-8"))
+    assert "pinyin" in cfg and "schemaVersion" not in cfg
+    for mode in ("light", "dark"):
+        for p in sorted((SKIN_DIR / mode).glob("*.yaml")):
+            yaml.safe_load(p.read_text(encoding="utf-8"))
+    print("Generated and YAML-parsed universal iOS26-T9 skin cleanly.")
 
     if "--package" in sys.argv:
         version = ""
@@ -1944,13 +1656,11 @@ def main():
                 version = sys.argv[idx + 1].strip()
         suffix = f"_{version}" if version else ""
 
-        if ASSETS_DEMO.exists() and not (SKIN_V2_DIR / "demo.png").exists():
-            shutil.copy2(ASSETS_DEMO, SKIN_V2_DIR / "demo.png")
-        generate_skin(SKIN_V1_DIR, schema_v=1, copy_assets_from=SKIN_V2_DIR)
+        if ASSETS_DEMO.exists() and not (SKIN_DIR / "demo.png").exists():
+            shutil.copy2(ASSETS_DEMO, SKIN_DIR / "demo.png")
 
         RELEASES_DIR.mkdir(parents=True, exist_ok=True)
-        package_cskin(SKIN_V2_DIR, RELEASES_DIR / f"{SKIN_V2_NAME}{suffix}.cskin")
-        package_cskin(SKIN_V1_DIR, RELEASES_DIR / f"{SKIN_V1_NAME}{suffix}.cskin")
+        package_cskin(SKIN_DIR, RELEASES_DIR / f"{SKIN_NAME}{suffix}.cskin")
 
         for yname in ("wanxiang_t9i.custom.yaml", "wanxiang_t9.custom.yaml", "t9.custom.yaml"):
             patch_src = ROOT / "rime" / yname
