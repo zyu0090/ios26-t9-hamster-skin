@@ -1,0 +1,13 @@
+# Release packages & build outputs
+*.cskin
+*.zip
+releases/
+iOS26-T9-v1/
+
+# OS & Python caches
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.venv/
+venv/
