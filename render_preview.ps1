@@ -293,22 +293,60 @@ if ($IdleRef -and $CompRef -and $CompareOut -and (Test-Path $IdleRef) -and (Test
     $rendIdle.Dispose(); $rendComp.Dispose()
 }
 
-# 2. Build crisp @2x demo.png for Hamster skin picker (Light + Dark stacked)
-$demoLight = Render-T9Keyboard $tmpLight "$SkinDir\light\resources\icons.png" 440.0 2.0 $true
-$demoDark  = Render-T9Keyboard $tmpDark  "$SkinDir\dark\resources\icons.png"  440.0 2.0 $false
+# 2. Build Yuanshu official-style landscape card demo.png (1200 x 924, ratio ~1.30:1)
+#    Matches official Hamster/Yuanshu skin cards (e.g. 中文九键 / 极简 / Gboard):
+#    Clean #FBFBFB canvas, top-left title + author, centered rounded light T9 keyboard.
+$cardW = 1200
+$cardH = 924
+$kbTargetW = 948.0
+$kbScale = $kbTargetW / 440.0
+$kbBmp = Render-T9Keyboard $tmpLight "$SkinDir\light\resources\icons.png" 440.0 $kbScale $true
 
-$dw = $demoLight.Width
-$dh = $demoLight.Height + $demoDark.Height + 16
-$demo = New-Object System.Drawing.Bitmap($dw, $dh)
+$demo = New-Object System.Drawing.Bitmap($cardW, $cardH, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
 $dg = [System.Drawing.Graphics]::FromImage($demo)
-$dg.Clear([System.Drawing.Color]::FromArgb(255, 224, 227, 234))
-$dg.DrawImage($demoLight, 0, 0)
-$dg.DrawImage($demoDark, 0, $demoLight.Height + 16)
+$dg.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
+$dg.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAliasGridFit
+$dg.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+$dg.Clear([System.Drawing.Color]::FromArgb(255, 251, 251, 251))
+
+$kbX = [int][Math]::Round(($cardW - $kbBmp.Width) / 2.0)
+$kbY = 200
+
+# Top-left title & author aligned with keyboard left edge
+$titleFont  = New-Object System.Drawing.Font("Microsoft YaHei UI", 46, [System.Drawing.FontStyle]::Bold, [System.Drawing.GraphicsUnit]::Pixel)
+$authorFont = New-Object System.Drawing.Font("Microsoft YaHei UI", 24, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
+$titleBrush  = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 28, 28, 30))
+$authorBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 142, 142, 147))
+
+$dg.DrawString("iOS原生九键", $titleFont, $titleBrush, [float]($kbX - 2), 48.0)
+$dg.DrawString("作者：zyu0090", $authorFont, $authorBrush, [float]$kbX, 114.0)
+
+# Subtle outer shadow behind rounded keyboard card
+$shPath = New-RoundedRectPath ($kbX) ($kbY + 4) $kbBmp.Width $kbBmp.Height 22.0
+$shBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(22, 0, 0, 0))
+$dg.FillPath($shBrush, $shPath)
+$shBrush.Dispose(); $shPath.Dispose()
+
+# Clipped rounded keyboard preview
+$clipPath = New-RoundedRectPath $kbX $kbY $kbBmp.Width $kbBmp.Height 22.0
+$state = $dg.Save()
+$dg.SetClip($clipPath)
+$dg.DrawImage($kbBmp, $kbX, $kbY, $kbBmp.Width, $kbBmp.Height)
+$dg.Restore($state)
+
+# Subtle 1px hairline border around keyboard card
+$borderPen = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(30, 0, 0, 0), 1.5)
+$dg.DrawPath($borderPen, $clipPath)
+$borderPen.Dispose(); $clipPath.Dispose()
+
+$titleFont.Dispose(); $authorFont.Dispose()
+$titleBrush.Dispose(); $authorBrush.Dispose()
+
 $demo.Save("$SkinDir\demo.png", [System.Drawing.Imaging.ImageFormat]::Png)
 $assetsDir = Join-Path $PSScriptRoot "assets"
 if (Test-Path $assetsDir) {
     $demo.Save((Join-Path $assetsDir "demo.png"), [System.Drawing.Imaging.ImageFormat]::Png)
 }
-$dg.Dispose(); $demo.Dispose(); $demoLight.Dispose(); $demoDark.Dispose()
+$dg.Dispose(); $demo.Dispose(); $kbBmp.Dispose()
 
-Write-Output "Rendered demo.png successfully."
+Write-Output "Rendered official-style card demo.png ($cardW x $cardH) successfully."

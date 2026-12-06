@@ -17,8 +17,9 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent
-SKIN_NAME = "iOS26-T9"
-SKIN_DIR = ROOT / SKIN_NAME
+SKIN_DIR_NAME = "iOS26-T9"
+SKIN_DISPLAY_NAME = "iOS原生九键"
+SKIN_DIR = ROOT / SKIN_DIR_NAME
 RELEASES_DIR = ROOT / "releases"
 ASSETS_DEMO = ROOT / "assets" / "demo.png"
 
@@ -1515,7 +1516,7 @@ kaoBackspaceIcon:
 
 
 def build_config_yaml() -> str:
-    return """name: iOS 26 原生九宫格
+    return """name: iOS原生九键
 author: zyu0090
 
 pinyin:
@@ -1566,7 +1567,7 @@ kaomoji:
 
 
 def build_readme() -> str:
-    return """iOS 26 原生九宫格（T9）皮肤 — 元书输入法全版本通用版
+    return """iOS原生九键（T9）皮肤 — 元书输入法全版本通用版
 
 一、特点
 1. 严格按照 iOS 26 原生中文九宫格（T9）1:1 像素级复刻：
@@ -1617,12 +1618,11 @@ def generate_skin(target_dir: Path):
             (target_dir / mode / fname).write_text(content, encoding="utf-8")
 
 
-def package_cskin(skin_dir: Path, out_cskin: Path):
+def package_cskin(skin_dir: Path, out_cskin: Path, archive_root: str = SKIN_DISPLAY_NAME):
     """
     Package skin_dir into out_cskin wrapped in a single top-level directory
-    named after the skin (e.g. 'iOS26-T9/config.yaml', 'iOS26-T9/light/...').
+    named after the skin display name (e.g. 'iOS原生九键/config.yaml').
     """
-    skin_name = skin_dir.name
     for req in ("config.yaml", "demo.png", "README.md"):
         if not (skin_dir / req).exists():
             raise FileNotFoundError(f"Missing required skin file: {skin_dir / req}")
@@ -1632,9 +1632,9 @@ def package_cskin(skin_dir: Path, out_cskin: Path):
             if p.is_file():
                 if any(part.startswith(".") for part in p.relative_to(skin_dir).parts):
                     continue
-                rel = f"{skin_name}/{p.relative_to(skin_dir).as_posix()}"
+                rel = f"{archive_root}/{p.relative_to(skin_dir).as_posix()}"
                 zf.write(p, arcname=rel)
-    print(f"Packaged {out_cskin} ({out_cskin.stat().st_size:,} bytes) [root folder: {skin_name}/]")
+    print(f"Packaged {out_cskin} ({out_cskin.stat().st_size:,} bytes) [root folder: {archive_root}/]")
 
 
 def main():
@@ -1660,7 +1660,7 @@ def main():
             shutil.copy2(ASSETS_DEMO, SKIN_DIR / "demo.png")
 
         RELEASES_DIR.mkdir(parents=True, exist_ok=True)
-        package_cskin(SKIN_DIR, RELEASES_DIR / f"{SKIN_NAME}{suffix}.cskin")
+        package_cskin(SKIN_DIR, RELEASES_DIR / f"{SKIN_DIR_NAME}{suffix}.cskin", archive_root=SKIN_DISPLAY_NAME)
 
         for yname in ("wanxiang_t9i.custom.yaml", "wanxiang_t9.custom.yaml", "t9.custom.yaml"):
             patch_src = ROOT / "rime" / yname

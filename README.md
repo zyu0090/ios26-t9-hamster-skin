@@ -1,9 +1,9 @@
-# iOS 26 原生九宫格（T9）— 元书输入法皮肤
+# iOS原生九键 — 元书输入法皮肤
 
 1:1 像素级复刻 iOS 26 原生中文九宫格（T9）键盘的[元书输入法（Hamster）](https://ihsiao.com/apps/hamster/)皮肤，支持浅色 / 深色双主题、iOS 26 液态玻璃圆角底座自适应，并内置完整配套的英文 26 键、数字九宫格、分类符号与颜文字面板。
 
 <p align="center">
-  <img src="assets/demo.png" alt="iOS 26 原生九宫格皮肤预览（浅色 / 深色）" width="380">
+  <img src="assets/demo.png" alt="iOS原生九键皮肤预览" width="460">
 </p>
 
 ## 皮肤特点
