@@ -1,7 +1,7 @@
-# 适用于 amzxyz/rime-wanxiang（schema_id: wanxiang_t9，以及元书内置 wanxiang-mini 九键）
-# 用法：放入元书输入法的 Rime/ 目录，然后在元书「RIME」页面点击「重新部署」即可生效。
+# 适用于 amzxyz/rime-wanxiang 通用九键方案（schema_id: wanxiang_t9）
+# 用法：本文件放入 Rime/，rime/lua/ios_t9_punct.lua 放入 Rime/lua/，然后重新部署。
 patch:
-  # 覆盖 wanxiang_t9.schema.yaml 中 t9_sym 对 "1" 键的标点映射，还原原生 iOS 26 顺序
+  "engine/processors/@before 0": lua_processor@*ios_t9_punct
   "punctuator/half_shape/1":
     - "，"
     - "。"

@@ -1955,6 +1955,9 @@ def main():
         patch_src = ROOT / "rime" / "wanxiang_t9i.custom.yaml"
         if patch_src.exists():
             shutil.copy2(patch_src, RELEASES_DIR / "wanxiang_t9i.custom.yaml")
+        lua_src = ROOT / "rime" / "lua" / "ios_t9_punct.lua"
+        if lua_src.exists():
+            shutil.copy2(lua_src, RELEASES_DIR / "ios_t9_punct.lua")
 
 
 if __name__ == "__main__":
