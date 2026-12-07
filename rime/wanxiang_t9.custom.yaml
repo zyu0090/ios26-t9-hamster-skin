@@ -1,4 +1,5 @@
 # 适用于 amzxyz/rime-wanxiang 通用九键方案（schema_id: wanxiang_t9）
+# 功能：1 键原生标点（打字直出词+逗号，点选替换）+ 「选拼音」逐个切换候选拼音
 # 用法：本文件放入 Rime/，rime/lua/ios_t9_punct.lua 放入 Rime/lua/，然后重新部署。
 patch:
   "engine/processors/@before 0": lua_processor@*ios_t9_punct

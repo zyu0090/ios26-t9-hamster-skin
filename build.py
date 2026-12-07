@@ -704,8 +704,17 @@ keySelectPinyin:
   backgroundStyle: charKeyBg
   foregroundStyle: keySelectPinyinLabel
   action: none
-  preeditStateAction: {{ shortcut: '#重输' }}
+  preeditStateAction: {{ sendKeys: 'Tab' }}
   swipeUpAction: {{ shortcut: '#方案切换' }}
+  swipeDownAction: {{ shortcut: '#重输' }}
+  notification:
+    - selectPinyinPreeditChangedNotification
+
+selectPinyinPreeditChangedNotification:
+  notificationType: preeditChanged
+  backgroundStyle: charKeyBg
+  foregroundStyle: keySelectPinyinLabel
+  action: {{ sendKeys: 'Tab' }}
 
 keySelectPinyinLabel:
   buttonStyleType: text
@@ -749,9 +758,9 @@ kaomojiSplitButton:
   size: {{ height: '1/4' }}
   backgroundStyle: charKeyBg
   foregroundStyle: kaomojiIconFg
-  action: {{ keyboardType: kaomoji }}
+  action: {{ keyboardType: emojis }}
   preeditStateAction: {{ character: "'" }}
-  swipeUpAction: {{ keyboardType: emojis }}
+  swipeUpAction: {{ keyboardType: kaomoji }}
   notification:
     - kaomojiPreeditChangedNotification
 
@@ -873,7 +882,6 @@ keyboardLayout:
   - HStack:
       subviews:
         - Cell: key123
-        - Cell: keyBackPinyin
         - Cell: alphaSpaceButton
         - Cell: alphaEnterButton
 
@@ -927,10 +935,11 @@ alphaBackspaceIcon:
   highlightColor: *textPrimary
 
 key123:
-  size: {{ width: '15/100' }}
+  size: {{ width: '25/100' }}
   backgroundStyle: funcKeyBg
   foregroundStyle: key123Label
-  action: {{ keyboardType: numeric }}
+  action: {{ keyboardType: abcNumeric }}
+  swipeUpAction: {{ keyboardType: pinyin }}
 
 key123Label:
   buttonStyleType: text
@@ -940,29 +949,15 @@ key123Label:
   normalColor: *textPrimary
   highlightColor: *textPrimary
 
-keyBackPinyin:
-  size: {{ width: '15/100' }}
-  backgroundStyle: funcKeyBg
-  foregroundStyle: keyBackPinyinLabel
-  action: {{ keyboardType: pinyin }}
-
-keyBackPinyinLabel:
-  buttonStyleType: text
-  text: '拼音'
-  fontSize: {f_func}
-  fontWeight: regular
-  normalColor: *textPrimary
-  highlightColor: *textPrimary
-
 alphaSpaceButton:
-  size: {{ width: '45/100' }}
+  size: {{ width: '50/100' }}
   backgroundStyle: charKeyBg
   foregroundStyle: alphaSpaceLabel
   action: space
 
 alphaSpaceLabel:
   buttonStyleType: text
-  text: 'space'
+  text: ''
   fontSize: {f_func}
   fontWeight: regular
   normalColor: *textPrimary
@@ -1223,191 +1218,6 @@ keyMoreLabel:
     return header + body
 
 
-def build_symbolic(mode: str, is_landscape: bool) -> str:
-    p = PALETTES[mode]
-    preedit_h = 20 if is_landscape else 24
-    toolbar_h = 38 if is_landscape else 44
-    kb_h = 162 if is_landscape else 220
-    f_func = 15 if is_landscape else 17
-    f_icon = 19 if is_landscape else 22
-
-    header = shared_header_and_areas(
-        p, preedit_h, toolbar_h, kb_h,
-        is_t9=False, is_landscape=is_landscape,
-        need_accent=False, need_hint_panel=False, need_hint_selected=False,
-    )
-
-    body = f"""
-keyboardLayout:
-  - HStack:
-      style: symGridRowStyle
-      subviews:
-        - Cell: symCategoryList
-        - Cell: symSubGrid
-  - HStack:
-      style: symBottomRowStyle
-      subviews:
-        - Cell: keyReturn
-        - Cell: key123
-        - Cell: symSpaceButton
-        - Cell: symLockButton
-        - Cell: symBackspaceButton
-
-symGridRowStyle:
-  size: {{ height: '3/4' }}
-
-symBottomRowStyle:
-  size: {{ height: '1/4' }}
-
-symCategoryList:
-  type: classifiedSymbols
-  size: {{ width: '1/5' }}
-  insets: {{ top: 4, left: 4, bottom: 4, right: 4 }}
-  maximumRow: 5
-  backgroundStyle: funcKeyBg
-  cellStyle: symCatCellStyle
-  dataSource: symCategories
-
-symCatCellStyle:
-  insets: {{ left: 2, right: 2 }}
-  backgroundStyle: symCellBg
-  foregroundStyle: symCatCellFg
-
-symSubGrid:
-  type: subClassifiedSymbols
-  size: {{ width: '4/5' }}
-  insets: {{ top: 4, left: 4, bottom: 4, right: 4 }}
-  displaySeparatorLine: true
-  separatorLineColor: *separatorColor
-  maximumRow: 4
-  maximumColumn: 5
-  backgroundStyle: charKeyBg
-  cellStyle: symSubCellStyle
-
-symSubCellStyle:
-  backgroundStyle: symCellBg
-  foregroundStyle: symSubCellFg
-
-symCellBg:
-  buttonStyleType: geometry
-  cornerRadius: 4
-  normalColor: '#00000000'
-  highlightColor: *pinyinHighlightBg
-
-symCatCellFg:
-  buttonStyleType: text
-  fontSize: 15
-  fontWeight: regular
-  normalColor: *textPrimary
-  highlightColor: *textPrimary
-
-symSubCellFg:
-  buttonStyleType: text
-  fontSize: 17
-  fontWeight: regular
-  normalColor: *textPrimary
-  highlightColor: *textPrimary
-  badgeFontSize: 9
-  badgeNormalColor: *textMuted
-  badgeHighlightColor: *textPrimary
-
-symCategories: ['常用', '中文', '英文', '数学', '序号', '箭头']
-常用: ['，', '。', '？', '！', '、', '：', '；', '“', '”', '（', '）', '……', '—', '～', '·', '@', '#', '¥', '%', '&']
-中文: ['，', '。', '？', '！', '、', '：', '；', '‘', '’', '“', '”', '（', '）', '《', '》', '【', '】', '「', '」', '『', '』', '——', '……', '～', '·']
-英文: [',', '.', '?', '!', ':', ';', '"', "'", '(', ')', '[', ']', '{{', '}}', '<', '>', '/', '\\\\', '|', '_', '-', '~', '`', '$', '^']
-数学: ['+', '-', '×', '÷', '=', '≠', '≈', '±', '<', '>', '≤', '≥', '%', '‰', '°', '℃', '√', '∞', 'π', '∑']
-序号: ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩', '⒈', '⒉', '⒊', '⒋', '⒌', 'Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ']
-箭头: ['→', '←', '↑', '↓', '↗', '↘', '↙', '↖', '↔', '↕', '⇒', '⇐', '⇑', '⇓', '➜', '➤', '✓', '✕', '★', '☆']
-
-keyReturn:
-  size: {{ width: '1/5' }}
-  backgroundStyle: funcKeyBg
-  foregroundStyle: keyReturnLabel
-  action: returnPrimaryKeyboard
-
-keyReturnLabel:
-  buttonStyleType: text
-  text: '返回'
-  fontSize: {f_func}
-  fontWeight: regular
-  normalColor: *textPrimary
-  highlightColor: *textPrimary
-
-key123:
-  size: {{ width: '1/5' }}
-  backgroundStyle: funcKeyBg
-  foregroundStyle: key123Label
-  action: {{ keyboardType: numeric }}
-
-key123Label:
-  buttonStyleType: text
-  text: '123'
-  fontSize: {f_func}
-  fontWeight: regular
-  normalColor: *textPrimary
-  highlightColor: *textPrimary
-
-symSpaceButton:
-  size: {{ width: '1/5' }}
-  backgroundStyle: charKeyBg
-  foregroundStyle: symSpaceLabel
-  action: space
-
-symSpaceLabel:
-  buttonStyleType: text
-  text: '空格'
-  fontSize: {f_func}
-  fontWeight: regular
-  normalColor: *textPrimary
-  highlightColor: *textPrimary
-
-symLockButton:
-  size: {{ width: '1/5' }}
-  backgroundStyle: funcKeyBg
-  foregroundStyle:
-    - styleName: lockIcon
-      conditionKey: $symbolicKeyboardLockState
-      conditionValue: true
-    - styleName: unlockIcon
-      conditionKey: $symbolicKeyboardLockState
-      conditionValue: false
-  action: symbolicKeyboardLockStateToggle
-
-lockIcon:
-  buttonStyleType: systemImage
-  systemImageName: {{ ios: lock.fill, android: lock }}
-  fontSize: {f_icon - 1}
-  fontWeight: regular
-  normalColor: *textPrimary
-  highlightColor: *textPrimary
-
-unlockIcon:
-  buttonStyleType: systemImage
-  systemImageName: {{ ios: lock.open, android: lock_open }}
-  fontSize: {f_icon - 1}
-  fontWeight: regular
-  normalColor: *textPrimary
-  highlightColor: *textPrimary
-
-symBackspaceButton:
-  size: {{ width: '1/5' }}
-  backgroundStyle: funcKeyBg
-  foregroundStyle: symBackspaceIcon
-  action: backspace
-  repeatAction: backspace
-
-symBackspaceIcon:
-  buttonStyleType: systemImage
-  systemImageName: {{ ios: delete.left, android: backspace }}
-  highlightSystemImageName: {{ ios: delete.left.fill, android: backspace }}
-  fontSize: {f_icon}
-  fontWeight: regular
-  normalColor: *textPrimary
-  highlightColor: *textPrimary
-"""
-    return header + body
-
-
 def build_kaomoji(mode: str, is_landscape: bool) -> str:
     p = PALETTES[mode]
     preedit_h = 20 if is_landscape else 24
@@ -1561,6 +1371,272 @@ kaoBackspaceIcon:
     return header + body
 
 
+def build_abc_symbols_layout(
+    mode: str,
+    is_landscape: bool,
+    row1: list[str],
+    row2: list[str],
+    row3_puncts: list[str],
+    toggle_label: str,
+    toggle_target: str,
+    back_label: str = "ABC",
+    back_target: str = "alphabetic",
+    back_swipe_up: str | None = "pinyin",
+    row3_side_w: str = "15/100",
+    row3_punct_w: str = "14/100",
+) -> str:
+    """Shared builder for iOS 26 4-row numeric/symbolic layouts (ABC->123, #+=, #@¥)."""
+    p = PALETTES[mode]
+    preedit_h = 20 if is_landscape else 24
+    toolbar_h = 38 if is_landscape else 44
+    kb_h = 162 if is_landscape else 220
+    f_sym = 19 if is_landscape else 22
+    f_punct = 19 if is_landscape else 22
+    f_func = 15 if is_landscape else 17
+    f_icon = 19 if is_landscape else 22
+
+    header = shared_header_and_areas(
+        p, preedit_h, toolbar_h, kb_h,
+        is_t9=False, is_landscape=is_landscape,
+        need_accent=True, need_hint_panel=True, need_hint_selected=False,
+    )
+
+    key_defs = []
+
+    def add_sym_key(name: str, ch: str, width: str, fsize: float):
+        key_defs.append(
+            f"""{name}:
+  size: {{ width: '{width}' }}
+  backgroundStyle: charKeyBg
+  foregroundStyle: {name}Fg
+  action: {{ symbol: {yq(ch)} }}
+  hintStyle: {name}Hint
+
+{name}Fg:
+  buttonStyleType: text
+  text: {yq(ch)}
+  fontSize: {fsize}
+  fontWeight: regular
+  normalColor: *textPrimary
+  highlightColor: *textPrimary
+
+{name}Hint:
+  size: {{ width: 48, height: 54 }}
+  backgroundStyle: hintPanelBg
+  foregroundStyle: {name}HintFg
+
+{name}HintFg:
+  buttonStyleType: text
+  text: {yq(ch)}
+  fontSize: 30
+  fontWeight: regular
+  normalColor: *textPrimary
+"""
+        )
+
+    r1_names = []
+    for i, ch in enumerate(row1):
+        nm = f"symR1_{i}"
+        r1_names.append(nm)
+        add_sym_key(nm, ch, "1/10", f_sym)
+
+    r2_names = []
+    for i, ch in enumerate(row2):
+        nm = f"symR2_{i}"
+        r2_names.append(nm)
+        add_sym_key(nm, ch, "1/10", f_sym)
+
+    r3_names = []
+    for i, ch in enumerate(row3_puncts):
+        nm = f"symR3_{i}"
+        r3_names.append(nm)
+        add_sym_key(nm, ch, row3_punct_w, f_punct)
+
+    def subviews_yaml(names):
+        return "\n".join(f"        - Cell: {n}" for n in names)
+
+    swipe_line = f"\n  swipeUpAction: {{ keyboardType: {back_swipe_up} }}" if back_swipe_up else ""
+
+    body = f"""
+keyboardLayout:
+  - HStack:
+      subviews:
+{subviews_yaml(r1_names)}
+  - HStack:
+      subviews:
+{subviews_yaml(r2_names)}
+  - HStack:
+      subviews:
+        - Cell: keyToggleMode
+{subviews_yaml(r3_names)}
+        - Cell: alphaBackspaceButton
+  - HStack:
+      subviews:
+        - Cell: keyBackMode
+        - Cell: alphaSpaceButton
+        - Cell: alphaEnterButton
+
+{"".join(key_defs)}
+keyToggleMode:
+  size: {{ width: '{row3_side_w}' }}
+  backgroundStyle: funcKeyBg
+  foregroundStyle: keyToggleModeLabel
+  action: {{ keyboardType: {toggle_target} }}
+
+keyToggleModeLabel:
+  buttonStyleType: text
+  text: {yq(toggle_label)}
+  fontSize: {f_func}
+  fontWeight: regular
+  normalColor: *textPrimary
+  highlightColor: *textPrimary
+
+alphaBackspaceButton:
+  size: {{ width: '{row3_side_w}' }}
+  backgroundStyle: funcKeyBg
+  foregroundStyle: alphaBackspaceIcon
+  action: backspace
+  repeatAction: backspace
+
+alphaBackspaceIcon:
+  buttonStyleType: systemImage
+  systemImageName: {{ ios: delete.left, android: backspace }}
+  highlightSystemImageName: {{ ios: delete.left.fill, android: backspace }}
+  fontSize: {f_icon}
+  fontWeight: regular
+  normalColor: *textPrimary
+  highlightColor: *textPrimary
+
+keyBackMode:
+  size: {{ width: '25/100' }}
+  backgroundStyle: funcKeyBg
+  foregroundStyle: keyBackModeLabel
+  action: {{ keyboardType: {back_target} }}{swipe_line}
+
+keyBackModeLabel:
+  buttonStyleType: text
+  text: {yq(back_label)}
+  fontSize: {f_func}
+  fontWeight: regular
+  normalColor: *textPrimary
+  highlightColor: *textPrimary
+
+alphaSpaceButton:
+  size: {{ width: '50/100' }}
+  backgroundStyle: charKeyBg
+  foregroundStyle: alphaSpaceLabel
+  action: space
+
+alphaSpaceLabel:
+  buttonStyleType: text
+  text: ''
+  fontSize: {f_func}
+  fontWeight: regular
+  normalColor: *textPrimary
+  highlightColor: *textPrimary
+
+alphaEnterButton:
+  size: {{ width: '25/100' }}
+  backgroundStyle: funcKeyBg
+  foregroundStyle: enterNormalLabel
+  action: enter
+  notification:
+    - alphaEnterReturnKeyTypeNotification
+
+alphaEnterReturnKeyTypeNotification:
+  notificationType: returnKeyType
+  returnKeyType: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  backgroundStyle: accentKeyBg
+  foregroundStyle: enterAccentLabel
+  action: enter
+
+enterNormalLabel:
+  buttonStyleType: text
+  text: '$returnKeyType'
+  fontSize: {f_func}
+  fontWeight: regular
+  normalColor: *textPrimary
+  highlightColor: *textPrimary
+
+enterAccentLabel:
+  buttonStyleType: text
+  text: '$returnKeyType'
+  fontSize: {f_func}
+  fontWeight: regular
+  normalColor: *textAccent
+  highlightColor: *textAccent
+"""
+    return header + body
+
+
+def build_symbolic(mode: str, is_landscape: bool) -> str:
+    return build_abc_symbols_layout(
+        mode,
+        is_landscape,
+        row1=["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"],
+        row2=["-", "/", ":", ";", "(", ")", "$", "@", "“", "”"],
+        row3_puncts=["。", "，", "、", "？", "！", "."],
+        toggle_label="#+=",
+        toggle_target="cnSymbolic",
+        back_label="拼音",
+        back_target="pinyin",
+        back_swipe_up=None,
+        row3_side_w="14/100",
+        row3_punct_w="12/100",
+    )
+
+
+def build_cn_symbolic(mode: str, is_landscape: bool) -> str:
+    return build_abc_symbols_layout(
+        mode,
+        is_landscape,
+        row1=["[", "]", "{", "}", "#", "%", "^", "*", "+", "="],
+        row2=["_", "\\", "|", "~", "<", ">", "¥", "€", "£", "•"],
+        row3_puncts=["。", "，", "、", "？", "！", "."],
+        toggle_label="123",
+        toggle_target="symbolic",
+        back_label="拼音",
+        back_target="pinyin",
+        back_swipe_up=None,
+        row3_side_w="14/100",
+        row3_punct_w="12/100",
+    )
+
+
+def build_abc_numeric(mode: str, is_landscape: bool) -> str:
+    return build_abc_symbols_layout(
+        mode,
+        is_landscape,
+        row1=["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"],
+        row2=["-", "/", ":", ";", "(", ")", "$", "&", "@", '"'],
+        row3_puncts=[".", ",", "?", "!", "'"],
+        toggle_label="#+=",
+        toggle_target="abcSymbolic",
+        back_label="ABC",
+        back_target="alphabetic",
+        back_swipe_up="pinyin",
+        row3_side_w="15/100",
+        row3_punct_w="14/100",
+    )
+
+
+def build_abc_symbolic(mode: str, is_landscape: bool) -> str:
+    return build_abc_symbols_layout(
+        mode,
+        is_landscape,
+        row1=["[", "]", "{", "}", "#", "%", "^", "*", "+", "="],
+        row2=["_", "\\", "|", "~", "<", ">", "¥", "€", "£", "•"],
+        row3_puncts=[".", ",", "?", "!", "'"],
+        toggle_label="123",
+        toggle_target="abcNumeric",
+        back_label="ABC",
+        back_target="alphabetic",
+        back_swipe_up="pinyin",
+        row3_side_w="15/100",
+        row3_punct_w="14/100",
+    )
+
+
 def build_config_yaml() -> str:
     return """name: iOS原生九键
 author: zyu0090
@@ -1609,6 +1685,33 @@ kaomoji:
     portrait: kaomojiLandscape
     landscape: kaomojiLandscape
     floating: kaomojiPortrait
+
+abcNumeric:
+  phone:
+    portrait: abcNumericPortrait
+    landscape: abcNumericLandscape
+  pad:
+    portrait: abcNumericLandscape
+    landscape: abcNumericLandscape
+    floating: abcNumericPortrait
+
+abcSymbolic:
+  phone:
+    portrait: abcSymbolicPortrait
+    landscape: abcSymbolicLandscape
+  pad:
+    portrait: abcSymbolicLandscape
+    landscape: abcSymbolicLandscape
+    floating: abcSymbolicPortrait
+
+cnSymbolic:
+  phone:
+    portrait: cnSymbolicPortrait
+    landscape: cnSymbolicLandscape
+  pad:
+    portrait: cnSymbolicLandscape
+    landscape: cnSymbolicLandscape
+    floating: cnSymbolicPortrait
 """
 
 
@@ -1631,9 +1734,9 @@ def build_readme() -> str:
 
 三、按键快捷操作
 - 1~9 键：点击输入 T9 编码，上划直出数字 1~9，长按弹出对应标点/字母网格
-- ^^ 键：待机点击进入原生颜文字面板，上划打开 Emoji，打字时变为「分隔」输入分词符 '
+- ^^ 键：待机点击直接打开 Emoji 面板，上划进入颜文字面板，打字时变为「分隔」输入分词符 '
 - ABC 键：点击切换英文 26 键，上划快速中英切换
-- 选拼音：打字时点击重输，待机上划切换方案
+- 选拼音：打字时点击逐个切换下一个候选拼音（需配 ios_t9_punct.lua），下划重输，上划切换方案
 """
 
 
@@ -1656,6 +1759,12 @@ def generate_skin(target_dir: Path):
         "symbolicLandscape.yaml": (build_symbolic, True),
         "kaomojiPortrait.yaml": (build_kaomoji, False),
         "kaomojiLandscape.yaml": (build_kaomoji, True),
+        "abcNumericPortrait.yaml": (build_abc_numeric, False),
+        "abcNumericLandscape.yaml": (build_abc_numeric, True),
+        "abcSymbolicPortrait.yaml": (build_abc_symbolic, False),
+        "abcSymbolicLandscape.yaml": (build_abc_symbolic, True),
+        "cnSymbolicPortrait.yaml": (build_cn_symbolic, False),
+        "cnSymbolicLandscape.yaml": (build_cn_symbolic, True),
     }
 
     for mode in ("light", "dark"):

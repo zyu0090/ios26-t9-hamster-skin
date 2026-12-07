@@ -45,3 +45,30 @@ kaomoji:
     portrait: kaomojiLandscape
     landscape: kaomojiLandscape
     floating: kaomojiPortrait
+
+abcNumeric:
+  phone:
+    portrait: abcNumericPortrait
+    landscape: abcNumericLandscape
+  pad:
+    portrait: abcNumericLandscape
+    landscape: abcNumericLandscape
+    floating: abcNumericPortrait
+
+abcSymbolic:
+  phone:
+    portrait: abcSymbolicPortrait
+    landscape: abcSymbolicLandscape
+  pad:
+    portrait: abcSymbolicLandscape
+    landscape: abcSymbolicLandscape
+    floating: abcSymbolicPortrait
+
+cnSymbolic:
+  phone:
+    portrait: cnSymbolicPortrait
+    landscape: cnSymbolicLandscape
+  pad:
+    portrait: cnSymbolicLandscape
+    landscape: cnSymbolicLandscape
+    floating: cnSymbolicPortrait

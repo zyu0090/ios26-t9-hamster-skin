@@ -1150,8 +1150,17 @@ keySelectPinyin:
   backgroundStyle: charKeyBg
   foregroundStyle: keySelectPinyinLabel
   action: none
-  preeditStateAction: { shortcut: '#重输' }
+  preeditStateAction: { sendKeys: 'Tab' }
   swipeUpAction: { shortcut: '#方案切换' }
+  swipeDownAction: { shortcut: '#重输' }
+  notification:
+    - selectPinyinPreeditChangedNotification
+
+selectPinyinPreeditChangedNotification:
+  notificationType: preeditChanged
+  backgroundStyle: charKeyBg
+  foregroundStyle: keySelectPinyinLabel
+  action: { sendKeys: 'Tab' }
 
 keySelectPinyinLabel:
   buttonStyleType: text
@@ -1195,9 +1204,9 @@ kaomojiSplitButton:
   size: { height: '1/4' }
   backgroundStyle: charKeyBg
   foregroundStyle: kaomojiIconFg
-  action: { keyboardType: kaomoji }
+  action: { keyboardType: emojis }
   preeditStateAction: { character: "'" }
-  swipeUpAction: { keyboardType: emojis }
+  swipeUpAction: { keyboardType: kaomoji }
   notification:
     - kaomojiPreeditChangedNotification
 

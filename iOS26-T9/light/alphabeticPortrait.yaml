@@ -247,7 +247,6 @@ keyboardLayout:
   - HStack:
       subviews:
         - Cell: key123
-        - Cell: keyBackPinyin
         - Cell: alphaSpaceButton
         - Cell: alphaEnterButton
 
@@ -1239,10 +1238,11 @@ alphaBackspaceIcon:
   highlightColor: *textPrimary
 
 key123:
-  size: { width: '15/100' }
+  size: { width: '25/100' }
   backgroundStyle: funcKeyBg
   foregroundStyle: key123Label
-  action: { keyboardType: numeric }
+  action: { keyboardType: abcNumeric }
+  swipeUpAction: { keyboardType: pinyin }
 
 key123Label:
   buttonStyleType: text
@@ -1252,29 +1252,15 @@ key123Label:
   normalColor: *textPrimary
   highlightColor: *textPrimary
 
-keyBackPinyin:
-  size: { width: '15/100' }
-  backgroundStyle: funcKeyBg
-  foregroundStyle: keyBackPinyinLabel
-  action: { keyboardType: pinyin }
-
-keyBackPinyinLabel:
-  buttonStyleType: text
-  text: '拼音'
-  fontSize: 17
-  fontWeight: regular
-  normalColor: *textPrimary
-  highlightColor: *textPrimary
-
 alphaSpaceButton:
-  size: { width: '45/100' }
+  size: { width: '50/100' }
   backgroundStyle: charKeyBg
   foregroundStyle: alphaSpaceLabel
   action: space
 
 alphaSpaceLabel:
   buttonStyleType: text
-  text: 'space'
+  text: ''
   fontSize: 17
   fontWeight: regular
   normalColor: *textPrimary
