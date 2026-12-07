@@ -37,7 +37,7 @@ transparentBg:
 charKeyBg:
   buttonStyleType: geometry
   insets: { top: 2.5, left: 2.5, bottom: 2.5, right: 2.5 }
-  cornerRadius: 5
+  cornerRadius: 8
   normalColor: *charKeyBg
   highlightColor: *charKeyHighlight
   normalLowerEdgeColor: *charKeyLowerEdge
@@ -47,7 +47,7 @@ charKeyBg:
 funcKeyBg:
   buttonStyleType: geometry
   insets: { top: 2.5, left: 2.5, bottom: 2.5, right: 2.5 }
-  cornerRadius: 5
+  cornerRadius: 8
   normalColor: *funcKeyBg
   highlightColor: *funcKeyHighlight
   normalLowerEdgeColor: *funcKeyLowerEdge
@@ -57,7 +57,7 @@ funcKeyBg:
 accentKeyBg:
   buttonStyleType: geometry
   insets: { top: 2.5, left: 2.5, bottom: 2.5, right: 2.5 }
-  cornerRadius: 5
+  cornerRadius: 8
   normalColor: *accentKeyBg
   highlightColor: *accentKeyHighlight
   normalLowerEdgeColor: *accentKeyLowerEdge
@@ -133,7 +133,7 @@ horizontalCandidatesCell:
 
 horizontalCandidateStyle:
   insets: { top: 4, left: 0, bottom: 5, right: 0 }
-  backgroundCornerRadius: 5
+  backgroundCornerRadius: 8
   preferredBackgroundColor: *preferredPillBg
   highlightBackgroundColor: *preferredPillBg
   preferredTextColor: *textPrimary

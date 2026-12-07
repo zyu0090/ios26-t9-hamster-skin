@@ -5,16 +5,16 @@ keyboardHeight: 162
 
 _palette:
   keyboardBg: &keyboardBg '#D0D3DB01'
-  dividerColor: &dividerColor '#0000001A'
+  dividerColor: &dividerColor '#0000000A'
   charKeyBg: &charKeyBg '#FFFFFF'
-  charKeyHighlight: &charKeyHighlight '#ADB3BC'
-  charKeyLowerEdge: &charKeyLowerEdge '#9B9EA6'
-  funcKeyBg: &funcKeyBg '#A9B0BA'
-  funcKeyHighlight: &funcKeyHighlight '#FFFFFF'
-  funcKeyLowerEdge: &funcKeyLowerEdge '#90949D'
+  charKeyHighlight: &charKeyHighlight '#E2E4E9'
+  charKeyLowerEdge: &charKeyLowerEdge '#00000000'
+  funcKeyBg: &funcKeyBg '#FFFFFF'
+  funcKeyHighlight: &funcKeyHighlight '#E2E4E9'
+  funcKeyLowerEdge: &funcKeyLowerEdge '#00000000'
   accentKeyBg: &accentKeyBg '#007AFF'
   accentKeyHighlight: &accentKeyHighlight '#0062CC'
-  accentKeyLowerEdge: &accentKeyLowerEdge '#0051B3'
+  accentKeyLowerEdge: &accentKeyLowerEdge '#00000000'
   textPrimary: &textPrimary '#000000'
   textAccent: &textAccent '#FFFFFF'
   textMuted: &textMuted '#5A606B'
@@ -37,7 +37,7 @@ transparentBg:
 charKeyBg:
   buttonStyleType: geometry
   insets: { top: 2.5, left: 2.5, bottom: 2.5, right: 2.5 }
-  cornerRadius: 5
+  cornerRadius: 8
   normalColor: *charKeyBg
   highlightColor: *charKeyHighlight
   normalLowerEdgeColor: *charKeyLowerEdge
@@ -47,7 +47,7 @@ charKeyBg:
 funcKeyBg:
   buttonStyleType: geometry
   insets: { top: 2.5, left: 2.5, bottom: 2.5, right: 2.5 }
-  cornerRadius: 5
+  cornerRadius: 8
   normalColor: *funcKeyBg
   highlightColor: *funcKeyHighlight
   normalLowerEdgeColor: *funcKeyLowerEdge
@@ -57,7 +57,7 @@ funcKeyBg:
 accentKeyBg:
   buttonStyleType: geometry
   insets: { top: 2.5, left: 2.5, bottom: 2.5, right: 2.5 }
-  cornerRadius: 5
+  cornerRadius: 8
   normalColor: *accentKeyBg
   highlightColor: *accentKeyHighlight
   normalLowerEdgeColor: *accentKeyLowerEdge
@@ -133,7 +133,7 @@ horizontalCandidatesCell:
 
 horizontalCandidateStyle:
   insets: { top: 4, left: 0, bottom: 5, right: 0 }
-  backgroundCornerRadius: 5
+  backgroundCornerRadius: 8
   preferredBackgroundColor: *preferredPillBg
   highlightBackgroundColor: *preferredPillBg
   preferredTextColor: *textPrimary

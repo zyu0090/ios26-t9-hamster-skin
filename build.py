@@ -28,16 +28,16 @@ PALETTES = {
         # Alpha 01 lets iOS 26 Liquid Glass rounded keyboard platter show through
         # while showing native #D0D3DB in classic apps like WeChat.
         "keyboardBg": "#D0D3DB01",
-        "dividerColor": "#0000001A",
+        "dividerColor": "#0000000A",
         "charKeyBg": "#FFFFFF",
-        "charKeyHighlight": "#ADB3BC",
-        "charKeyLowerEdge": "#9B9EA6",
-        "funcKeyBg": "#A9B0BA",
-        "funcKeyHighlight": "#FFFFFF",
-        "funcKeyLowerEdge": "#90949D",
+        "charKeyHighlight": "#E2E4E9",
+        "charKeyLowerEdge": "#00000000",
+        "funcKeyBg": "#FFFFFF",
+        "funcKeyHighlight": "#E2E4E9",
+        "funcKeyLowerEdge": "#00000000",
         "accentKeyBg": "#007AFF",
         "accentKeyHighlight": "#0062CC",
-        "accentKeyLowerEdge": "#0051B3",
+        "accentKeyLowerEdge": "#00000000",
         "textPrimary": "#000000",
         "textAccent": "#FFFFFF",
         "textMuted": "#5A606B",
@@ -120,7 +120,7 @@ def shared_header_and_areas(
             f"""accentKeyBg:
   buttonStyleType: geometry
   insets: {{ top: {key_inset_v}, left: {key_inset_h}, bottom: {key_inset_v}, right: {key_inset_h} }}
-  cornerRadius: 5
+  cornerRadius: 8
   normalColor: *accentKeyBg
   highlightColor: *accentKeyHighlight
   normalLowerEdgeColor: *accentKeyLowerEdge
@@ -326,7 +326,7 @@ transparentBg:
 charKeyBg:
   buttonStyleType: geometry
   insets: {{ top: {key_inset_v}, left: {key_inset_h}, bottom: {key_inset_v}, right: {key_inset_h} }}
-  cornerRadius: 5
+  cornerRadius: 8
   normalColor: *charKeyBg
   highlightColor: *charKeyHighlight
   normalLowerEdgeColor: *charKeyLowerEdge
@@ -336,7 +336,7 @@ charKeyBg:
 funcKeyBg:
   buttonStyleType: geometry
   insets: {{ top: {key_inset_v}, left: {key_inset_h}, bottom: {key_inset_v}, right: {key_inset_h} }}
-  cornerRadius: 5
+  cornerRadius: 8
   normalColor: *funcKeyBg
   highlightColor: *funcKeyHighlight
   normalLowerEdgeColor: *funcKeyLowerEdge
@@ -362,7 +362,7 @@ horizontalCandidatesCell:
 
 horizontalCandidateStyle:
   insets: {{ top: {cand_inset_v}, left: 0, bottom: {cand_inset_b}, right: 0 }}
-  backgroundCornerRadius: 5
+  backgroundCornerRadius: 8
   preferredBackgroundColor: *preferredPillBg
   highlightBackgroundColor: *preferredPillBg
   preferredTextColor: *textPrimary
@@ -530,7 +530,7 @@ def build_pinyin_t9(mode: str, is_landscape: bool) -> str:
     )
 
     t9_specs = [
-        ("t9Key1", ",｡?!", "1", f_punct, ["，", "。", "？", "！", "……", "～", "#", "：", "、", "“”"]),
+        ("t9Key1", ",｡?!", "1", f_punct, ["，", "。", "？", "！", "……", "～", "#", "：", "、", "“”", "《》"]),
         ("t9Key2", f"A{HS}B{HS}C", "2", f_t9, ["2", "a", "b", "c"]),
         ("t9Key3", f"D{HS}E{HS}F", "3", f_t9, ["3", "d", "e", "f"]),
         ("t9Key4", f"G{HS}H{HS}I", "4", f_t9, ["4", "g", "h", "i"]),

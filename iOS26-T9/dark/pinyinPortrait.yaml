@@ -37,7 +37,7 @@ transparentBg:
 charKeyBg:
   buttonStyleType: geometry
   insets: { top: 3.5, left: 3.0, bottom: 3.5, right: 3.0 }
-  cornerRadius: 5
+  cornerRadius: 8
   normalColor: *charKeyBg
   highlightColor: *charKeyHighlight
   normalLowerEdgeColor: *charKeyLowerEdge
@@ -47,7 +47,7 @@ charKeyBg:
 funcKeyBg:
   buttonStyleType: geometry
   insets: { top: 3.5, left: 3.0, bottom: 3.5, right: 3.0 }
-  cornerRadius: 5
+  cornerRadius: 8
   normalColor: *funcKeyBg
   highlightColor: *funcKeyHighlight
   normalLowerEdgeColor: *funcKeyLowerEdge
@@ -62,7 +62,7 @@ topDividerStripBg:
 accentKeyBg:
   buttonStyleType: geometry
   insets: { top: 3.5, left: 3.0, bottom: 3.5, right: 3.0 }
-  cornerRadius: 5
+  cornerRadius: 8
   normalColor: *accentKeyBg
   highlightColor: *accentKeyHighlight
   normalLowerEdgeColor: *accentKeyLowerEdge
@@ -189,7 +189,7 @@ horizontalCandidatesCell:
 
 horizontalCandidateStyle:
   insets: { top: 7, left: 0, bottom: 8, right: 0 }
-  backgroundCornerRadius: 5
+  backgroundCornerRadius: 8
   preferredBackgroundColor: *preferredPillBg
   highlightBackgroundColor: *preferredPillBg
   preferredTextColor: *textPrimary
@@ -387,7 +387,7 @@ t9Key1Grid:
   selectedBackgroundStyle: hintSelectedBg
   symbolRows:
     - [t9Key1Hint_0_0, t9Key1Hint_0_1, t9Key1Hint_0_2, t9Key1Hint_0_3, t9Key1Hint_0_4]
-    - [t9Key1Hint_1_0, t9Key1Hint_1_1, t9Key1Hint_1_2, t9Key1Hint_1_3, t9Key1Hint_1_4]
+    - [t9Key1Hint_1_0, t9Key1Hint_1_1, t9Key1Hint_1_2, t9Key1Hint_1_3, t9Key1Hint_1_4, t9Key1Hint_1_5]
 
 t9Key1Hint_0_0:
   foregroundStyle: t9Key1Hint_0_0Fg
@@ -504,6 +504,18 @@ t9Key1Hint_1_4:
 t9Key1Hint_1_4Fg:
   buttonStyleType: text
   text: '“”'
+  fontSize: 18
+  fontWeight: regular
+  normalColor: *textPrimary
+  highlightColor: *textAccent
+
+t9Key1Hint_1_5:
+  foregroundStyle: t9Key1Hint_1_5Fg
+  action: { symbol: '《》' }
+
+t9Key1Hint_1_5Fg:
+  buttonStyleType: text
+  text: '《》'
   fontSize: 18
   fontWeight: regular
   normalColor: *textPrimary
