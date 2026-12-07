@@ -1005,16 +1005,17 @@ enterAccentLabel:
 def build_numeric(mode: str, is_landscape: bool) -> str:
     p = PALETTES[mode]
     preedit_h = 20 if is_landscape else 24
-    toolbar_h = 38 if is_landscape else 44
+    toolbar_h = 62 if is_landscape else 84
     kb_h = 162 if is_landscape else 220
     f_num = 20.5 if is_landscape else 23
     f_func = 15 if is_landscape else 17
+    f_punct = 16 if is_landscape else 18
     f_icon = 19 if is_landscape else 22
 
     header = shared_header_and_areas(
         p, preedit_h, toolbar_h, kb_h,
         is_t9=False, is_landscape=is_landscape,
-        need_accent=True, need_hint_panel=False, need_hint_selected=False,
+        need_accent=True, need_hint_panel=True, need_hint_selected=True,
     )
 
     num_defs = []
@@ -1036,13 +1037,41 @@ numKey{d}Label:
 """
         )
 
+    # Long-press grid for ., : key matching native numeric punctuation
+    punct_rows = [[".", ",", ":", "/", "-"], ["+", "*", "=", "%", "@"]]
+    punct_row_names = []
+    punct_item_defs = []
+    for r_idx, row in enumerate(punct_rows):
+        r_cells = []
+        for c_idx, sym in enumerate(row):
+            sname = f"numPunctHint_{r_idx}_{c_idx}"
+            r_cells.append(sname)
+            punct_item_defs.append(
+                f"""{sname}:
+  foregroundStyle: {sname}Fg
+  action: {{ symbol: {yq(sym)} }}
+
+{sname}Fg:
+  buttonStyleType: text
+  text: {yq(sym)}
+  fontSize: 18
+  fontWeight: regular
+  normalColor: *textPrimary
+  highlightColor: *textAccent
+"""
+            )
+        punct_row_names.append("[" + ", ".join(r_cells) + "]")
+    punct_rows_yaml = "\n".join(f"    - {rn}" for rn in punct_row_names)
+    punct_items_yaml = "\n".join(punct_item_defs)
+
     body = f"""
 keyboardLayout:
   - VStack:
       style: colLeftStyle
       subviews:
-        - Cell: numericSymbolsList
+        - Cell: keyPinyin
         - Cell: keySymbolic
+        - Cell: keyABC
   - VStack:
       style: colCenterStyle
       subviews:
@@ -1067,14 +1096,14 @@ keyboardLayout:
         - HStack:
             style: centerRowStyle
             subviews:
-              - Cell: keyReturn
+              - Cell: keyNumPunct
               - Cell: numKey0
-              - Cell: keyDot
+              - Cell: numSpaceButton
   - VStack:
       style: colRightStyle
       subviews:
         - Cell: backspaceButton
-        - Cell: keyAt
+        - Cell: keyMore
         - Cell: enterButton
 
 colLeftStyle:
@@ -1089,29 +1118,16 @@ colRightStyle:
 centerRowStyle:
   size: {{ height: '1/4' }}
 
-numericSymbolsList:
-  type: numericSymbols
-  size: {{ height: '3/4' }}
-  insets: {{ top: 4, left: 4, bottom: 4, right: 4 }}
-  displaySeparatorLine: true
-  separatorLineColor: *separatorColor
+keyPinyin:
+  size: {{ height: '1/4' }}
   backgroundStyle: funcKeyBg
-  cellStyle: sideSymCellStyle
+  foregroundStyle: keyPinyinLabel
+  action: {{ keyboardType: pinyin }}
 
-sideSymCellStyle:
-  insets: {{ left: 2, right: 2 }}
-  backgroundStyle: sideSymCellBg
-  foregroundStyle: sideSymCellFg
-
-sideSymCellBg:
-  buttonStyleType: geometry
-  cornerRadius: 4
-  normalColor: '#00000000'
-  highlightColor: *charKeyBg
-
-sideSymCellFg:
+keyPinyinLabel:
   buttonStyleType: text
-  fontSize: 17
+  text: '拼音'
+  fontSize: {f_func}
   fontWeight: regular
   normalColor: *textPrimary
   highlightColor: *textPrimary
@@ -1130,46 +1146,76 @@ keySymbolicLabel:
   normalColor: *textPrimary
   highlightColor: *textPrimary
 
-{"".join(num_defs)}
-keyReturn:
-  size: {{ width: '1/3' }}
+keyABC:
+  size: {{ height: '2/4' }}
   backgroundStyle: funcKeyBg
-  foregroundStyle: keyReturnLabel
-  action: returnPrimaryKeyboard
+  foregroundStyle: keyABCLabel
+  action: {{ keyboardType: alphabetic }}
 
-keyReturnLabel:
+keyABCLabel:
   buttonStyleType: text
-  text: '返回'
+  text: 'ABC'
   fontSize: {f_func}
   fontWeight: regular
   normalColor: *textPrimary
   highlightColor: *textPrimary
 
-keyDot:
+{"".join(num_defs)}
+keyNumPunct:
   size: {{ width: '1/3' }}
   backgroundStyle: charKeyBg
-  foregroundStyle: keyDotLabel
+  foregroundStyle: keyNumPunctLabel
   action: {{ symbol: '.' }}
+  swipeUpAction: {{ symbol: ',' }}
+  swipeDownAction: {{ symbol: ':' }}
+  hintSymbolsGridStyle: numPunctGrid
 
-keyDotLabel:
+keyNumPunctLabel:
   buttonStyleType: text
-  text: '.'
-  fontSize: {f_num}
+  text: '.,:'
+  fontSize: {f_punct}
   fontWeight: regular
   normalColor: *textPrimary
   highlightColor: *textPrimary
 
-keyAt:
-  size: {{ height: '1/4' }}
-  backgroundStyle: charKeyBg
-  foregroundStyle: keyAtLabel
-  action: {{ symbol: '@' }}
-  swipeUpAction: {{ symbol: ' ' }}
+numPunctGrid:
+  size: {{ width: 38, height: 40 }}
+  spacing: {{ horizontal: 2, vertical: 2 }}
+  insets: {{ top: 4, left: 4, bottom: 4, right: 4 }}
+  selected: {{ row: 0, col: 0 }}
+  moveStep: {{ horizontal: 24, vertical: 24 }}
+  moveThreshold: 8
+  backgroundStyle: hintPanelBg
+  selectedBackgroundStyle: hintSelectedBg
+  symbolRows:
+{punct_rows_yaml}
 
-keyAtLabel:
+{punct_items_yaml}
+numSpaceButton:
+  size: {{ width: '1/3' }}
+  backgroundStyle: charKeyBg
+  foregroundStyle: numSpaceLabel
+  action: space
+
+numSpaceLabel:
   buttonStyleType: text
-  text: '@'
-  fontSize: 18
+  text: '空格'
+  fontSize: {f_func}
+  fontWeight: regular
+  normalColor: *textPrimary
+  highlightColor: *textPrimary
+
+keyMore:
+  size: {{ height: '1/4' }}
+  backgroundStyle: funcKeyBg
+  foregroundStyle: keyMoreLabel
+  action: {{ keyboardType: symbolic }}
+  swipeUpAction: {{ symbol: '@' }}
+
+keyMoreLabel:
+  buttonStyleType: text
+  text: '更多'
+  fontSize: {f_func}
   fontWeight: regular
   normalColor: *textPrimary
   highlightColor: *textPrimary

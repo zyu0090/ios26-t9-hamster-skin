@@ -1,6 +1,6 @@
 # iOS 26 Native T9 Skin for Yuanshu / Hamster
 preeditHeight: 20
-toolbarHeight: 38
+toolbarHeight: 62
 keyboardHeight: 162
 
 _palette:
@@ -63,6 +63,20 @@ accentKeyBg:
   normalLowerEdgeColor: *accentKeyLowerEdge
   highlightLowerEdgeColor: *accentKeyLowerEdge
   lowerEdgeHeight: 1
+hintPanelBg:
+  buttonStyleType: geometry
+  cornerRadius: 8
+  normalColor: *hintPanelBg
+  normalShadowColor: *hintShadow
+  shadowOpacity: 0.55
+  shadowRadius: 5
+  shadowOffset: { x: 0, y: 2 }
+hintSelectedBg:
+  buttonStyleType: geometry
+  insets: { top: 3, left: 3, bottom: 3, right: 3 }
+  cornerRadius: 5
+  normalColor: *hintSelectedBg
+  highlightColor: *hintSelectedBg
 preeditStyle:
   insets: { top: 2, left: 10, bottom: 2, right: 10 }
   backgroundStyle: areaBg
@@ -205,8 +219,9 @@ keyboardLayout:
   - VStack:
       style: colLeftStyle
       subviews:
-        - Cell: numericSymbolsList
+        - Cell: keyPinyin
         - Cell: keySymbolic
+        - Cell: keyABC
   - VStack:
       style: colCenterStyle
       subviews:
@@ -231,14 +246,14 @@ keyboardLayout:
         - HStack:
             style: centerRowStyle
             subviews:
-              - Cell: keyReturn
+              - Cell: keyNumPunct
               - Cell: numKey0
-              - Cell: keyDot
+              - Cell: numSpaceButton
   - VStack:
       style: colRightStyle
       subviews:
         - Cell: backspaceButton
-        - Cell: keyAt
+        - Cell: keyMore
         - Cell: enterButton
 
 colLeftStyle:
@@ -253,29 +268,16 @@ colRightStyle:
 centerRowStyle:
   size: { height: '1/4' }
 
-numericSymbolsList:
-  type: numericSymbols
-  size: { height: '3/4' }
-  insets: { top: 4, left: 4, bottom: 4, right: 4 }
-  displaySeparatorLine: true
-  separatorLineColor: *separatorColor
+keyPinyin:
+  size: { height: '1/4' }
   backgroundStyle: funcKeyBg
-  cellStyle: sideSymCellStyle
+  foregroundStyle: keyPinyinLabel
+  action: { keyboardType: pinyin }
 
-sideSymCellStyle:
-  insets: { left: 2, right: 2 }
-  backgroundStyle: sideSymCellBg
-  foregroundStyle: sideSymCellFg
-
-sideSymCellBg:
-  buttonStyleType: geometry
-  cornerRadius: 4
-  normalColor: '#00000000'
-  highlightColor: *charKeyBg
-
-sideSymCellFg:
+keyPinyinLabel:
   buttonStyleType: text
-  fontSize: 17
+  text: '拼音'
+  fontSize: 15
   fontWeight: regular
   normalColor: *textPrimary
   highlightColor: *textPrimary
@@ -289,6 +291,20 @@ keySymbolic:
 keySymbolicLabel:
   buttonStyleType: text
   text: '#@¥'
+  fontSize: 15
+  fontWeight: regular
+  normalColor: *textPrimary
+  highlightColor: *textPrimary
+
+keyABC:
+  size: { height: '2/4' }
+  backgroundStyle: funcKeyBg
+  foregroundStyle: keyABCLabel
+  action: { keyboardType: alphabetic }
+
+keyABCLabel:
+  buttonStyleType: text
+  text: 'ABC'
   fontSize: 15
   fontWeight: regular
   normalColor: *textPrimary
@@ -425,45 +441,181 @@ numKey0Label:
   normalColor: *textPrimary
   highlightColor: *textPrimary
 
-keyReturn:
+keyNumPunct:
   size: { width: '1/3' }
-  backgroundStyle: funcKeyBg
-  foregroundStyle: keyReturnLabel
-  action: returnPrimaryKeyboard
+  backgroundStyle: charKeyBg
+  foregroundStyle: keyNumPunctLabel
+  action: { symbol: '.' }
+  swipeUpAction: { symbol: ',' }
+  swipeDownAction: { symbol: ':' }
+  hintSymbolsGridStyle: numPunctGrid
 
-keyReturnLabel:
+keyNumPunctLabel:
   buttonStyleType: text
-  text: '返回'
+  text: '.,:'
+  fontSize: 16
+  fontWeight: regular
+  normalColor: *textPrimary
+  highlightColor: *textPrimary
+
+numPunctGrid:
+  size: { width: 38, height: 40 }
+  spacing: { horizontal: 2, vertical: 2 }
+  insets: { top: 4, left: 4, bottom: 4, right: 4 }
+  selected: { row: 0, col: 0 }
+  moveStep: { horizontal: 24, vertical: 24 }
+  moveThreshold: 8
+  backgroundStyle: hintPanelBg
+  selectedBackgroundStyle: hintSelectedBg
+  symbolRows:
+    - [numPunctHint_0_0, numPunctHint_0_1, numPunctHint_0_2, numPunctHint_0_3, numPunctHint_0_4]
+    - [numPunctHint_1_0, numPunctHint_1_1, numPunctHint_1_2, numPunctHint_1_3, numPunctHint_1_4]
+
+numPunctHint_0_0:
+  foregroundStyle: numPunctHint_0_0Fg
+  action: { symbol: '.' }
+
+numPunctHint_0_0Fg:
+  buttonStyleType: text
+  text: '.'
+  fontSize: 18
+  fontWeight: regular
+  normalColor: *textPrimary
+  highlightColor: *textAccent
+
+numPunctHint_0_1:
+  foregroundStyle: numPunctHint_0_1Fg
+  action: { symbol: ',' }
+
+numPunctHint_0_1Fg:
+  buttonStyleType: text
+  text: ','
+  fontSize: 18
+  fontWeight: regular
+  normalColor: *textPrimary
+  highlightColor: *textAccent
+
+numPunctHint_0_2:
+  foregroundStyle: numPunctHint_0_2Fg
+  action: { symbol: ':' }
+
+numPunctHint_0_2Fg:
+  buttonStyleType: text
+  text: ':'
+  fontSize: 18
+  fontWeight: regular
+  normalColor: *textPrimary
+  highlightColor: *textAccent
+
+numPunctHint_0_3:
+  foregroundStyle: numPunctHint_0_3Fg
+  action: { symbol: '/' }
+
+numPunctHint_0_3Fg:
+  buttonStyleType: text
+  text: '/'
+  fontSize: 18
+  fontWeight: regular
+  normalColor: *textPrimary
+  highlightColor: *textAccent
+
+numPunctHint_0_4:
+  foregroundStyle: numPunctHint_0_4Fg
+  action: { symbol: '-' }
+
+numPunctHint_0_4Fg:
+  buttonStyleType: text
+  text: '-'
+  fontSize: 18
+  fontWeight: regular
+  normalColor: *textPrimary
+  highlightColor: *textAccent
+
+numPunctHint_1_0:
+  foregroundStyle: numPunctHint_1_0Fg
+  action: { symbol: '+' }
+
+numPunctHint_1_0Fg:
+  buttonStyleType: text
+  text: '+'
+  fontSize: 18
+  fontWeight: regular
+  normalColor: *textPrimary
+  highlightColor: *textAccent
+
+numPunctHint_1_1:
+  foregroundStyle: numPunctHint_1_1Fg
+  action: { symbol: '*' }
+
+numPunctHint_1_1Fg:
+  buttonStyleType: text
+  text: '*'
+  fontSize: 18
+  fontWeight: regular
+  normalColor: *textPrimary
+  highlightColor: *textAccent
+
+numPunctHint_1_2:
+  foregroundStyle: numPunctHint_1_2Fg
+  action: { symbol: '=' }
+
+numPunctHint_1_2Fg:
+  buttonStyleType: text
+  text: '='
+  fontSize: 18
+  fontWeight: regular
+  normalColor: *textPrimary
+  highlightColor: *textAccent
+
+numPunctHint_1_3:
+  foregroundStyle: numPunctHint_1_3Fg
+  action: { symbol: '%' }
+
+numPunctHint_1_3Fg:
+  buttonStyleType: text
+  text: '%'
+  fontSize: 18
+  fontWeight: regular
+  normalColor: *textPrimary
+  highlightColor: *textAccent
+
+numPunctHint_1_4:
+  foregroundStyle: numPunctHint_1_4Fg
+  action: { symbol: '@' }
+
+numPunctHint_1_4Fg:
+  buttonStyleType: text
+  text: '@'
+  fontSize: 18
+  fontWeight: regular
+  normalColor: *textPrimary
+  highlightColor: *textAccent
+
+numSpaceButton:
+  size: { width: '1/3' }
+  backgroundStyle: charKeyBg
+  foregroundStyle: numSpaceLabel
+  action: space
+
+numSpaceLabel:
+  buttonStyleType: text
+  text: '空格'
   fontSize: 15
   fontWeight: regular
   normalColor: *textPrimary
   highlightColor: *textPrimary
 
-keyDot:
-  size: { width: '1/3' }
-  backgroundStyle: charKeyBg
-  foregroundStyle: keyDotLabel
-  action: { symbol: '.' }
-
-keyDotLabel:
-  buttonStyleType: text
-  text: '.'
-  fontSize: 20.5
-  fontWeight: regular
-  normalColor: *textPrimary
-  highlightColor: *textPrimary
-
-keyAt:
+keyMore:
   size: { height: '1/4' }
-  backgroundStyle: charKeyBg
-  foregroundStyle: keyAtLabel
-  action: { symbol: '@' }
-  swipeUpAction: { symbol: ' ' }
+  backgroundStyle: funcKeyBg
+  foregroundStyle: keyMoreLabel
+  action: { keyboardType: symbolic }
+  swipeUpAction: { symbol: '@' }
 
-keyAtLabel:
+keyMoreLabel:
   buttonStyleType: text
-  text: '@'
-  fontSize: 18
+  text: '更多'
+  fontSize: 15
   fontWeight: regular
   normalColor: *textPrimary
   highlightColor: *textPrimary
