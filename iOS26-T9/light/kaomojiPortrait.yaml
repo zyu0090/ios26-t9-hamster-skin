@@ -15,9 +15,12 @@ _palette:
   accentKeyBg: &accentKeyBg '#007AFF'
   accentKeyHighlight: &accentKeyHighlight '#0062CC'
   accentKeyLowerEdge: &accentKeyLowerEdge '#00000000'
+  disabledKeyBg: &disabledKeyBg '#C5C6CA'
+  disabledKeyLowerEdge: &disabledKeyLowerEdge '#00000000'
   textPrimary: &textPrimary '#000000'
   textAccent: &textAccent '#FFFFFF'
   textMuted: &textMuted '#5A606B'
+  textDisabled: &textDisabled '#7F838C'
   preferredPillBg: &preferredPillBg '#F7F8FA'
   pinyinHighlightBg: &pinyinHighlightBg '#00000018'
   separatorColor: &separatorColor '#0000001C'
@@ -90,6 +93,7 @@ toolbarMenuIcon:
 
 toolbarSpacer:
   backgroundStyle: transparentBg
+  disabled: true
 
 toolbarDismissBtn:
   size: { width: 42 }
@@ -139,6 +143,7 @@ expandFilterBtn:
 candidateVertDivider:
   size: { width: 1 }
   backgroundStyle: candidateVertDividerBg
+  disabled: true
 
 candidateVertDividerBg:
   buttonStyleType: geometry

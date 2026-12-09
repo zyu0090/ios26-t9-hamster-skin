@@ -1,5 +1,6 @@
 name: iOS原生九键
 author: zyu0090
+schemaVersion: 2
 
 pinyin:
   phone:

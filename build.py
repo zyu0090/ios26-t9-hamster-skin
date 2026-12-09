@@ -2,12 +2,12 @@
 from __future__ import annotations
 """
 Build, validate, and package the 1:1 pixel-accurate iOS 26 Native T9 skin
-for Yuanshu / Hamster Input Method (.cskin).
+for Yuanshu / Hamster Input Method (.cskin) using Schema v2.
 
-Uses universal compatible YAML (same architecture as kongshan-suying):
-works natively on App Store Yuanshu (2.2.3+) and auto-migrates cleanly on
-TestFlight 4.0.0(713+). Packages a single .cskin archive wrapped in a
-top-level 'iOS26-T9/' directory as required by Yuanshu's importer.
+Declares `schemaVersion: 2` and uses native v2 `states`, `preediting`,
+`uppercased`, `capsLocked`, `returnKeyEnabled`, and `disabled` blocks.
+Packages a single .cskin archive wrapped in a top-level 'iOS原生九键/' directory
+as required by Yuanshu's importer.
 """
 
 import shutil
@@ -38,9 +38,12 @@ PALETTES = {
         "accentKeyBg": "#007AFF",
         "accentKeyHighlight": "#0062CC",
         "accentKeyLowerEdge": "#00000000",
+        "disabledKeyBg": "#C5C6CA",
+        "disabledKeyLowerEdge": "#00000000",
         "textPrimary": "#000000",
         "textAccent": "#FFFFFF",
         "textMuted": "#5A606B",
+        "textDisabled": "#7F838C",
         "preferredPillBg": "#F7F8FA",
         "pinyinHighlightBg": "#00000018",
         "separatorColor": "#0000001C",
@@ -63,9 +66,12 @@ PALETTES = {
         "accentKeyBg": "#0A84FF",
         "accentKeyHighlight": "#0066CC",
         "accentKeyLowerEdge": "#004C99",
+        "disabledKeyBg": "#FFFFFF14",
+        "disabledKeyLowerEdge": "#00000033",
         "textPrimary": "#FFFFFF",
         "textAccent": "#FFFFFF",
         "textMuted": "#AEAEB2",
+        "textDisabled": "#8E8E93",
         "preferredPillBg": "#FFFFFF22",
         "pinyinHighlightBg": "#FFFFFF24",
         "separatorColor": "#FFFFFF22",
@@ -126,6 +132,16 @@ def shared_header_and_areas(
   normalLowerEdgeColor: *accentKeyLowerEdge
   highlightLowerEdgeColor: *accentKeyLowerEdge
   lowerEdgeHeight: 1
+
+disabledKeyBg:
+  buttonStyleType: geometry
+  insets: {{ top: {key_inset_v}, left: {key_inset_h}, bottom: {key_inset_v}, right: {key_inset_h} }}
+  cornerRadius: 8
+  normalColor: *disabledKeyBg
+  highlightColor: *disabledKeyBg
+  normalLowerEdgeColor: *disabledKeyLowerEdge
+  highlightLowerEdgeColor: *disabledKeyLowerEdge
+  lowerEdgeHeight: 1
 """
         )
     if need_hint_panel:
@@ -176,7 +192,7 @@ candidateRowStyle:
 
 toolbarTopStrip:
   backgroundStyle: topDividerStripBg
-  action: none
+  disabled: true
 
 toolbarMenuBtn:
   size: {{ width: 42 }}
@@ -194,6 +210,7 @@ toolbarMenuIcon:
 
 toolbarSpacer:
   backgroundStyle: transparentBg
+  disabled: true
 
 toolbarDismissBtn:
   size: {{ width: 42 }}
@@ -269,6 +286,7 @@ toolbarMenuIcon:
 
 toolbarSpacer:
   backgroundStyle: transparentBg
+  disabled: true
 
 toolbarDismissBtn:
   size: { width: 42 }
@@ -304,9 +322,12 @@ _palette:
   accentKeyBg: &accentKeyBg '{p["accentKeyBg"]}'
   accentKeyHighlight: &accentKeyHighlight '{p["accentKeyHighlight"]}'
   accentKeyLowerEdge: &accentKeyLowerEdge '{p["accentKeyLowerEdge"]}'
+  disabledKeyBg: &disabledKeyBg '{p["disabledKeyBg"]}'
+  disabledKeyLowerEdge: &disabledKeyLowerEdge '{p["disabledKeyLowerEdge"]}'
   textPrimary: &textPrimary '{p["textPrimary"]}'
   textAccent: &textAccent '{p["textAccent"]}'
   textMuted: &textMuted '{p["textMuted"]}'
+  textDisabled: &textDisabled '{p["textDisabled"]}'
   preferredPillBg: &preferredPillBg '{p["preferredPillBg"]}'
   pinyinHighlightBg: &pinyinHighlightBg '{p["pinyinHighlightBg"]}'
   separatorColor: &separatorColor '{p["separatorColor"]}'
@@ -385,6 +406,7 @@ expandFilterBtn:
 candidateVertDivider:
   size: {{ width: 1 }}
   backgroundStyle: candidateVertDividerBg
+  disabled: true
 
 candidateVertDividerBg:
   buttonStyleType: geometry
@@ -441,17 +463,15 @@ keyboardStyle:
 
 
 def enter_and_backspace_styles(font_size: float, icon_size: float, is_t9_or_cn: bool = True) -> str:
-    notifs = ["enterReturnKeyTypeNotification"]
-    extra_notifs = ""
+    preedit_block = ""
+    confirm_label = ""
     if is_t9_or_cn:
-        notifs.insert(0, "enterPreeditChangedNotification")
-        extra_notifs = f"""
-enterPreeditChangedNotification:
-  notificationType: preeditChanged
-  backgroundStyle: funcKeyBg
-  foregroundStyle: enterConfirmLabel
-  action: enter
-
+        preedit_block = """  preediting:
+    backgroundStyle: funcKeyBg
+    foregroundStyle: enterConfirmLabel
+    disabled: false
+"""
+        confirm_label = f"""
 enterConfirmLabel:
   buttonStyleType: text
   text: '确认'
@@ -460,7 +480,6 @@ enterConfirmLabel:
   normalColor: *textPrimary
   highlightColor: *textPrimary
 """
-    notif_yaml = "\n".join(f"    - {n}" for n in notifs)
     return f"""
 backspaceButton:
   size: {{ height: '1/4' }}
@@ -483,16 +502,15 @@ enterButton:
   backgroundStyle: funcKeyBg
   foregroundStyle: enterNormalLabel
   action: enter
-  notification:
-{notif_yaml}
-
-enterReturnKeyTypeNotification:
-  notificationType: returnKeyType
-  returnKeyType: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
-  backgroundStyle: accentKeyBg
-  foregroundStyle: enterAccentLabel
-  action: enter
-{extra_notifs}
+  states:
+    - when: {{ returnKeyType: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }}
+      backgroundStyle: accentKeyBg
+      foregroundStyle: enterAccentLabel
+    - when: {{ returnKeyEnabled: false }}
+      backgroundStyle: disabledKeyBg
+      foregroundStyle: enterDisabledLabel
+      disabled: true
+{preedit_block}{confirm_label}
 enterNormalLabel:
   buttonStyleType: text
   text: '$returnKeyType'
@@ -508,6 +526,14 @@ enterAccentLabel:
   fontWeight: regular
   normalColor: *textAccent
   highlightColor: *textAccent
+
+enterDisabledLabel:
+  buttonStyleType: text
+  text: '$returnKeyType'
+  fontSize: {font_size}
+  fontWeight: regular
+  normalColor: *textDisabled
+  highlightColor: *textDisabled
 """
 
 
@@ -704,17 +730,10 @@ keySelectPinyin:
   backgroundStyle: charKeyBg
   foregroundStyle: keySelectPinyinLabel
   action: none
-  preeditStateAction: {{ sendKeys: 'Tab' }}
   swipeUpAction: {{ shortcut: '#方案切换' }}
   swipeDownAction: {{ shortcut: '#重输' }}
-  notification:
-    - selectPinyinPreeditChangedNotification
-
-selectPinyinPreeditChangedNotification:
-  notificationType: preeditChanged
-  backgroundStyle: charKeyBg
-  foregroundStyle: keySelectPinyinLabel
-  action: {{ sendKeys: 'Tab' }}
+  preediting:
+    action: {{ sendKeys: 'Tab' }}
 
 keySelectPinyinLabel:
   buttonStyleType: text
@@ -729,14 +748,8 @@ spaceButton:
   backgroundStyle: charKeyBg
   foregroundStyle: spaceIdleLabel
   action: space
-  notification:
-    - spacePreeditChangedNotification
-
-spacePreeditChangedNotification:
-  notificationType: preeditChanged
-  backgroundStyle: charKeyBg
-  foregroundStyle: spaceSelectLabel
-  action: space
+  preediting:
+    foregroundStyle: spaceSelectLabel
 
 spaceIdleLabel:
   buttonStyleType: text
@@ -759,16 +772,10 @@ kaomojiSplitButton:
   backgroundStyle: charKeyBg
   foregroundStyle: kaomojiIconFg
   action: {{ keyboardType: emojis }}
-  preeditStateAction: {{ character: "'" }}
   swipeUpAction: {{ keyboardType: kaomoji }}
-  notification:
-    - kaomojiPreeditChangedNotification
-
-kaomojiPreeditChangedNotification:
-  notificationType: preeditChanged
-  backgroundStyle: charKeyBg
-  foregroundStyle: splitLabel
-  action: {{ character: "'" }}
+  preediting:
+    foregroundStyle: splitLabel
+    action: {{ character: "'" }}
 
 kaomojiIconFg:
   buttonStyleType: fileImage
@@ -816,10 +823,11 @@ def build_alphabetic(mode: str, is_landscape: bool) -> str:
   size: {{ width: '{width_expr}' }}{bounds_yaml}
   backgroundStyle: charKeyBg
   foregroundStyle: {ch}LowerFg
-  uppercasedStateForegroundStyle: {ch}UpperFg
   action: {{ symbol: '{ch}' }}
-  uppercasedStateAction: {{ symbol: '{u}' }}
   hintStyle: {ch}Hint
+  uppercased:
+    foregroundStyle: {ch}UpperFg
+    action: {{ symbol: '{u}' }}
 
 {ch}LowerFg:
   buttonStyleType: text
@@ -890,9 +898,11 @@ shiftButton:
   size: {{ width: '15/100' }}
   backgroundStyle: funcKeyBg
   foregroundStyle: shiftIcon
-  uppercasedStateForegroundStyle: shiftFillIcon
-  capsLockedStateForegroundStyle: capsLockIcon
   action: shift
+  uppercased:
+    foregroundStyle: shiftFillIcon
+  capsLocked:
+    foregroundStyle: capsLockIcon
 
 shiftIcon:
   buttonStyleType: systemImage
@@ -968,15 +978,14 @@ alphaEnterButton:
   backgroundStyle: funcKeyBg
   foregroundStyle: enterNormalLabel
   action: enter
-  notification:
-    - alphaEnterReturnKeyTypeNotification
-
-alphaEnterReturnKeyTypeNotification:
-  notificationType: returnKeyType
-  returnKeyType: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
-  backgroundStyle: accentKeyBg
-  foregroundStyle: enterAccentLabel
-  action: enter
+  states:
+    - when: {{ returnKeyType: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }}
+      backgroundStyle: accentKeyBg
+      foregroundStyle: enterAccentLabel
+    - when: {{ returnKeyEnabled: false }}
+      backgroundStyle: disabledKeyBg
+      foregroundStyle: enterDisabledLabel
+      disabled: true
 
 enterNormalLabel:
   buttonStyleType: text
@@ -993,6 +1002,14 @@ enterAccentLabel:
   fontWeight: regular
   normalColor: *textAccent
   highlightColor: *textAccent
+
+enterDisabledLabel:
+  buttonStyleType: text
+  text: '$returnKeyType'
+  fontSize: {f_func}
+  fontWeight: regular
+  normalColor: *textDisabled
+  highlightColor: *textDisabled
 """
     return header + body
 
@@ -1540,15 +1557,14 @@ alphaEnterButton:
   backgroundStyle: funcKeyBg
   foregroundStyle: enterNormalLabel
   action: enter
-  notification:
-    - alphaEnterReturnKeyTypeNotification
-
-alphaEnterReturnKeyTypeNotification:
-  notificationType: returnKeyType
-  returnKeyType: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
-  backgroundStyle: accentKeyBg
-  foregroundStyle: enterAccentLabel
-  action: enter
+  states:
+    - when: {{ returnKeyType: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }}
+      backgroundStyle: accentKeyBg
+      foregroundStyle: enterAccentLabel
+    - when: {{ returnKeyEnabled: false }}
+      backgroundStyle: disabledKeyBg
+      foregroundStyle: enterDisabledLabel
+      disabled: true
 
 enterNormalLabel:
   buttonStyleType: text
@@ -1565,6 +1581,14 @@ enterAccentLabel:
   fontWeight: regular
   normalColor: *textAccent
   highlightColor: *textAccent
+
+enterDisabledLabel:
+  buttonStyleType: text
+  text: '$returnKeyType'
+  fontSize: {f_func}
+  fontWeight: regular
+  normalColor: *textDisabled
+  highlightColor: *textDisabled
 """
     return header + body
 
@@ -1640,6 +1664,7 @@ def build_abc_symbolic(mode: str, is_landscape: bool) -> str:
 def build_config_yaml() -> str:
     return """name: iOS原生九键
 author: zyu0090
+schemaVersion: 2
 
 pinyin:
   phone:
@@ -1716,15 +1741,15 @@ cnSymbolic:
 
 
 def build_readme() -> str:
-    return """iOS原生九键（T9）皮肤 — 元书输入法全版本通用版
+    return """iOS原生九键（T9）皮肤 — 元书输入法 Schema v2 版
 
 一、特点
-1. 严格按照 iOS 26 原生中文九宫格（T9）1:1 像素级复刻：
-   - 5 列等宽布局，经典 5pt 圆角与 1pt 柔和底部立体边
-   - 顶部双行候选栏：上行 32pt 横向拼音音节条（t9HorizontalSymbols）+ 1pt 分隔线，下行 52pt 横向候选栏与首选圆角白底胶囊
-   - 待机态与打字态无缝切换：空格↔选定、^^颜文字↔分隔、发送↔确认
-   - 适配 iOS 26 液态玻璃圆角底座与深色半透明玻璃键帽
-   - 完整配套浅色 / 深色双主题，以及英文 26 键、数字九宫格、分类符号、颜文字 5 套键盘
+1. 严格按照 iOS 26 原生中文九宫格（T9）1:1 像素级复刻，原生 Schema v2（schemaVersion: 2）：
+   - 5 列等宽布局，iOS 26 液态玻璃 8pt 圆角与浅色纯白键帽 / 深色半透明玻璃键帽
+   - 顶部双行候选栏：上行 32pt 横向拼音音节条（t9HorizontalSymbols）+ 分隔线，下行 52pt 横向候选栏与首选圆角白底胶囊
+   - 原生 v2 状态覆盖（preediting / states / uppercased / capsLocked / returnKeyEnabled）：
+     空格↔选定、^^Emoji↔分隔、发送（空框自动置灰禁用 / 有内容蓝底高亮）↔确认
+   - 完整配套浅色 / 深色双主题，涵盖中文九键、数字九宫格、ABC 26 键、ABC→123、123→#+=、九键 #@¥、#@¥→#+=、颜文字全套键盘
 
 二、推荐设置（还原截图效果）
 1. 输入方案：在「RIME - 方案列表管理」中启用并置顶万象九键（wanxiang_t9i）或雾凇九宫格（t9）
@@ -1797,11 +1822,11 @@ def main():
 
     # Parse-verify every YAML
     cfg = yaml.safe_load((SKIN_DIR / "config.yaml").read_text(encoding="utf-8"))
-    assert "pinyin" in cfg and "schemaVersion" not in cfg
+    assert "pinyin" in cfg and cfg.get("schemaVersion") == 2
     for mode in ("light", "dark"):
         for p in sorted((SKIN_DIR / mode).glob("*.yaml")):
             yaml.safe_load(p.read_text(encoding="utf-8"))
-    print("Generated and YAML-parsed universal iOS26-T9 skin cleanly.")
+    print("Generated and YAML-parsed Schema v2 iOS26-T9 skin cleanly.")
 
     if "--package" in sys.argv:
         version = ""

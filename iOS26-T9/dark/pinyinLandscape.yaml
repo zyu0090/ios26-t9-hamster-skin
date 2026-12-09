@@ -15,9 +15,12 @@ _palette:
   accentKeyBg: &accentKeyBg '#0A84FF'
   accentKeyHighlight: &accentKeyHighlight '#0066CC'
   accentKeyLowerEdge: &accentKeyLowerEdge '#004C99'
+  disabledKeyBg: &disabledKeyBg '#FFFFFF14'
+  disabledKeyLowerEdge: &disabledKeyLowerEdge '#00000033'
   textPrimary: &textPrimary '#FFFFFF'
   textAccent: &textAccent '#FFFFFF'
   textMuted: &textMuted '#AEAEB2'
+  textDisabled: &textDisabled '#8E8E93'
   preferredPillBg: &preferredPillBg '#FFFFFF22'
   pinyinHighlightBg: &pinyinHighlightBg '#FFFFFF24'
   separatorColor: &separatorColor '#FFFFFF22'
@@ -68,6 +71,16 @@ accentKeyBg:
   normalLowerEdgeColor: *accentKeyLowerEdge
   highlightLowerEdgeColor: *accentKeyLowerEdge
   lowerEdgeHeight: 1
+
+disabledKeyBg:
+  buttonStyleType: geometry
+  insets: { top: 2.5, left: 2.5, bottom: 2.5, right: 2.5 }
+  cornerRadius: 8
+  normalColor: *disabledKeyBg
+  highlightColor: *disabledKeyBg
+  normalLowerEdgeColor: *disabledKeyLowerEdge
+  highlightLowerEdgeColor: *disabledKeyLowerEdge
+  lowerEdgeHeight: 1
 hintPanelBg:
   buttonStyleType: geometry
   cornerRadius: 8
@@ -115,7 +128,7 @@ candidateRowStyle:
 
 toolbarTopStrip:
   backgroundStyle: topDividerStripBg
-  action: none
+  disabled: true
 
 toolbarMenuBtn:
   size: { width: 42 }
@@ -133,6 +146,7 @@ toolbarMenuIcon:
 
 toolbarSpacer:
   backgroundStyle: transparentBg
+  disabled: true
 
 toolbarDismissBtn:
   size: { width: 42 }
@@ -212,6 +226,7 @@ expandFilterBtn:
 candidateVertDivider:
   size: { width: 1 }
   backgroundStyle: candidateVertDividerBg
+  disabled: true
 
 candidateVertDividerBg:
   buttonStyleType: geometry
@@ -1150,17 +1165,10 @@ keySelectPinyin:
   backgroundStyle: charKeyBg
   foregroundStyle: keySelectPinyinLabel
   action: none
-  preeditStateAction: { sendKeys: 'Tab' }
   swipeUpAction: { shortcut: '#方案切换' }
   swipeDownAction: { shortcut: '#重输' }
-  notification:
-    - selectPinyinPreeditChangedNotification
-
-selectPinyinPreeditChangedNotification:
-  notificationType: preeditChanged
-  backgroundStyle: charKeyBg
-  foregroundStyle: keySelectPinyinLabel
-  action: { sendKeys: 'Tab' }
+  preediting:
+    action: { sendKeys: 'Tab' }
 
 keySelectPinyinLabel:
   buttonStyleType: text
@@ -1175,14 +1183,8 @@ spaceButton:
   backgroundStyle: charKeyBg
   foregroundStyle: spaceIdleLabel
   action: space
-  notification:
-    - spacePreeditChangedNotification
-
-spacePreeditChangedNotification:
-  notificationType: preeditChanged
-  backgroundStyle: charKeyBg
-  foregroundStyle: spaceSelectLabel
-  action: space
+  preediting:
+    foregroundStyle: spaceSelectLabel
 
 spaceIdleLabel:
   buttonStyleType: text
@@ -1205,16 +1207,10 @@ kaomojiSplitButton:
   backgroundStyle: charKeyBg
   foregroundStyle: kaomojiIconFg
   action: { keyboardType: emojis }
-  preeditStateAction: { character: "'" }
   swipeUpAction: { keyboardType: kaomoji }
-  notification:
-    - kaomojiPreeditChangedNotification
-
-kaomojiPreeditChangedNotification:
-  notificationType: preeditChanged
-  backgroundStyle: charKeyBg
-  foregroundStyle: splitLabel
-  action: { character: "'" }
+  preediting:
+    foregroundStyle: splitLabel
+    action: { character: "'" }
 
 kaomojiIconFg:
   buttonStyleType: fileImage
@@ -1252,22 +1248,18 @@ enterButton:
   backgroundStyle: funcKeyBg
   foregroundStyle: enterNormalLabel
   action: enter
-  notification:
-    - enterPreeditChangedNotification
-    - enterReturnKeyTypeNotification
-
-enterReturnKeyTypeNotification:
-  notificationType: returnKeyType
-  returnKeyType: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
-  backgroundStyle: accentKeyBg
-  foregroundStyle: enterAccentLabel
-  action: enter
-
-enterPreeditChangedNotification:
-  notificationType: preeditChanged
-  backgroundStyle: funcKeyBg
-  foregroundStyle: enterConfirmLabel
-  action: enter
+  states:
+    - when: { returnKeyType: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }
+      backgroundStyle: accentKeyBg
+      foregroundStyle: enterAccentLabel
+    - when: { returnKeyEnabled: false }
+      backgroundStyle: disabledKeyBg
+      foregroundStyle: enterDisabledLabel
+      disabled: true
+  preediting:
+    backgroundStyle: funcKeyBg
+    foregroundStyle: enterConfirmLabel
+    disabled: false
 
 enterConfirmLabel:
   buttonStyleType: text
@@ -1292,3 +1284,11 @@ enterAccentLabel:
   fontWeight: regular
   normalColor: *textAccent
   highlightColor: *textAccent
+
+enterDisabledLabel:
+  buttonStyleType: text
+  text: '$returnKeyType'
+  fontSize: 15
+  fontWeight: regular
+  normalColor: *textDisabled
+  highlightColor: *textDisabled

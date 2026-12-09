@@ -1,6 +1,6 @@
 # iOS原生九键 — 元书输入法皮肤
 
-1:1 像素级复刻 iOS 26 原生中文九宫格（T9）键盘的[元书输入法（Hamster）](https://ihsiao.com/apps/hamster/)皮肤，支持浅色 / 深色双主题、iOS 26 液态玻璃圆角底座自适应，并内置完整配套的英文 26 键、数字九宫格、分类符号与颜文字面板。
+1:1 像素级复刻 iOS 26 原生中文九宫格（T9）键盘的[元书输入法（Hamster）](https://ihsiao.com/apps/hamster/) **Schema v2** 皮肤，支持浅色 / 深色双主题、iOS 26 液态玻璃圆角底座自适应，并内置完整 1:1 复刻的英文 26 键、数字九宫格、`ABC → 123`、`123 → #+=`、九键 `#@¥`、`#@¥ → #+=` 与颜文字面板。
 
 <p align="center">
   <img src="assets/demo.png" alt="iOS原生九键皮肤预览" width="460">
@@ -8,14 +8,14 @@
 
 ## 皮肤特点
 
-- **1:1 原生几何比例**：按 440 pt（iPhone Pro Max）实机测量校准，5 列等宽布局、5 pt 键帽圆角与 1 pt 柔和底部立边，顶部双行候选栏（32 pt 拼音音节条 + 52 pt 候选栏）与按键区（220 pt）高度严格对齐原生 iOS 26。
-- **iOS 26 液态玻璃底座适配**：区域背景采用 `alpha = 01`（浅色 `#D0D3DB01` / 深色 `#1B1B1D01`），在微信等传统界面呈现原生实色底板，在 Spotlight / Safari / 信息等 iOS 26 界面自然透出系统液态玻璃圆角底座，无顶部直角溢出。
-- **原生深色半透明键帽**：深色模式采用半透明玻璃色值（字符键 `#FFFFFF2A`、功能键 `#FFFFFF1A`、首选胶囊 `#FFFFFF22`），高度还原原生深色透光层次。
-- **打字态无缝联动**：
+- **1:1 原生几何比例**：按 440 pt（iPhone Pro Max）实机测量校准，5 列等宽布局、iOS 26 液态玻璃 8 pt 键帽圆角，顶部双行候选栏（32 pt 拼音音节条 + 52 pt 候选栏）与按键区（220 pt）高度严格对齐原生 iOS 26。
+- **iOS 26 液态玻璃底座与双主题适配**：区域背景采用 `alpha = 01`（浅色 `#D0D3DB01` / 深色 `#1B1B1D01`），自然透出系统液态玻璃圆角底座；浅色对齐原生 Safari 纯白无硬底边键帽，深色采用半透明玻璃色值（字符键 `#FFFFFF2A`、功能键 `#FFFFFF1A`、首选胶囊 `#FFFFFF22`）。
+- **原生 Schema v2 状态联动（`states` / `preediting` / `uppercased` / `capsLocked` / `returnKeyEnabled`）**：
   - `空格` ↔ `选定`（保留 `space` 动作，支持左右划动移动编码光标）
-  - `^^`（自绘 `@3x` 矢量像素一致图标，点击进颜文字面板、上划进 Emoji）↔ `分隔`（发送分词符 `'`）
-  - `发送`（随输入框类型高亮蓝色）↔ `确认`（灰底黑字）
-- **5 套完整横竖屏键盘**：中文九宫格（`pinyin`）、英文 26 键（`alphabetic`）、数字九宫格（`numeric`）、分类符号（`symbolic`）、颜文字面板（`kaomoji`），浅色与深色成对提供。
+  - `^^`（自绘 `@3x` 矢量像素一致图标，点击直达 Emoji 面板、上划进颜文字）↔ `分隔`（发送分词符 `'`）
+  - `发送`（空输入框时通过 `returnKeyEnabled: false` 自动置灰禁用；有内容时高亮 iOS 蓝）↔ `确认`
+  - `选拼音`（打字态发送 `Tab` 配合 `ios_t9_punct.lua` 逐个循环切换下一个候选拼音，下划 `#重输`，上划 `#方案切换`）
+- **全套 8 组横竖屏键盘**：中文九宫格（`pinyin`）、数字九宫格（`numeric`）、英文 26 键（`alphabetic`）、`ABC → 123`（`abcNumeric`）、`123 → #+=`（`abcSymbolic`）、九键 `#@¥`（`symbolic`）、`#@¥ → #+=`（`cnSymbolic`）、颜文字面板（`kaomoji`），浅色与深色成对提供。
 
 ---
 
@@ -23,7 +23,7 @@
 
 请前往本仓库右侧 **[Releases](../../releases/latest)** 下载 **`iOS26-T9_v*.cskin`**，传送到 iPhone 后选择 **「用元书打开」** 即可导入：
 
-- 采用与空山素影一致的**全版本通用兼容格式**，**App Store 商店版**开箱即用，**TestFlight 4.0.0(713+)** 导入时自动迁移升级，无需区分版本。
+- **`v2.0.0+` 采用原生元书皮肤 Schema v2（`schemaVersion: 2`）**，通过官方 `validate_skin.py` 0 错误校验，支持空框自动置灰禁用回车键与装饰元素防误触；如需兼容仅支持 v1 的旧版元书，可下载历史 `v1.0.5` Release。
 
 ---
 
@@ -82,8 +82,8 @@
 # 1. 如修改了 icons 矢量贴图（Windows PowerShell）
 pwsh -ExecutionPolicy Bypass -File ./render_assets.ps1
 
-# 2. 生成全部浅/深色 YAML 并打包带版本号的 Release .cskin 到 releases/
-python build.py --package --version v1.0.0
+# 2. 生成全部浅/深色 Schema v2 YAML 并打包带版本号的 Release .cskin 到 releases/
+python build.py --package --version v2.0.0
 
 # 3. 如需重新渲染预览图 demo.png（Windows PowerShell）
 pwsh -ExecutionPolicy Bypass -File ./render_preview.ps1
@@ -107,7 +107,7 @@ pwsh -ExecutionPolicy Bypass -File ./render_preview.ps1
 │   ├── wanxiang_t9i.custom.yaml
 │   ├── wanxiang_t9.custom.yaml
 │   └── t9.custom.yaml
-└── iOS26-T9/                    # 全版本通用皮肤源码（浅色/深色 YAML 与贴图）
+└── iOS26-T9/                    # Schema v2 皮肤源码（浅色/深色 YAML 与贴图）
 ```
 
 ## 致谢

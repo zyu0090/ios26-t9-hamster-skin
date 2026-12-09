@@ -15,9 +15,12 @@ _palette:
   accentKeyBg: &accentKeyBg '#007AFF'
   accentKeyHighlight: &accentKeyHighlight '#0062CC'
   accentKeyLowerEdge: &accentKeyLowerEdge '#00000000'
+  disabledKeyBg: &disabledKeyBg '#C5C6CA'
+  disabledKeyLowerEdge: &disabledKeyLowerEdge '#00000000'
   textPrimary: &textPrimary '#000000'
   textAccent: &textAccent '#FFFFFF'
   textMuted: &textMuted '#5A606B'
+  textDisabled: &textDisabled '#7F838C'
   preferredPillBg: &preferredPillBg '#F7F8FA'
   pinyinHighlightBg: &pinyinHighlightBg '#00000018'
   separatorColor: &separatorColor '#0000001C'
@@ -63,6 +66,16 @@ accentKeyBg:
   normalLowerEdgeColor: *accentKeyLowerEdge
   highlightLowerEdgeColor: *accentKeyLowerEdge
   lowerEdgeHeight: 1
+
+disabledKeyBg:
+  buttonStyleType: geometry
+  insets: { top: 2.5, left: 2.5, bottom: 2.5, right: 2.5 }
+  cornerRadius: 8
+  normalColor: *disabledKeyBg
+  highlightColor: *disabledKeyBg
+  normalLowerEdgeColor: *disabledKeyLowerEdge
+  highlightLowerEdgeColor: *disabledKeyLowerEdge
+  lowerEdgeHeight: 1
 hintPanelBg:
   buttonStyleType: geometry
   cornerRadius: 8
@@ -107,6 +120,7 @@ toolbarMenuIcon:
 
 toolbarSpacer:
   backgroundStyle: transparentBg
+  disabled: true
 
 toolbarDismissBtn:
   size: { width: 42 }
@@ -156,6 +170,7 @@ expandFilterBtn:
 candidateVertDivider:
   size: { width: 1 }
   backgroundStyle: candidateVertDividerBg
+  disabled: true
 
 candidateVertDividerBg:
   buttonStyleType: geometry
@@ -964,15 +979,14 @@ alphaEnterButton:
   backgroundStyle: funcKeyBg
   foregroundStyle: enterNormalLabel
   action: enter
-  notification:
-    - alphaEnterReturnKeyTypeNotification
-
-alphaEnterReturnKeyTypeNotification:
-  notificationType: returnKeyType
-  returnKeyType: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
-  backgroundStyle: accentKeyBg
-  foregroundStyle: enterAccentLabel
-  action: enter
+  states:
+    - when: { returnKeyType: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }
+      backgroundStyle: accentKeyBg
+      foregroundStyle: enterAccentLabel
+    - when: { returnKeyEnabled: false }
+      backgroundStyle: disabledKeyBg
+      foregroundStyle: enterDisabledLabel
+      disabled: true
 
 enterNormalLabel:
   buttonStyleType: text
@@ -989,3 +1003,11 @@ enterAccentLabel:
   fontWeight: regular
   normalColor: *textAccent
   highlightColor: *textAccent
+
+enterDisabledLabel:
+  buttonStyleType: text
+  text: '$returnKeyType'
+  fontSize: 15
+  fontWeight: regular
+  normalColor: *textDisabled
+  highlightColor: *textDisabled

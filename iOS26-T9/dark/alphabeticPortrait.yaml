@@ -15,9 +15,12 @@ _palette:
   accentKeyBg: &accentKeyBg '#0A84FF'
   accentKeyHighlight: &accentKeyHighlight '#0066CC'
   accentKeyLowerEdge: &accentKeyLowerEdge '#004C99'
+  disabledKeyBg: &disabledKeyBg '#FFFFFF14'
+  disabledKeyLowerEdge: &disabledKeyLowerEdge '#00000033'
   textPrimary: &textPrimary '#FFFFFF'
   textAccent: &textAccent '#FFFFFF'
   textMuted: &textMuted '#AEAEB2'
+  textDisabled: &textDisabled '#8E8E93'
   preferredPillBg: &preferredPillBg '#FFFFFF22'
   pinyinHighlightBg: &pinyinHighlightBg '#FFFFFF24'
   separatorColor: &separatorColor '#FFFFFF22'
@@ -63,6 +66,16 @@ accentKeyBg:
   normalLowerEdgeColor: *accentKeyLowerEdge
   highlightLowerEdgeColor: *accentKeyLowerEdge
   lowerEdgeHeight: 1
+
+disabledKeyBg:
+  buttonStyleType: geometry
+  insets: { top: 3.5, left: 3.0, bottom: 3.5, right: 3.0 }
+  cornerRadius: 8
+  normalColor: *disabledKeyBg
+  highlightColor: *disabledKeyBg
+  normalLowerEdgeColor: *disabledKeyLowerEdge
+  highlightLowerEdgeColor: *disabledKeyLowerEdge
+  lowerEdgeHeight: 1
 hintPanelBg:
   buttonStyleType: geometry
   cornerRadius: 8
@@ -107,6 +120,7 @@ toolbarMenuIcon:
 
 toolbarSpacer:
   backgroundStyle: transparentBg
+  disabled: true
 
 toolbarDismissBtn:
   size: { width: 42 }
@@ -156,6 +170,7 @@ expandFilterBtn:
 candidateVertDivider:
   size: { width: 1 }
   backgroundStyle: candidateVertDividerBg
+  disabled: true
 
 candidateVertDividerBg:
   buttonStyleType: geometry
@@ -254,10 +269,11 @@ qButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: qLowerFg
-  uppercasedStateForegroundStyle: qUpperFg
   action: { symbol: 'q' }
-  uppercasedStateAction: { symbol: 'Q' }
   hintStyle: qHint
+  uppercased:
+    foregroundStyle: qUpperFg
+    action: { symbol: 'Q' }
 
 qLowerFg:
   buttonStyleType: text
@@ -290,10 +306,11 @@ wButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: wLowerFg
-  uppercasedStateForegroundStyle: wUpperFg
   action: { symbol: 'w' }
-  uppercasedStateAction: { symbol: 'W' }
   hintStyle: wHint
+  uppercased:
+    foregroundStyle: wUpperFg
+    action: { symbol: 'W' }
 
 wLowerFg:
   buttonStyleType: text
@@ -326,10 +343,11 @@ eButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: eLowerFg
-  uppercasedStateForegroundStyle: eUpperFg
   action: { symbol: 'e' }
-  uppercasedStateAction: { symbol: 'E' }
   hintStyle: eHint
+  uppercased:
+    foregroundStyle: eUpperFg
+    action: { symbol: 'E' }
 
 eLowerFg:
   buttonStyleType: text
@@ -362,10 +380,11 @@ rButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: rLowerFg
-  uppercasedStateForegroundStyle: rUpperFg
   action: { symbol: 'r' }
-  uppercasedStateAction: { symbol: 'R' }
   hintStyle: rHint
+  uppercased:
+    foregroundStyle: rUpperFg
+    action: { symbol: 'R' }
 
 rLowerFg:
   buttonStyleType: text
@@ -398,10 +417,11 @@ tButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: tLowerFg
-  uppercasedStateForegroundStyle: tUpperFg
   action: { symbol: 't' }
-  uppercasedStateAction: { symbol: 'T' }
   hintStyle: tHint
+  uppercased:
+    foregroundStyle: tUpperFg
+    action: { symbol: 'T' }
 
 tLowerFg:
   buttonStyleType: text
@@ -434,10 +454,11 @@ yButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: yLowerFg
-  uppercasedStateForegroundStyle: yUpperFg
   action: { symbol: 'y' }
-  uppercasedStateAction: { symbol: 'Y' }
   hintStyle: yHint
+  uppercased:
+    foregroundStyle: yUpperFg
+    action: { symbol: 'Y' }
 
 yLowerFg:
   buttonStyleType: text
@@ -470,10 +491,11 @@ uButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: uLowerFg
-  uppercasedStateForegroundStyle: uUpperFg
   action: { symbol: 'u' }
-  uppercasedStateAction: { symbol: 'U' }
   hintStyle: uHint
+  uppercased:
+    foregroundStyle: uUpperFg
+    action: { symbol: 'U' }
 
 uLowerFg:
   buttonStyleType: text
@@ -506,10 +528,11 @@ iButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: iLowerFg
-  uppercasedStateForegroundStyle: iUpperFg
   action: { symbol: 'i' }
-  uppercasedStateAction: { symbol: 'I' }
   hintStyle: iHint
+  uppercased:
+    foregroundStyle: iUpperFg
+    action: { symbol: 'I' }
 
 iLowerFg:
   buttonStyleType: text
@@ -542,10 +565,11 @@ oButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: oLowerFg
-  uppercasedStateForegroundStyle: oUpperFg
   action: { symbol: 'o' }
-  uppercasedStateAction: { symbol: 'O' }
   hintStyle: oHint
+  uppercased:
+    foregroundStyle: oUpperFg
+    action: { symbol: 'O' }
 
 oLowerFg:
   buttonStyleType: text
@@ -578,10 +602,11 @@ pButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: pLowerFg
-  uppercasedStateForegroundStyle: pUpperFg
   action: { symbol: 'p' }
-  uppercasedStateAction: { symbol: 'P' }
   hintStyle: pHint
+  uppercased:
+    foregroundStyle: pUpperFg
+    action: { symbol: 'P' }
 
 pLowerFg:
   buttonStyleType: text
@@ -615,10 +640,11 @@ aButton:
   bounds: { alignment: right, width: '10/15' }
   backgroundStyle: charKeyBg
   foregroundStyle: aLowerFg
-  uppercasedStateForegroundStyle: aUpperFg
   action: { symbol: 'a' }
-  uppercasedStateAction: { symbol: 'A' }
   hintStyle: aHint
+  uppercased:
+    foregroundStyle: aUpperFg
+    action: { symbol: 'A' }
 
 aLowerFg:
   buttonStyleType: text
@@ -651,10 +677,11 @@ sButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: sLowerFg
-  uppercasedStateForegroundStyle: sUpperFg
   action: { symbol: 's' }
-  uppercasedStateAction: { symbol: 'S' }
   hintStyle: sHint
+  uppercased:
+    foregroundStyle: sUpperFg
+    action: { symbol: 'S' }
 
 sLowerFg:
   buttonStyleType: text
@@ -687,10 +714,11 @@ dButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: dLowerFg
-  uppercasedStateForegroundStyle: dUpperFg
   action: { symbol: 'd' }
-  uppercasedStateAction: { symbol: 'D' }
   hintStyle: dHint
+  uppercased:
+    foregroundStyle: dUpperFg
+    action: { symbol: 'D' }
 
 dLowerFg:
   buttonStyleType: text
@@ -723,10 +751,11 @@ fButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: fLowerFg
-  uppercasedStateForegroundStyle: fUpperFg
   action: { symbol: 'f' }
-  uppercasedStateAction: { symbol: 'F' }
   hintStyle: fHint
+  uppercased:
+    foregroundStyle: fUpperFg
+    action: { symbol: 'F' }
 
 fLowerFg:
   buttonStyleType: text
@@ -759,10 +788,11 @@ gButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: gLowerFg
-  uppercasedStateForegroundStyle: gUpperFg
   action: { symbol: 'g' }
-  uppercasedStateAction: { symbol: 'G' }
   hintStyle: gHint
+  uppercased:
+    foregroundStyle: gUpperFg
+    action: { symbol: 'G' }
 
 gLowerFg:
   buttonStyleType: text
@@ -795,10 +825,11 @@ hButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: hLowerFg
-  uppercasedStateForegroundStyle: hUpperFg
   action: { symbol: 'h' }
-  uppercasedStateAction: { symbol: 'H' }
   hintStyle: hHint
+  uppercased:
+    foregroundStyle: hUpperFg
+    action: { symbol: 'H' }
 
 hLowerFg:
   buttonStyleType: text
@@ -831,10 +862,11 @@ jButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: jLowerFg
-  uppercasedStateForegroundStyle: jUpperFg
   action: { symbol: 'j' }
-  uppercasedStateAction: { symbol: 'J' }
   hintStyle: jHint
+  uppercased:
+    foregroundStyle: jUpperFg
+    action: { symbol: 'J' }
 
 jLowerFg:
   buttonStyleType: text
@@ -867,10 +899,11 @@ kButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: kLowerFg
-  uppercasedStateForegroundStyle: kUpperFg
   action: { symbol: 'k' }
-  uppercasedStateAction: { symbol: 'K' }
   hintStyle: kHint
+  uppercased:
+    foregroundStyle: kUpperFg
+    action: { symbol: 'K' }
 
 kLowerFg:
   buttonStyleType: text
@@ -904,10 +937,11 @@ lButton:
   bounds: { alignment: left, width: '10/15' }
   backgroundStyle: charKeyBg
   foregroundStyle: lLowerFg
-  uppercasedStateForegroundStyle: lUpperFg
   action: { symbol: 'l' }
-  uppercasedStateAction: { symbol: 'L' }
   hintStyle: lHint
+  uppercased:
+    foregroundStyle: lUpperFg
+    action: { symbol: 'L' }
 
 lLowerFg:
   buttonStyleType: text
@@ -940,10 +974,11 @@ zButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: zLowerFg
-  uppercasedStateForegroundStyle: zUpperFg
   action: { symbol: 'z' }
-  uppercasedStateAction: { symbol: 'Z' }
   hintStyle: zHint
+  uppercased:
+    foregroundStyle: zUpperFg
+    action: { symbol: 'Z' }
 
 zLowerFg:
   buttonStyleType: text
@@ -976,10 +1011,11 @@ xButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: xLowerFg
-  uppercasedStateForegroundStyle: xUpperFg
   action: { symbol: 'x' }
-  uppercasedStateAction: { symbol: 'X' }
   hintStyle: xHint
+  uppercased:
+    foregroundStyle: xUpperFg
+    action: { symbol: 'X' }
 
 xLowerFg:
   buttonStyleType: text
@@ -1012,10 +1048,11 @@ cButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: cLowerFg
-  uppercasedStateForegroundStyle: cUpperFg
   action: { symbol: 'c' }
-  uppercasedStateAction: { symbol: 'C' }
   hintStyle: cHint
+  uppercased:
+    foregroundStyle: cUpperFg
+    action: { symbol: 'C' }
 
 cLowerFg:
   buttonStyleType: text
@@ -1048,10 +1085,11 @@ vButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: vLowerFg
-  uppercasedStateForegroundStyle: vUpperFg
   action: { symbol: 'v' }
-  uppercasedStateAction: { symbol: 'V' }
   hintStyle: vHint
+  uppercased:
+    foregroundStyle: vUpperFg
+    action: { symbol: 'V' }
 
 vLowerFg:
   buttonStyleType: text
@@ -1084,10 +1122,11 @@ bButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: bLowerFg
-  uppercasedStateForegroundStyle: bUpperFg
   action: { symbol: 'b' }
-  uppercasedStateAction: { symbol: 'B' }
   hintStyle: bHint
+  uppercased:
+    foregroundStyle: bUpperFg
+    action: { symbol: 'B' }
 
 bLowerFg:
   buttonStyleType: text
@@ -1120,10 +1159,11 @@ nButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: nLowerFg
-  uppercasedStateForegroundStyle: nUpperFg
   action: { symbol: 'n' }
-  uppercasedStateAction: { symbol: 'N' }
   hintStyle: nHint
+  uppercased:
+    foregroundStyle: nUpperFg
+    action: { symbol: 'N' }
 
 nLowerFg:
   buttonStyleType: text
@@ -1156,10 +1196,11 @@ mButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
   foregroundStyle: mLowerFg
-  uppercasedStateForegroundStyle: mUpperFg
   action: { symbol: 'm' }
-  uppercasedStateAction: { symbol: 'M' }
   hintStyle: mHint
+  uppercased:
+    foregroundStyle: mUpperFg
+    action: { symbol: 'M' }
 
 mLowerFg:
   buttonStyleType: text
@@ -1193,9 +1234,11 @@ shiftButton:
   size: { width: '15/100' }
   backgroundStyle: funcKeyBg
   foregroundStyle: shiftIcon
-  uppercasedStateForegroundStyle: shiftFillIcon
-  capsLockedStateForegroundStyle: capsLockIcon
   action: shift
+  uppercased:
+    foregroundStyle: shiftFillIcon
+  capsLocked:
+    foregroundStyle: capsLockIcon
 
 shiftIcon:
   buttonStyleType: systemImage
@@ -1271,15 +1314,14 @@ alphaEnterButton:
   backgroundStyle: funcKeyBg
   foregroundStyle: enterNormalLabel
   action: enter
-  notification:
-    - alphaEnterReturnKeyTypeNotification
-
-alphaEnterReturnKeyTypeNotification:
-  notificationType: returnKeyType
-  returnKeyType: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
-  backgroundStyle: accentKeyBg
-  foregroundStyle: enterAccentLabel
-  action: enter
+  states:
+    - when: { returnKeyType: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }
+      backgroundStyle: accentKeyBg
+      foregroundStyle: enterAccentLabel
+    - when: { returnKeyEnabled: false }
+      backgroundStyle: disabledKeyBg
+      foregroundStyle: enterDisabledLabel
+      disabled: true
 
 enterNormalLabel:
   buttonStyleType: text
@@ -1296,3 +1338,11 @@ enterAccentLabel:
   fontWeight: regular
   normalColor: *textAccent
   highlightColor: *textAccent
+
+enterDisabledLabel:
+  buttonStyleType: text
+  text: '$returnKeyType'
+  fontSize: 17
+  fontWeight: regular
+  normalColor: *textDisabled
+  highlightColor: *textDisabled
