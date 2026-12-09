@@ -101,6 +101,7 @@ def shared_header_and_areas(
     need_accent: bool = False,
     need_hint_panel: bool = False,
     need_hint_selected: bool = False,
+    numeric_top_spacer: bool = False,
 ) -> str:
     top_strip_h = 24 if is_landscape else 32
     cand_row_h = toolbar_h - top_strip_h
@@ -257,6 +258,72 @@ t9PinyinCellFg:
   fontWeight: regular
   normalColor: *textPrimary
   highlightColor: *textPrimary
+"""
+    elif numeric_top_spacer:
+        toolbar_block = f"""
+toolbarStyle:
+  backgroundStyle: areaBg
+
+toolbarLayout:
+  - HStack:
+      style: topStripRowStyle
+      subviews:
+        - Cell: toolbarTopSpacer
+  - HStack:
+      style: candidateRowStyle
+      subviews:
+        - Cell: toolbarMenuBtn
+        - Cell: toolbarSpacer
+        - Cell: toolbarDismissBtn
+
+topStripRowStyle:
+  size: {{ height: '{top_strip_h}/{toolbar_h}' }}
+
+candidateRowStyle:
+  size: {{ height: '{cand_row_h}/{toolbar_h}' }}
+
+toolbarTopSpacer:
+  backgroundStyle: transparentBg
+  disabled: true
+
+toolbarMenuBtn:
+  size: {{ width: 42 }}
+  backgroundStyle: transparentBg
+  foregroundStyle: toolbarMenuIcon
+  action: {{ shortcut: '#keyboardMenu' }}
+
+toolbarMenuIcon:
+  buttonStyleType: systemImage
+  systemImageName: {{ ios: line.3.horizontal, android: menu }}
+  fontSize: 16
+  fontWeight: regular
+  normalColor: *textMuted
+  highlightColor: *textPrimary
+
+toolbarSpacer:
+  backgroundStyle: transparentBg
+  disabled: true
+
+toolbarDismissBtn:
+  size: {{ width: 42 }}
+  backgroundStyle: transparentBg
+  foregroundStyle: expandChevronIcon
+  action: dismissKeyboard
+
+horizontalCandidatesStyle:
+  backgroundStyle: areaBg
+
+horizontalCandidatesLayout:
+  - HStack:
+      style: topStripRowStyle
+      subviews:
+        - Cell: toolbarTopSpacer
+  - HStack:
+      style: candidateRowStyle
+      subviews:
+        - Cell: horizontalCandidatesCell
+        - Cell: candidateVertDivider
+        - Cell: expandFilterBtn
 """
     else:
         toolbar_block = """
@@ -1028,6 +1095,7 @@ def build_numeric(mode: str, is_landscape: bool) -> str:
         p, preedit_h, toolbar_h, kb_h,
         is_t9=False, is_landscape=is_landscape,
         need_accent=True, need_hint_panel=True, need_hint_selected=True,
+        numeric_top_spacer=True,
     )
 
     num_defs = []
@@ -1038,6 +1106,11 @@ def build_numeric(mode: str, is_landscape: bool) -> str:
   backgroundStyle: charKeyBg
   foregroundStyle: numKey{d}Label
   action: {{ symbol: '{d}' }}
+  preediting:
+    action:
+      combine:
+        - space
+        - {{ symbol: '{d}' }}
 
 numKey{d}Label:
   buttonStyleType: text
@@ -1049,8 +1122,8 @@ numKey{d}Label:
 """
         )
 
-    # Long-press grid for ., : key matching native numeric punctuation
-    punct_rows = [[".", ",", ":", "/", "-"], ["+", "*", "=", "%", "@"]]
+    # Long-press grid for ., : key matching native iOS 26 numeric punctuation candidates
+    punct_rows = [[".", ",", ":", "-", "/"], ["%", "¥", "$", "@", "#", "^"]]
     punct_row_names = []
     punct_item_defs = []
     for r_idx, row in enumerate(punct_rows):
@@ -1177,10 +1250,15 @@ keyNumPunct:
   size: {{ width: '1/3' }}
   backgroundStyle: charKeyBg
   foregroundStyle: keyNumPunctLabel
-  action: {{ symbol: '.' }}
+  action: {{ character: '.' }}
   swipeUpAction: {{ symbol: ',' }}
   swipeDownAction: {{ symbol: ':' }}
   hintSymbolsGridStyle: numPunctGrid
+  preediting:
+    action:
+      combine:
+        - space
+        - {{ character: '.' }}
 
 keyNumPunctLabel:
   buttonStyleType: text

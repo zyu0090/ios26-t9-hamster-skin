@@ -215,6 +215,33 @@ function M.func(key, env)
     return kNoop
   end
 
+  -- 场景 1B：正处于数字键盘「.,:」标点候选态（input == "."）
+  if input == "." then
+    -- 继续按数字或字母：自动上屏首选「.」，并放行当前按键
+    if repr:match("^[0-9a-zA-Z]$") then
+      commit_current(ctx)
+      return kNoop
+    end
+    -- 连续按「.,:」：先上屏第一个「.」，再重新进入候选态
+    if repr == "period" then
+      commit_current(ctx)
+      ctx:push_input(".")
+      return kAccepted
+    end
+    -- 按回车/确认：直接上屏「.」
+    if repr == "Return" or repr == "KP_Enter" then
+      commit_current(ctx)
+      return kAccepted
+    end
+    return kNoop
+  end
+
+  -- 场景 1C：空闲态在数字键盘按「.,:」（period），绕过 digit_separators 直接进入原生标点候选态
+  if repr == "period" and not ctx:is_composing() then
+    ctx:push_input(".")
+    return kAccepted
+  end
+
   -- 场景 2：正在拼中文九键词（纯 2~9、已选小写拼音与分词符 '），按 1 键 -> 像原生 iOS 一样直接上屏首选词并紧接逗号候选
   if repr == "1" and ctx:is_composing() and input:match("^[2-9a-z']+$") then
     commit_current(ctx)
