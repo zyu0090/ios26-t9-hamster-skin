@@ -195,7 +195,7 @@ function Render-T9Keyboard([string]$jsonPath, [string]$iconPngPath, [float]$logi
         @(0,0,1,1,$true,  $spec.key123Label.text, 15.5, "", $false),
         @(0,1,1,1,$true,  $spec.keySymbolicLabel.text, 15.5, "", $false),
         @(0,2,1,2,$true,  $spec.keyABCLabel.text, 15.5, "", $false),
-        @(1,0,1,1,$false, $spec.t9Key1Label.text, 16.5, "", $false),
+        @(1,0,1,1,$false, $(if ($spec.t9Key1Label) { $spec.t9Key1Label.text } else { "，。？！" }), 16.5, "", $false),
         @(2,0,1,1,$false, $spec.t9Key2Label.text, 16.0, "", $false),
         @(3,0,1,1,$false, $spec.t9Key3Label.text, 16.0, "", $false),
         @(1,1,1,1,$false, $spec.t9Key4Label.text, 16.0, "", $false),

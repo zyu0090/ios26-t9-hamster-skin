@@ -623,7 +623,7 @@ def build_pinyin_t9(mode: str, is_landscape: bool) -> str:
     kb_h = 162 if is_landscape else 220
     f_func = 15 if is_landscape else 17
     f_t9 = 15.5 if is_landscape else 17.5
-    f_punct = 16 if is_landscape else 18
+    f_punct = 15 if is_landscape else 16.5
     f_icon = 19 if is_landscape else 22
     kaomoji_v = 13 if is_landscape else 20
     kaomoji_h = 36 if is_landscape else 28
@@ -675,22 +675,64 @@ def build_pinyin_t9(mode: str, is_landscape: bool) -> str:
         rows_yaml = "\n".join(f"    - {rn}" for rn in row_names)
         items_yaml = "\n".join(item_defs)
 
-        t9_blocks.append(
-            f"""{kname}:
-  size: {{ width: '1/3' }}
-  backgroundStyle: charKeyBg
-  foregroundStyle: {kname}Label
-  action: {{ character: '{digit}' }}
-  swipeUpAction: {{ symbol: '{digit}' }}
-  hintSymbolsGridStyle: {kname}Grid
+        if kname == "t9Key1":
+            xs = (0.428, 0.475, 0.539, 0.584) if is_landscape else (0.37, 0.455, 0.57, 0.653)
+            fg_ref = "[t9Key1FgComma, t9Key1FgPeriod, t9Key1FgQuestion, t9Key1FgExclam]"
+            label_yaml = f"""t9Key1FgComma:
+  buttonStyleType: text
+  text: '，'
+  fontSize: {fsize}
+  fontWeight: regular
+  center: {{ x: {xs[0]}, y: 0.5 }}
+  normalColor: *textPrimary
+  highlightColor: *textPrimary
 
-{kname}Label:
+t9Key1FgPeriod:
+  buttonStyleType: text
+  text: '。'
+  fontSize: {fsize}
+  fontWeight: regular
+  center: {{ x: {xs[1]}, y: 0.5 }}
+  normalColor: *textPrimary
+  highlightColor: *textPrimary
+
+t9Key1FgQuestion:
+  buttonStyleType: text
+  text: '？'
+  fontSize: {fsize}
+  fontWeight: regular
+  center: {{ x: {xs[2]}, y: 0.5 }}
+  normalColor: *textPrimary
+  highlightColor: *textPrimary
+
+t9Key1FgExclam:
+  buttonStyleType: text
+  text: '！'
+  fontSize: {fsize}
+  fontWeight: regular
+  center: {{ x: {xs[3]}, y: 0.5 }}
+  normalColor: *textPrimary
+  highlightColor: *textPrimary"""
+        else:
+            fg_ref = f"{kname}Label"
+            label_yaml = f"""{kname}Label:
   buttonStyleType: text
   text: {yq(label)}
   fontSize: {fsize}
   fontWeight: regular
   normalColor: *textPrimary
-  highlightColor: *textPrimary
+  highlightColor: *textPrimary"""
+
+        t9_blocks.append(
+            f"""{kname}:
+  size: {{ width: '1/3' }}
+  backgroundStyle: charKeyBg
+  foregroundStyle: {fg_ref}
+  action: {{ character: '{digit}' }}
+  swipeUpAction: {{ symbol: '{digit}' }}
+  hintSymbolsGridStyle: {kname}Grid
+
+{label_yaml}
 
 {kname}Grid:
   size: {{ width: 38, height: 40 }}

@@ -398,16 +398,44 @@ t9Key1:
   backgroundStyle: charKeyBg
   animation:
     - keyStrikeAnim
-  foregroundStyle: t9Key1Label
+  foregroundStyle: [t9Key1FgComma, t9Key1FgPeriod, t9Key1FgQuestion, t9Key1FgExclam]
   action: { character: '1' }
   swipeUpAction: { symbol: '1' }
   hintSymbolsGridStyle: t9Key1Grid
 
-t9Key1Label:
+t9Key1FgComma:
   buttonStyleType: text
-  text: ',｡?!'
-  fontSize: 18
+  text: '，'
+  fontSize: 16.5
   fontWeight: regular
+  center: { x: 0.37, y: 0.5 }
+  normalColor: *textPrimary
+  highlightColor: *textPrimary
+
+t9Key1FgPeriod:
+  buttonStyleType: text
+  text: '。'
+  fontSize: 16.5
+  fontWeight: regular
+  center: { x: 0.455, y: 0.5 }
+  normalColor: *textPrimary
+  highlightColor: *textPrimary
+
+t9Key1FgQuestion:
+  buttonStyleType: text
+  text: '？'
+  fontSize: 16.5
+  fontWeight: regular
+  center: { x: 0.57, y: 0.5 }
+  normalColor: *textPrimary
+  highlightColor: *textPrimary
+
+t9Key1FgExclam:
+  buttonStyleType: text
+  text: '！'
+  fontSize: 16.5
+  fontWeight: regular
+  center: { x: 0.653, y: 0.5 }
   normalColor: *textPrimary
   highlightColor: *textPrimary
 
