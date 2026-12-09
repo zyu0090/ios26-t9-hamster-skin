@@ -57,6 +57,18 @@ funcKeyBg:
   highlightLowerEdgeColor: *funcKeyLowerEdge
   lowerEdgeHeight: 1
 
+keyStrikeAnim:
+  animationType: transform
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 24
+  releaseDuration: 55
+  timing: easeOut
+  releaseTiming: [0.22, 1.12, 0.36, 1]
+  positionUnit: point
+  endPosition: { x: 0, y: 1.8 }
+  endScale: 0.97
+
 accentKeyBg:
   buttonStyleType: geometry
   insets: { top: 3.5, left: 3.0, bottom: 3.5, right: 3.0 }
@@ -306,6 +318,8 @@ centerRowStyle:
 keyPinyin:
   size: { height: '1/4' }
   backgroundStyle: funcKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: keyPinyinLabel
   action: { keyboardType: pinyin }
 
@@ -320,6 +334,8 @@ keyPinyinLabel:
 keySymbolic:
   size: { height: '1/4' }
   backgroundStyle: funcKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: keySymbolicLabel
   action: { keyboardType: symbolic }
 
@@ -334,6 +350,8 @@ keySymbolicLabel:
 keyABC:
   size: { height: '2/4' }
   backgroundStyle: funcKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: keyABCLabel
   action: { keyboardType: alphabetic }
 
@@ -348,6 +366,8 @@ keyABCLabel:
 numKey1:
   size: { width: '1/3' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: numKey1Label
   action: { symbol: '1' }
   preediting:
@@ -366,6 +386,8 @@ numKey1Label:
 numKey2:
   size: { width: '1/3' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: numKey2Label
   action: { symbol: '2' }
   preediting:
@@ -384,6 +406,8 @@ numKey2Label:
 numKey3:
   size: { width: '1/3' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: numKey3Label
   action: { symbol: '3' }
   preediting:
@@ -402,6 +426,8 @@ numKey3Label:
 numKey4:
   size: { width: '1/3' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: numKey4Label
   action: { symbol: '4' }
   preediting:
@@ -420,6 +446,8 @@ numKey4Label:
 numKey5:
   size: { width: '1/3' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: numKey5Label
   action: { symbol: '5' }
   preediting:
@@ -438,6 +466,8 @@ numKey5Label:
 numKey6:
   size: { width: '1/3' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: numKey6Label
   action: { symbol: '6' }
   preediting:
@@ -456,6 +486,8 @@ numKey6Label:
 numKey7:
   size: { width: '1/3' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: numKey7Label
   action: { symbol: '7' }
   preediting:
@@ -474,6 +506,8 @@ numKey7Label:
 numKey8:
   size: { width: '1/3' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: numKey8Label
   action: { symbol: '8' }
   preediting:
@@ -492,6 +526,8 @@ numKey8Label:
 numKey9:
   size: { width: '1/3' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: numKey9Label
   action: { symbol: '9' }
   preediting:
@@ -510,6 +546,8 @@ numKey9Label:
 numKey0:
   size: { width: '1/3' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: numKey0Label
   action: { symbol: '0' }
   preediting:
@@ -529,6 +567,8 @@ numKey0Label:
 keyNumPunct:
   size: { width: '1/3' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: keyNumPunctLabel
   action: { character: '.' }
   swipeUpAction: { symbol: ',' }
@@ -696,6 +736,8 @@ numPunctHint_1_5Fg:
 numSpaceButton:
   size: { width: '1/3' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: numSpaceLabel
   action: space
 
@@ -710,6 +752,8 @@ numSpaceLabel:
 keyMore:
   size: { height: '1/4' }
   backgroundStyle: funcKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: keyMoreLabel
   action: { keyboardType: symbolic }
   swipeUpAction: { symbol: '@' }
@@ -725,6 +769,8 @@ keyMoreLabel:
 backspaceButton:
   size: { height: '1/4' }
   backgroundStyle: funcKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: backspaceIcon
   action: backspace
   repeatAction: backspace
@@ -741,6 +787,8 @@ backspaceIcon:
 enterButton:
   size: { height: '2/4' }
   backgroundStyle: funcKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: enterNormalLabel
   action: enter
   states:

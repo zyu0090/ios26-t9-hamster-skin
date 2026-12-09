@@ -57,6 +57,18 @@ funcKeyBg:
   highlightLowerEdgeColor: *funcKeyLowerEdge
   lowerEdgeHeight: 1
 
+keyStrikeAnim:
+  animationType: transform
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 24
+  releaseDuration: 55
+  timing: easeOut
+  releaseTiming: [0.22, 1.12, 0.36, 1]
+  positionUnit: point
+  endPosition: { x: 0, y: 1.8 }
+  endScale: 0.97
+
 accentKeyBg:
   buttonStyleType: geometry
   insets: { top: 3.5, left: 3.0, bottom: 3.5, right: 3.0 }
@@ -268,6 +280,8 @@ keyboardLayout:
 qButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: qLowerFg
   action: { symbol: 'q' }
   hintStyle: qHint
@@ -305,6 +319,8 @@ qHintFg:
 wButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: wLowerFg
   action: { symbol: 'w' }
   hintStyle: wHint
@@ -342,6 +358,8 @@ wHintFg:
 eButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: eLowerFg
   action: { symbol: 'e' }
   hintStyle: eHint
@@ -379,6 +397,8 @@ eHintFg:
 rButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: rLowerFg
   action: { symbol: 'r' }
   hintStyle: rHint
@@ -416,6 +436,8 @@ rHintFg:
 tButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: tLowerFg
   action: { symbol: 't' }
   hintStyle: tHint
@@ -453,6 +475,8 @@ tHintFg:
 yButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: yLowerFg
   action: { symbol: 'y' }
   hintStyle: yHint
@@ -490,6 +514,8 @@ yHintFg:
 uButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: uLowerFg
   action: { symbol: 'u' }
   hintStyle: uHint
@@ -527,6 +553,8 @@ uHintFg:
 iButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: iLowerFg
   action: { symbol: 'i' }
   hintStyle: iHint
@@ -564,6 +592,8 @@ iHintFg:
 oButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: oLowerFg
   action: { symbol: 'o' }
   hintStyle: oHint
@@ -601,6 +631,8 @@ oHintFg:
 pButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: pLowerFg
   action: { symbol: 'p' }
   hintStyle: pHint
@@ -639,6 +671,8 @@ aButton:
   size: { width: '15/100' }
   bounds: { alignment: right, width: '10/15' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: aLowerFg
   action: { symbol: 'a' }
   hintStyle: aHint
@@ -676,6 +710,8 @@ aHintFg:
 sButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: sLowerFg
   action: { symbol: 's' }
   hintStyle: sHint
@@ -713,6 +749,8 @@ sHintFg:
 dButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: dLowerFg
   action: { symbol: 'd' }
   hintStyle: dHint
@@ -750,6 +788,8 @@ dHintFg:
 fButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: fLowerFg
   action: { symbol: 'f' }
   hintStyle: fHint
@@ -787,6 +827,8 @@ fHintFg:
 gButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: gLowerFg
   action: { symbol: 'g' }
   hintStyle: gHint
@@ -824,6 +866,8 @@ gHintFg:
 hButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: hLowerFg
   action: { symbol: 'h' }
   hintStyle: hHint
@@ -861,6 +905,8 @@ hHintFg:
 jButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: jLowerFg
   action: { symbol: 'j' }
   hintStyle: jHint
@@ -898,6 +944,8 @@ jHintFg:
 kButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: kLowerFg
   action: { symbol: 'k' }
   hintStyle: kHint
@@ -936,6 +984,8 @@ lButton:
   size: { width: '15/100' }
   bounds: { alignment: left, width: '10/15' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: lLowerFg
   action: { symbol: 'l' }
   hintStyle: lHint
@@ -973,6 +1023,8 @@ lHintFg:
 zButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: zLowerFg
   action: { symbol: 'z' }
   hintStyle: zHint
@@ -1010,6 +1062,8 @@ zHintFg:
 xButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: xLowerFg
   action: { symbol: 'x' }
   hintStyle: xHint
@@ -1047,6 +1101,8 @@ xHintFg:
 cButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: cLowerFg
   action: { symbol: 'c' }
   hintStyle: cHint
@@ -1084,6 +1140,8 @@ cHintFg:
 vButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: vLowerFg
   action: { symbol: 'v' }
   hintStyle: vHint
@@ -1121,6 +1179,8 @@ vHintFg:
 bButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: bLowerFg
   action: { symbol: 'b' }
   hintStyle: bHint
@@ -1158,6 +1218,8 @@ bHintFg:
 nButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: nLowerFg
   action: { symbol: 'n' }
   hintStyle: nHint
@@ -1195,6 +1257,8 @@ nHintFg:
 mButton:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: mLowerFg
   action: { symbol: 'm' }
   hintStyle: mHint
@@ -1233,6 +1297,8 @@ mHintFg:
 shiftButton:
   size: { width: '15/100' }
   backgroundStyle: funcKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: shiftIcon
   action: shift
   uppercased:
@@ -1267,6 +1333,8 @@ capsLockIcon:
 alphaBackspaceButton:
   size: { width: '15/100' }
   backgroundStyle: funcKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: alphaBackspaceIcon
   action: backspace
   repeatAction: backspace
@@ -1283,6 +1351,8 @@ alphaBackspaceIcon:
 key123:
   size: { width: '25/100' }
   backgroundStyle: funcKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: key123Label
   action: { keyboardType: abcNumeric }
   swipeUpAction: { keyboardType: pinyin }
@@ -1298,6 +1368,8 @@ key123Label:
 alphaSpaceButton:
   size: { width: '50/100' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: alphaSpaceLabel
   action: space
 
@@ -1312,6 +1384,8 @@ alphaSpaceLabel:
 alphaEnterButton:
   size: { width: '25/100' }
   backgroundStyle: funcKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: enterNormalLabel
   action: enter
   states:

@@ -431,6 +431,18 @@ funcKeyBg:
   highlightLowerEdgeColor: *funcKeyLowerEdge
   lowerEdgeHeight: 1
 
+keyStrikeAnim:
+  animationType: transform
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 24
+  releaseDuration: 55
+  timing: easeOut
+  releaseTiming: [0.22, 1.12, 0.36, 1]
+  positionUnit: point
+  endPosition: {{ x: 0, y: 1.8 }}
+  endScale: 0.97
+
 {"".join(optional_styles)}preeditStyle:
   insets: {{ top: 2, left: 10, bottom: 2, right: 10 }}
   backgroundStyle: areaBg
@@ -1843,6 +1855,40 @@ def build_readme() -> str:
 """
 
 
+SKIP_ANIM_BUTTONS = {
+    "toolbarTopStrip", "toolbarTopSpacer", "toolbarSpacer",
+    "toolbarMenuBtn", "toolbarDismissBtn", "expandFilterBtn", "candidateVertDivider",
+}
+
+
+def attach_key_animation(yaml_text: str) -> str:
+    """Attach keyStrikeAnim to every interactive keycap button (charKeyBg/funcKeyBg/accentKeyBg)."""
+    data = yaml.safe_load(yaml_text)
+    target_btns = {
+        k for k, v in data.items()
+        if isinstance(v, dict)
+        and k not in SKIP_ANIM_BUTTONS
+        and v.get("backgroundStyle") in ("charKeyBg", "funcKeyBg", "accentKeyBg")
+        and v.get("type") is None
+        and not v.get("disabled")
+    }
+    if not target_btns:
+        return yaml_text
+
+    out_lines = []
+    in_target = False
+    for line in yaml_text.splitlines():
+        if line and not line.startswith(" ") and not line.startswith("#") and ":" in line:
+            key_name = line.split(":", 1)[0].strip()
+            in_target = key_name in target_btns
+        out_lines.append(line)
+        if in_target and line.startswith("  backgroundStyle:"):
+            out_lines.append("  animation:")
+            out_lines.append("    - keyStrikeAnim")
+            in_target = False
+    return "\n".join(out_lines) + ("\n" if yaml_text.endswith("\n") else "")
+
+
 def generate_skin(target_dir: Path):
     target_dir.mkdir(parents=True, exist_ok=True)
     (target_dir / "light").mkdir(exist_ok=True)
@@ -1872,7 +1918,7 @@ def generate_skin(target_dir: Path):
 
     for mode in ("light", "dark"):
         for fname, (fn, is_land) in builders.items():
-            content = fn(mode, is_land)
+            content = attach_key_animation(fn(mode, is_land))
             (target_dir / mode / fname).write_text(content, encoding="utf-8")
 
 

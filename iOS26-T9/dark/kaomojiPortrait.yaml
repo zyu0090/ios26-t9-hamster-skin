@@ -57,6 +57,18 @@ funcKeyBg:
   highlightLowerEdgeColor: *funcKeyLowerEdge
   lowerEdgeHeight: 1
 
+keyStrikeAnim:
+  animationType: transform
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 24
+  releaseDuration: 55
+  timing: easeOut
+  releaseTiming: [0.22, 1.12, 0.36, 1]
+  positionUnit: point
+  endPosition: { x: 0, y: 1.8 }
+  endScale: 0.97
+
 preeditStyle:
   insets: { top: 2, left: 10, bottom: 2, right: 10 }
   backgroundStyle: areaBg
@@ -277,6 +289,8 @@ kaoCategories: ['常用', '开心', '卖萌', '无奈', '委屈', '动作']
 keyReturn:
   size: { width: '1/5' }
   backgroundStyle: funcKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: keyReturnLabel
   action: returnPrimaryKeyboard
 
@@ -291,6 +305,8 @@ keyReturnLabel:
 keyEmoji:
   size: { width: '1/5' }
   backgroundStyle: funcKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: keyEmojiIcon
   action: { keyboardType: emojis }
 
@@ -305,6 +321,8 @@ keyEmojiIcon:
 kaoSpaceButton:
   size: { width: '2/5' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: kaoSpaceLabel
   action: space
 
@@ -319,6 +337,8 @@ kaoSpaceLabel:
 kaoBackspaceButton:
   size: { width: '1/5' }
   backgroundStyle: funcKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: kaoBackspaceIcon
   action: backspace
   repeatAction: backspace

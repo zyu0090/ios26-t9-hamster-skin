@@ -57,6 +57,18 @@ funcKeyBg:
   highlightLowerEdgeColor: *funcKeyLowerEdge
   lowerEdgeHeight: 1
 
+keyStrikeAnim:
+  animationType: transform
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 24
+  releaseDuration: 55
+  timing: easeOut
+  releaseTiming: [0.22, 1.12, 0.36, 1]
+  positionUnit: point
+  endPosition: { x: 0, y: 1.8 }
+  endScale: 0.97
+
 topDividerStripBg:
   buttonStyleType: geometry
   normalColor: *keyboardBg
@@ -335,6 +347,8 @@ centerRowStyle:
 key123:
   size: { height: '1/4' }
   backgroundStyle: funcKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: key123Label
   action: { keyboardType: numeric }
 
@@ -349,6 +363,8 @@ key123Label:
 keySymbolic:
   size: { height: '1/4' }
   backgroundStyle: funcKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: keySymbolicLabel
   action: { keyboardType: symbolic }
 
@@ -363,6 +379,8 @@ keySymbolicLabel:
 keyABC:
   size: { height: '2/4' }
   backgroundStyle: funcKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: keyABCLabel
   action: { keyboardType: alphabetic }
   swipeUpAction: { shortcut: '#中英切换' }
@@ -378,6 +396,8 @@ keyABCLabel:
 t9Key1:
   size: { width: '1/3' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: t9Key1Label
   action: { character: '1' }
   swipeUpAction: { symbol: '1' }
@@ -538,6 +558,8 @@ t9Key1Hint_1_5Fg:
 t9Key2:
   size: { width: '1/3' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: t9Key2Label
   action: { character: '2' }
   swipeUpAction: { symbol: '2' }
@@ -613,6 +635,8 @@ t9Key2Hint_0_3Fg:
 t9Key3:
   size: { width: '1/3' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: t9Key3Label
   action: { character: '3' }
   swipeUpAction: { symbol: '3' }
@@ -688,6 +712,8 @@ t9Key3Hint_0_3Fg:
 t9Key4:
   size: { width: '1/3' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: t9Key4Label
   action: { character: '4' }
   swipeUpAction: { symbol: '4' }
@@ -763,6 +789,8 @@ t9Key4Hint_0_3Fg:
 t9Key5:
   size: { width: '1/3' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: t9Key5Label
   action: { character: '5' }
   swipeUpAction: { symbol: '5' }
@@ -838,6 +866,8 @@ t9Key5Hint_0_3Fg:
 t9Key6:
   size: { width: '1/3' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: t9Key6Label
   action: { character: '6' }
   swipeUpAction: { symbol: '6' }
@@ -913,6 +943,8 @@ t9Key6Hint_0_3Fg:
 t9Key7:
   size: { width: '1/3' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: t9Key7Label
   action: { character: '7' }
   swipeUpAction: { symbol: '7' }
@@ -1000,6 +1032,8 @@ t9Key7Hint_0_4Fg:
 t9Key8:
   size: { width: '1/3' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: t9Key8Label
   action: { character: '8' }
   swipeUpAction: { symbol: '8' }
@@ -1075,6 +1109,8 @@ t9Key8Hint_0_3Fg:
 t9Key9:
   size: { width: '1/3' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: t9Key9Label
   action: { character: '9' }
   swipeUpAction: { symbol: '9' }
@@ -1163,6 +1199,8 @@ t9Key9Hint_0_4Fg:
 keySelectPinyin:
   size: { width: '1/3' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: keySelectPinyinLabel
   action: none
   swipeUpAction: { shortcut: '#方案切换' }
@@ -1181,6 +1219,8 @@ keySelectPinyinLabel:
 spaceButton:
   size: { width: '2/3' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: spaceIdleLabel
   action: space
   preediting:
@@ -1205,6 +1245,8 @@ spaceSelectLabel:
 kaomojiSplitButton:
   size: { height: '1/4' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: kaomojiIconFg
   action: { keyboardType: emojis }
   swipeUpAction: { keyboardType: kaomoji }
@@ -1230,6 +1272,8 @@ splitLabel:
 backspaceButton:
   size: { height: '1/4' }
   backgroundStyle: funcKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: backspaceIcon
   action: backspace
   repeatAction: backspace
@@ -1246,6 +1290,8 @@ backspaceIcon:
 enterButton:
   size: { height: '2/4' }
   backgroundStyle: funcKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: enterNormalLabel
   action: enter
   states:

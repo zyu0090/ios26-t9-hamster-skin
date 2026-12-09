@@ -57,6 +57,18 @@ funcKeyBg:
   highlightLowerEdgeColor: *funcKeyLowerEdge
   lowerEdgeHeight: 1
 
+keyStrikeAnim:
+  animationType: transform
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 24
+  releaseDuration: 55
+  timing: easeOut
+  releaseTiming: [0.22, 1.12, 0.36, 1]
+  positionUnit: point
+  endPosition: { x: 0, y: 1.8 }
+  endScale: 0.97
+
 accentKeyBg:
   buttonStyleType: geometry
   insets: { top: 3.5, left: 3.0, bottom: 3.5, right: 3.0 }
@@ -268,6 +280,8 @@ keyboardLayout:
 symR1_0:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: symR1_0Fg
   action: { symbol: '[' }
   hintStyle: symR1_0Hint
@@ -294,6 +308,8 @@ symR1_0HintFg:
 symR1_1:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: symR1_1Fg
   action: { symbol: ']' }
   hintStyle: symR1_1Hint
@@ -320,6 +336,8 @@ symR1_1HintFg:
 symR1_2:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: symR1_2Fg
   action: { symbol: '{' }
   hintStyle: symR1_2Hint
@@ -346,6 +364,8 @@ symR1_2HintFg:
 symR1_3:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: symR1_3Fg
   action: { symbol: '}' }
   hintStyle: symR1_3Hint
@@ -372,6 +392,8 @@ symR1_3HintFg:
 symR1_4:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: symR1_4Fg
   action: { symbol: '#' }
   hintStyle: symR1_4Hint
@@ -398,6 +420,8 @@ symR1_4HintFg:
 symR1_5:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: symR1_5Fg
   action: { symbol: '%' }
   hintStyle: symR1_5Hint
@@ -424,6 +448,8 @@ symR1_5HintFg:
 symR1_6:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: symR1_6Fg
   action: { symbol: '^' }
   hintStyle: symR1_6Hint
@@ -450,6 +476,8 @@ symR1_6HintFg:
 symR1_7:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: symR1_7Fg
   action: { symbol: '*' }
   hintStyle: symR1_7Hint
@@ -476,6 +504,8 @@ symR1_7HintFg:
 symR1_8:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: symR1_8Fg
   action: { symbol: '+' }
   hintStyle: symR1_8Hint
@@ -502,6 +532,8 @@ symR1_8HintFg:
 symR1_9:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: symR1_9Fg
   action: { symbol: '=' }
   hintStyle: symR1_9Hint
@@ -528,6 +560,8 @@ symR1_9HintFg:
 symR2_0:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: symR2_0Fg
   action: { symbol: '_' }
   hintStyle: symR2_0Hint
@@ -554,6 +588,8 @@ symR2_0HintFg:
 symR2_1:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: symR2_1Fg
   action: { symbol: '\' }
   hintStyle: symR2_1Hint
@@ -580,6 +616,8 @@ symR2_1HintFg:
 symR2_2:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: symR2_2Fg
   action: { symbol: '|' }
   hintStyle: symR2_2Hint
@@ -606,6 +644,8 @@ symR2_2HintFg:
 symR2_3:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: symR2_3Fg
   action: { symbol: '~' }
   hintStyle: symR2_3Hint
@@ -632,6 +672,8 @@ symR2_3HintFg:
 symR2_4:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: symR2_4Fg
   action: { symbol: '<' }
   hintStyle: symR2_4Hint
@@ -658,6 +700,8 @@ symR2_4HintFg:
 symR2_5:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: symR2_5Fg
   action: { symbol: '>' }
   hintStyle: symR2_5Hint
@@ -684,6 +728,8 @@ symR2_5HintFg:
 symR2_6:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: symR2_6Fg
   action: { symbol: '¥' }
   hintStyle: symR2_6Hint
@@ -710,6 +756,8 @@ symR2_6HintFg:
 symR2_7:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: symR2_7Fg
   action: { symbol: '€' }
   hintStyle: symR2_7Hint
@@ -736,6 +784,8 @@ symR2_7HintFg:
 symR2_8:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: symR2_8Fg
   action: { symbol: '£' }
   hintStyle: symR2_8Hint
@@ -762,6 +812,8 @@ symR2_8HintFg:
 symR2_9:
   size: { width: '1/10' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: symR2_9Fg
   action: { symbol: '•' }
   hintStyle: symR2_9Hint
@@ -788,6 +840,8 @@ symR2_9HintFg:
 symR3_0:
   size: { width: '12/100' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: symR3_0Fg
   action: { symbol: '。' }
   hintStyle: symR3_0Hint
@@ -814,6 +868,8 @@ symR3_0HintFg:
 symR3_1:
   size: { width: '12/100' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: symR3_1Fg
   action: { symbol: '，' }
   hintStyle: symR3_1Hint
@@ -840,6 +896,8 @@ symR3_1HintFg:
 symR3_2:
   size: { width: '12/100' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: symR3_2Fg
   action: { symbol: '、' }
   hintStyle: symR3_2Hint
@@ -866,6 +924,8 @@ symR3_2HintFg:
 symR3_3:
   size: { width: '12/100' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: symR3_3Fg
   action: { symbol: '？' }
   hintStyle: symR3_3Hint
@@ -892,6 +952,8 @@ symR3_3HintFg:
 symR3_4:
   size: { width: '12/100' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: symR3_4Fg
   action: { symbol: '！' }
   hintStyle: symR3_4Hint
@@ -918,6 +980,8 @@ symR3_4HintFg:
 symR3_5:
   size: { width: '12/100' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: symR3_5Fg
   action: { symbol: '.' }
   hintStyle: symR3_5Hint
@@ -945,6 +1009,8 @@ symR3_5HintFg:
 keyToggleMode:
   size: { width: '14/100' }
   backgroundStyle: funcKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: keyToggleModeLabel
   action: { keyboardType: symbolic }
 
@@ -959,6 +1025,8 @@ keyToggleModeLabel:
 alphaBackspaceButton:
   size: { width: '14/100' }
   backgroundStyle: funcKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: alphaBackspaceIcon
   action: backspace
   repeatAction: backspace
@@ -975,6 +1043,8 @@ alphaBackspaceIcon:
 keyBackMode:
   size: { width: '25/100' }
   backgroundStyle: funcKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: keyBackModeLabel
   action: { keyboardType: pinyin }
 
@@ -989,6 +1059,8 @@ keyBackModeLabel:
 alphaSpaceButton:
   size: { width: '50/100' }
   backgroundStyle: charKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: alphaSpaceLabel
   action: space
 
@@ -1003,6 +1075,8 @@ alphaSpaceLabel:
 alphaEnterButton:
   size: { width: '25/100' }
   backgroundStyle: funcKeyBg
+  animation:
+    - keyStrikeAnim
   foregroundStyle: enterNormalLabel
   action: enter
   states:
