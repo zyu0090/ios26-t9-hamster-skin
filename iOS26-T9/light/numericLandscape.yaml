@@ -371,10 +371,7 @@ numKey1:
   foregroundStyle: numKey1Label
   action: { symbol: '1' }
   preediting:
-    action:
-      combine:
-        - space
-        - { symbol: '1' }
+    action: { character: '1' }
 
 numKey1Label:
   buttonStyleType: text
@@ -391,10 +388,7 @@ numKey2:
   foregroundStyle: numKey2Label
   action: { symbol: '2' }
   preediting:
-    action:
-      combine:
-        - space
-        - { symbol: '2' }
+    action: { character: '2' }
 
 numKey2Label:
   buttonStyleType: text
@@ -411,10 +405,7 @@ numKey3:
   foregroundStyle: numKey3Label
   action: { symbol: '3' }
   preediting:
-    action:
-      combine:
-        - space
-        - { symbol: '3' }
+    action: { character: '3' }
 
 numKey3Label:
   buttonStyleType: text
@@ -431,10 +422,7 @@ numKey4:
   foregroundStyle: numKey4Label
   action: { symbol: '4' }
   preediting:
-    action:
-      combine:
-        - space
-        - { symbol: '4' }
+    action: { character: '4' }
 
 numKey4Label:
   buttonStyleType: text
@@ -451,10 +439,7 @@ numKey5:
   foregroundStyle: numKey5Label
   action: { symbol: '5' }
   preediting:
-    action:
-      combine:
-        - space
-        - { symbol: '5' }
+    action: { character: '5' }
 
 numKey5Label:
   buttonStyleType: text
@@ -471,10 +456,7 @@ numKey6:
   foregroundStyle: numKey6Label
   action: { symbol: '6' }
   preediting:
-    action:
-      combine:
-        - space
-        - { symbol: '6' }
+    action: { character: '6' }
 
 numKey6Label:
   buttonStyleType: text
@@ -491,10 +473,7 @@ numKey7:
   foregroundStyle: numKey7Label
   action: { symbol: '7' }
   preediting:
-    action:
-      combine:
-        - space
-        - { symbol: '7' }
+    action: { character: '7' }
 
 numKey7Label:
   buttonStyleType: text
@@ -511,10 +490,7 @@ numKey8:
   foregroundStyle: numKey8Label
   action: { symbol: '8' }
   preediting:
-    action:
-      combine:
-        - space
-        - { symbol: '8' }
+    action: { character: '8' }
 
 numKey8Label:
   buttonStyleType: text
@@ -531,10 +507,7 @@ numKey9:
   foregroundStyle: numKey9Label
   action: { symbol: '9' }
   preediting:
-    action:
-      combine:
-        - space
-        - { symbol: '9' }
+    action: { character: '9' }
 
 numKey9Label:
   buttonStyleType: text
@@ -551,10 +524,7 @@ numKey0:
   foregroundStyle: numKey0Label
   action: { symbol: '0' }
   preediting:
-    action:
-      combine:
-        - space
-        - { symbol: '0' }
+    action: { character: '0' }
 
 numKey0Label:
   buttonStyleType: text
@@ -574,11 +544,6 @@ keyNumPunct:
   swipeUpAction: { symbol: ',' }
   swipeDownAction: { symbol: ':' }
   hintSymbolsGridStyle: numPunctGrid
-  preediting:
-    action:
-      combine:
-        - space
-        - { character: '.' }
 
 keyNumPunctLabel:
   buttonStyleType: text

@@ -217,8 +217,14 @@ function M.func(key, env)
 
   -- 场景 1B：正处于数字键盘「.,:」标点候选态（input == "."）
   if input == "." then
-    -- 继续按数字或字母：自动上屏首选「.」，并放行当前按键
-    if repr:match("^[0-9a-zA-Z]$") then
+    -- 继续按数字 0~9：同步上屏首选「.」并直接上屏该数字（避免进入 1 键中文标点或 T9 编码，支持 1.1.1.1 连打）
+    if repr:match("^[0-9]$") then
+      commit_current(ctx)
+      env.engine:commit_text(repr)
+      return kAccepted
+    end
+    -- 继续按字母：自动上屏首选「.」，并放行字母键
+    if repr:match("^[a-zA-Z]$") then
       commit_current(ctx)
       return kNoop
     end
@@ -228,8 +234,8 @@ function M.func(key, env)
       ctx:push_input(".")
       return kAccepted
     end
-    -- 按回车/确认：直接上屏「.」
-    if repr == "Return" or repr == "KP_Enter" then
+    -- 按空格或回车/确认：直接上屏「.」
+    if repr == "space" or repr == "Return" or repr == "KP_Enter" then
       commit_current(ctx)
       return kAccepted
     end

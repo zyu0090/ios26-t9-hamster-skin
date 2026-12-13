@@ -1161,10 +1161,7 @@ def build_numeric(mode: str, is_landscape: bool) -> str:
   foregroundStyle: numKey{d}Label
   action: {{ symbol: '{d}' }}
   preediting:
-    action:
-      combine:
-        - space
-        - {{ symbol: '{d}' }}
+    action: {{ character: '{d}' }}
 
 numKey{d}Label:
   buttonStyleType: text
@@ -1308,11 +1305,6 @@ keyNumPunct:
   swipeUpAction: {{ symbol: ',' }}
   swipeDownAction: {{ symbol: ':' }}
   hintSymbolsGridStyle: numPunctGrid
-  preediting:
-    action:
-      combine:
-        - space
-        - {{ character: '.' }}
 
 keyNumPunctLabel:
   buttonStyleType: text
